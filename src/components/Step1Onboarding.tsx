@@ -155,26 +155,37 @@ export default function Step1Onboarding() {
   const handleContinue = async () => {
     setDiscovering(true);
     try {
-      const res = await fetch('/api/ai/discover', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'discover',
-          education: profile.education,
-          interests: profile.interests,
-          resumeText: profile.resumeText,
-        }),
-      });
-      const data = await res.json();
-      if (data.recommendations) {
-        setRecommendations(data.recommendations, data.isFallback);
-      }
-      if (!profile.goalUnsure && profile.targetRoleId) {
+      if (profile.goalUnsure || !profile.targetRoleId) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const res = await fetch('/api/ai/discover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              mode: 'discover',
+              education: profile.education,
+              interests: profile.interests,
+              resumeText: profile.resumeText,
+            }),
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.recommendations) {
+              setRecommendations(data.recommendations, data.isFallback);
+            }
+          }
+        } catch {
+          clearTimeout(timer);
+        }
+      } else {
         selectTargetRole(profile.targetRoleId, auditInfo?.extractedSkills || []);
       }
-      setStep(2);
     } finally {
       setDiscovering(false);
+      setStep(2);
     }
   };
 
