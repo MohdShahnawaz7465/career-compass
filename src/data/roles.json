@@ -1,0 +1,3234 @@
+[
+  {
+    "id": "fullstack",
+    "title": "Full Stack Developer",
+    "tagline": "Build end-to-end web products from UI to database.",
+    "description": "Design responsive interfaces, build REST/GraphQL APIs, manage databases, and ship reliable web apps.",
+    "avgDemand": "High demand across startups & product teams",
+    "skills": [
+      {
+        "id": "html_css_js",
+        "name": "HTML, CSS & JS",
+        "weight": 20,
+        "description": "DOM, async JS, responsive layouts",
+        "recommendedSources": [
+          {
+            "title": "Namaste JavaScript (Akshay Saini)",
+            "url": "https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP",
+            "tag": "YouTube"
+          },
+          {
+            "title": "MDN Web Docs (JS & CSS)",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "react_next",
+        "name": "React & Next.js",
+        "weight": 25,
+        "description": "Components, hooks, state, routing",
+        "recommendedSources": [
+          {
+            "title": "React Official Docs (react.dev)",
+            "url": "https://react.dev/learn",
+            "tag": "Docs"
+          },
+          {
+            "title": "Chai aur React (Hitesh Choudhary)",
+            "url": "https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "backend_apis",
+        "name": "Backend & REST APIs",
+        "weight": 25,
+        "description": "Node/Express or Next APIs, auth, validation",
+        "recommendedSources": [
+          {
+            "title": "FullStackOpen (Node & REST)",
+            "url": "https://fullstackopen.com/en/part3",
+            "tag": "Course"
+          },
+          {
+            "title": "Piyush Garg Node.js Series",
+            "url": "https://www.youtube.com/playlist?list=PLinedj3B30sDby4Al-i13hQJGQoRQDfPo",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "databases",
+        "name": "Databases & SQL",
+        "weight": 15,
+        "description": "Schema design, queries, Postgres/Mongo",
+        "recommendedSources": [
+          {
+            "title": "SQLBolt Interactive Lessons",
+            "url": "https://sqlbolt.com/",
+            "tag": "Interactive"
+          },
+          {
+            "title": "PostgreSQL Tutorial",
+            "url": "https://www.postgresqltutorial.com/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "git_deploy",
+        "name": "Git & Deployment",
+        "weight": 15,
+        "description": "Branching, PRs, Vercel/Docker basics",
+        "recommendedSources": [
+          {
+            "title": "Learn Git Branching",
+            "url": "https://learngitbranching.js.org/",
+            "tag": "Interactive"
+          },
+          {
+            "title": "Vercel Next.js Deployment Guide",
+            "url": "https://nextjs.org/docs/app/building-your-application/deploying",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "sandpack",
+      "title": "10-Min Test Drive: Fix the Broken Task Counter",
+      "prompt": "A junior dev wrote this React task list, but clicking 'Add Task' mutates state directly and the count never updates. Fix the bug inside App.js and see it work live!",
+      "hint": "Use setTasks([...tasks, newTask]) instead of tasks.push().",
+      "sandpackFiles": {
+        "/App.js": "import { useState } from 'react';\n\nexport default function App() {\n  const [tasks, setTasks] = useState(['Learn React', 'Build API']);\n  const [input, setInput] = useState('');\n\n  function addTask() {\n    if (!input.trim()) return;\n    // BUG: Direct mutation doesn't trigger re-render\n    tasks.push(input);\n    setTasks(tasks);\n    setInput('');\n  }\n\n  return (\n    <div style={{ fontFamily: 'sans-serif', padding: 20 }}>\n      <h3>My Sprint Tasks ({tasks.length})</h3>\n      <input\n        value={input}\n        onChange={(e) => setInput(e.target.value)}\n        placeholder=\"New task...\"\n        style={{ padding: 6, marginRight: 8 }}\n      />\n      <button onClick={addTask} style={{ padding: '6px 12px' }}>Add</button>\n      <ul>\n        {tasks.map((t, i) => <li key={i}>{t}</li>)}\n      </ul>\n    </div>\n  );\n}"
+      }
+    },
+    "questionBank": [
+      {
+        "id": "fs-1",
+        "skillId": "html_css_js",
+        "skillName": "HTML, CSS & JS",
+        "question": "What does `await` actually pause in JavaScript?",
+        "options": [
+          "The entire browser main thread",
+          "Execution inside that async function until the Promise settles",
+          "All network requests on the page",
+          "Only setTimeout callbacks"
+        ],
+        "correctIndex": 1,
+        "explanation": "`await` suspends only the enclosing async function while the event loop keeps running other tasks."
+      },
+      {
+        "id": "fs-2",
+        "skillId": "html_css_js",
+        "skillName": "HTML, CSS & JS",
+        "question": "Which CSS layout is best suited for a 2D grid of cards with both rows and columns?",
+        "options": [
+          "display: inline-block",
+          "position: absolute",
+          "display: grid",
+          "float: left"
+        ],
+        "correctIndex": 2,
+        "explanation": "CSS Grid handles two-dimensional layouts (rows + columns) cleanly."
+      },
+      {
+        "id": "fs-3",
+        "skillId": "react_next",
+        "skillName": "React & Next.js",
+        "question": "Why shouldn't you use array index as a React `key` when items can be reordered or deleted?",
+        "options": [
+          "React throws a syntax error",
+          "It can cause mismatched component state and wrong DOM reuse",
+          "It disables CSS styling",
+          "It prevents useEffect from running"
+        ],
+        "correctIndex": 1,
+        "explanation": "Index keys shift when items are inserted/deleted, confusing React's reconciliation."
+      },
+      {
+        "id": "fs-4",
+        "skillId": "react_next",
+        "skillName": "React & Next.js",
+        "question": "When should you pass a dependency array `[userId]` to `useEffect`?",
+        "options": [
+          "To run the effect only once on mount",
+          "To re-run the effect whenever `userId` changes",
+          "To block rendering until the API responds",
+          "To store global state"
+        ],
+        "correctIndex": 1,
+        "explanation": "Listing `userId` ensures the side effect syncs whenever `userId` updates."
+      },
+      {
+        "id": "fs-5",
+        "skillId": "backend_apis",
+        "skillName": "Backend & REST APIs",
+        "question": "Which HTTP status code is most appropriate when request validation fails due to missing fields?",
+        "options": [
+          "200 OK",
+          "301 Moved Permanently",
+          "400 Bad Request",
+          "500 Internal Server Error"
+        ],
+        "correctIndex": 2,
+        "explanation": "400 Bad Request indicates client-side input/validation errors."
+      },
+      {
+        "id": "fs-6",
+        "skillId": "backend_apis",
+        "skillName": "Backend & REST APIs",
+        "question": "Why should you validate request bodies with a schema (like Zod) on the server even if the frontend validates?",
+        "options": [
+          "Because anyone can call your API directly with curl/Postman",
+          "To make CSS load faster",
+          "Because browsers don't support JSON",
+          "To avoid using HTTPS"
+        ],
+        "correctIndex": 0,
+        "explanation": "Client-side validation can be bypassed; server validation protects your API and database."
+      },
+      {
+        "id": "fs-7",
+        "skillId": "databases",
+        "skillName": "Databases & SQL",
+        "question": "What is the main purpose of adding an index to a database column like `email`?",
+        "options": [
+          "Encrypt passwords automatically",
+          "Speed up lookups/queries on that column",
+          "Prevent duplicate tables",
+          "Reduce disk usage to zero"
+        ],
+        "correctIndex": 1,
+        "explanation": "Indexes allow the DB engine to find rows without scanning the entire table."
+      },
+      {
+        "id": "fs-8",
+        "skillId": "databases",
+        "skillName": "Databases & SQL",
+        "question": "Which SQL clause filters rows *after* a `GROUP BY` aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "ORDER BY",
+          "LIMIT"
+        ],
+        "correctIndex": 1,
+        "explanation": "`WHERE` filters before grouping; `HAVING` filters grouped/aggregated results."
+      },
+      {
+        "id": "fs-9",
+        "skillId": "git_deploy",
+        "skillName": "Git & Deployment",
+        "question": "Why should `.env.local` never be committed to a public GitHub repo?",
+        "options": [
+          "Git cannot read .env files",
+          "It exposes private API keys and secrets to anyone online",
+          "It breaks npm install",
+          "It slows down React rendering"
+        ],
+        "correctIndex": 1,
+        "explanation": "Public repos are readable by everyone; secrets belong in `.env.local` and hosting env settings."
+      },
+      {
+        "id": "fs-10",
+        "skillId": "git_deploy",
+        "skillName": "Git & Deployment",
+        "question": "What does `git checkout -b feat/login` do?",
+        "options": [
+          "Deletes the main branch",
+          "Creates and switches to a new branch named `feat/login`",
+          "Pushes code directly to production",
+          "Undoes the last commit"
+        ],
+        "correctIndex": 1,
+        "explanation": "`-b` creates a new branch and checks it out so you don't work directly on `main`."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "fs-proj-1",
+        "title": "Personal Expense & Split Tracker",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "html_css_js",
+          "react_next"
+        ],
+        "stack": [
+          "React",
+          "Tailwind CSS",
+          "localStorage"
+        ],
+        "description": "Build an interactive expense tracker with category filters, monthly totals, and persistent state.",
+        "deliverables": [
+          "Responsive UI",
+          "Add/delete/filter expenses",
+          "Clean README with screenshots"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/topics/expense-tracker-react",
+        "referenceRepoLabel": "Explore React Expense Tracker Repos"
+      },
+      {
+        "id": "fs-proj-2",
+        "title": "URL Shortener with Analytics API",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "backend_apis",
+          "databases"
+        ],
+        "stack": [
+          "Next.js API Routes",
+          "PostgreSQL / Prisma",
+          "Zod"
+        ],
+        "description": "Create a full-stack URL shortener that validates URLs, stores click counts, and renders a click chart.",
+        "deliverables": [
+          "POST /api/shorten endpoint",
+          "Redirect route",
+          "Click analytics view"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/dubinc/dub",
+        "referenceRepoLabel": "Reference: Dub (Open-Source Next.js Link Shortener)"
+      },
+      {
+        "id": "fs-proj-3",
+        "title": "Team Kanban Board with Live Deploy",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "react_next",
+          "backend_apis",
+          "databases",
+          "git_deploy"
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Postgres",
+          "Vercel"
+        ],
+        "description": "Ship a deployed Kanban board with drag/move columns, REST API persistence, and clean PR history.",
+        "deliverables": [
+          "Deployed Vercel URL",
+          "Public GitHub repo",
+          "API error handling"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/calcom/cal.com",
+        "referenceRepoLabel": "Reference: Full-Stack Next.js Architecture"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Frontend & React Interview Handbook",
+        "url": "https://www.frontendinterviewhandbook.com/",
+        "type": "Guide"
+      },
+      {
+        "title": "MDN HTTP Status Codes & REST",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+        "type": "Cheat Sheet"
+      },
+      {
+        "title": "Full Stack Roadmap (roadmap.sh)",
+        "url": "https://roadmap.sh/full-stack",
+        "type": "Guide"
+      },
+      {
+        "title": "SQLBolt Interactive Practice",
+        "url": "https://sqlbolt.com/",
+        "type": "Practice"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Full Stack Intern / Junior Dev",
+        "companyType": "Product Startups (India & Remote)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "React",
+          "Next.js",
+          "REST APIs",
+          "SQL"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=full%20stack"
+      },
+      {
+        "title": "Frontend / Full Stack Engineer (Fresher)",
+        "companyType": "YC & Seed Startups",
+        "location": "Remote / Hybrid",
+        "skills": [
+          "TypeScript",
+          "React",
+          "Node.js"
+        ],
+        "applyUrl": "https://www.workatastartup.com/jobs?role=eng"
+      },
+      {
+        "title": "Software Engineer - Web",
+        "companyType": "Tech Companies (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "JavaScript",
+          "React",
+          "Databases"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Full%20Stack%20Developer%20Intern&location=India"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "aiml",
+    "title": "AI / ML Engineer",
+    "tagline": "Build, evaluate, and ship machine learning & LLM systems.",
+    "description": "Combine Python, math foundations, model training, and evaluation to solve real-world prediction and AI problems.",
+    "avgDemand": "Rapidly growing in AI-first startups & R&D",
+    "skills": [
+      {
+        "id": "python_ds",
+        "name": "Python & Data Structures",
+        "weight": 20,
+        "description": "Clean Python, NumPy, vectorized ops",
+        "recommendedSources": [
+          {
+            "title": "Striver A2Z DSA Course",
+            "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/",
+            "tag": "Sheet"
+          },
+          {
+            "title": "Corey Schafer Python Tutorials",
+            "url": "https://www.youtube.com/playlist?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "math_stats",
+        "name": "Math & Statistics",
+        "weight": 20,
+        "description": "Probability, linear algebra, distributions",
+        "recommendedSources": [
+          {
+            "title": "3Blue1Brown Linear Algebra",
+            "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+            "tag": "YouTube"
+          },
+          {
+            "title": "StatQuest with Josh Starmer",
+            "url": "https://www.youtube.com/@statquest",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "data_prep",
+        "name": "Data Analysis & Prep",
+        "weight": 20,
+        "description": "Pandas, cleaning, feature engineering",
+        "recommendedSources": [
+          {
+            "title": "CampusX 100 Days of ML (Pandas/EDA)",
+            "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+            "tag": "YouTube"
+          },
+          {
+            "title": "Kaggle Pandas Micro-Course",
+            "url": "https://www.kaggle.com/learn/pandas",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "ml_core",
+        "name": "ML Algorithms & Eval",
+        "weight": 25,
+        "description": "Regression, trees, overfitting, F1/ROC",
+        "recommendedSources": [
+          {
+            "title": "CampusX Machine Learning Playlist",
+            "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+            "tag": "YouTube"
+          },
+          {
+            "title": "Andrew Ng ML Specialization (Notes)",
+            "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "ml_deploy",
+        "name": "Model Serving & LLM APIs",
+        "weight": 15,
+        "description": "FastAPI, prompt evals, structured outputs",
+        "recommendedSources": [
+          {
+            "title": "CampusX FastAPI & ML Deployment",
+            "url": "https://fastapi.tiangolo.com/tutorial/",
+            "tag": "Docs"
+          },
+          {
+            "title": "Google Gemini API Quickstart",
+            "url": "https://ai.google.dev/gemini-api/docs",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Diagnose a Failing ML Model",
+      "prompt": "Your churn prediction model gets 98% accuracy on training data, but only 61% accuracy on unseen test data. What is happening and what is your first fix?",
+      "hint": "Compare train vs. test performance to spot memorization.",
+      "scenarioCode": "train_acc = 0.98\ntest_acc  = 0.61\nmodel = DecisionTreeClassifier(max_depth=None)",
+      "scenarioOptions": [
+        "Underfitting — increase max_depth even more",
+        "Overfitting — limit tree depth / add regularization / use cross-validation",
+        "Data leakage — delete the test set",
+        "Accuracy is fine, deploy immediately"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "An unconstrained Decision Tree (max_depth=None) memorizes training noise. Limiting depth or using cross-validation fixes overfitting."
+    },
+    "questionBank": [
+      {
+        "id": "ai-1",
+        "skillId": "python_ds",
+        "skillName": "Python & Data Structures",
+        "question": "Why is NumPy vectorization faster than a standard Python `for` loop on 1M numbers?",
+        "options": [
+          "NumPy skips floating-point math",
+          "NumPy executes contiguous C-level array operations without Python loop overhead",
+          "Python loops run on the GPU",
+          "NumPy compresses the numbers into strings"
+        ],
+        "correctIndex": 1,
+        "explanation": "NumPy arrays are typed and contiguous in memory, running compiled C loops."
+      },
+      {
+        "id": "ai-2",
+        "skillId": "python_ds",
+        "skillName": "Python & Data Structures",
+        "question": "Which Python data structure gives O(1) average lookup time for checking if an ID exists?",
+        "options": [
+          "list",
+          "tuple",
+          "set / dict",
+          "linked string"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hash-based `set` and `dict` provide average O(1) membership lookups."
+      },
+      {
+        "id": "ai-3",
+        "skillId": "math_stats",
+        "skillName": "Math & Statistics",
+        "question": "If a dataset has extreme salary outliers (e.g., 1 billionaire in 100 students), which center metric is more robust?",
+        "options": [
+          "Mean",
+          "Median",
+          "Max",
+          "Range"
+        ],
+        "correctIndex": 1,
+        "explanation": "Median is resistant to extreme outliers, unlike the arithmetic mean."
+      },
+      {
+        "id": "ai-4",
+        "skillId": "math_stats",
+        "skillName": "Math & Statistics",
+        "question": "In gradient descent, what happens if the learning rate is way too high?",
+        "options": [
+          "Training converges instantly",
+          "Loss oscillates or diverges instead of reaching a minimum",
+          "The dataset size doubles",
+          "Overfitting disappears"
+        ],
+        "correctIndex": 1,
+        "explanation": "Oversized steps overshoot the minimum and cause divergence."
+      },
+      {
+        "id": "ai-5",
+        "skillId": "data_prep",
+        "skillName": "Data Analysis & Prep",
+        "question": "Why must you fit a `StandardScaler` ONLY on training data, then `.transform()` the test data?",
+        "options": [
+          "To prevent test-set data leakage into training statistics",
+          "Because test data cannot be scaled",
+          "To reduce file size",
+          "Scikit-learn forbids fitting on test"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fitting on the whole dataset leaks test mean/variance into your model evaluation."
+      },
+      {
+        "id": "ai-6",
+        "skillId": "data_prep",
+        "skillName": "Data Analysis & Prep",
+        "question": "How should you encode a nominal categorical feature like `city` (`Delhi`, `Mumbai`, `Pune`) for linear models?",
+        "options": [
+          "Assign 1, 2, 3 directly",
+          "One-Hot Encoding",
+          "Drop the column always",
+          "Square root transform"
+        ],
+        "correctIndex": 1,
+        "explanation": "One-Hot Encoding avoids implying a fake numeric order between cities."
+      },
+      {
+        "id": "ai-7",
+        "skillId": "ml_core",
+        "skillName": "ML Algorithms & Eval",
+        "question": "In fraud detection where 99% of transactions are legit, why is `Accuracy` a misleading metric?",
+        "options": [
+          "A dumb model predicting 'Not Fraud' always gets 99% accuracy while catching 0 fraud",
+          "Accuracy cannot be computed on binary labels",
+          "Precision is always 100%",
+          "It requires a GPU"
+        ],
+        "correctIndex": 0,
+        "explanation": "For imbalanced classes, Precision, Recall, and F1/PR-AUC matter far more than raw accuracy."
+      },
+      {
+        "id": "ai-8",
+        "skillId": "ml_core",
+        "skillName": "ML Algorithms & Eval",
+        "question": "What does k-fold cross-validation give you?",
+        "options": [
+          "A more reliable estimate of generalization across different splits",
+          "Faster inference in production",
+          "Automatic hyperparameter tuning with zero compute",
+          "More training rows"
+        ],
+        "correctIndex": 0,
+        "explanation": "K-fold averages performance across k different train/val splits."
+      },
+      {
+        "id": "ai-9",
+        "skillId": "ml_deploy",
+        "skillName": "Model Serving & LLM APIs",
+        "question": "Why do production LLM apps enforce JSON schema validation (like Zod/Pydantic) on model outputs?",
+        "options": [
+          "LLMs occasionally return extra prose or malformed fields that break UI code",
+          "To make the model train faster",
+          "To avoid paying for tokens",
+          "Because HTTP only sends XML"
+        ],
+        "correctIndex": 0,
+        "explanation": "Schema validation guarantees predictable fields and lets you trigger fallbacks safely."
+      },
+      {
+        "id": "ai-10",
+        "skillId": "ml_deploy",
+        "skillName": "Model Serving & LLM APIs",
+        "question": "What is the main benefit of serving a trained model behind a FastAPI endpoint?",
+        "options": [
+          "Any frontend or service can send inputs and get predictions over HTTP",
+          "It automatically retrains the model every second",
+          "It replaces Python with HTML",
+          "It removes the need for evaluation"
+        ],
+        "correctIndex": 0,
+        "explanation": "Wrapping inference in an API decouples model serving from client UIs."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "ai-proj-1",
+        "title": "Student Placement Predictor (End-to-End ML)",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "python_ds",
+          "data_prep"
+        ],
+        "stack": [
+          "Python",
+          "Pandas",
+          "Scikit-learn"
+        ],
+        "description": "Clean a tabular dataset, handle missing values, compare Logistic Regression vs Random Forest, and explain feature importance.",
+        "deliverables": [
+          "Clean Jupyter notebook",
+          "Confusion matrix & F1 report",
+          "README insights"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/campusx-official/laptop-price-predictor-regression-project",
+        "referenceRepoLabel": "Reference: CampusX End-to-End ML Project"
+      },
+      {
+        "id": "ai-proj-2",
+        "title": "Resume-to-JD Semantic Matcher API",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "ml_core",
+          "ml_deploy"
+        ],
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Embeddings / Gemini"
+        ],
+        "description": "Build an API that scores resume-job fit, highlights missing keywords, and logs latency.",
+        "deliverables": [
+          "FastAPI /match endpoint",
+          "Evaluation test cases",
+          "Swagger docs screenshot"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/srbhr/Resume-Matcher",
+        "referenceRepoLabel": "Reference: Open-Source AI Resume Matcher"
+      },
+      {
+        "id": "ai-proj-3",
+        "title": "Churn Early-Warning App with Live UI",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "math_stats",
+          "data_prep",
+          "ml_core",
+          "ml_deploy"
+        ],
+        "stack": [
+          "Scikit-learn",
+          "FastAPI",
+          "Next.js / Streamlit"
+        ],
+        "description": "Train a calibrated classifier, expose predictions via API, and build a clean dashboard showing risk drivers.",
+        "deliverables": [
+          "Deployed demo URL",
+          "Public GitHub repo",
+          "Model card in README"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/fastapi/full-stack-fastapi-template",
+        "referenceRepoLabel": "Reference: FastAPI + ML Production Template"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "type": "Guide"
+      },
+      {
+        "title": "Scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "type": "Cheat Sheet"
+      },
+      {
+        "title": "AI/ML Roadmap (roadmap.sh)",
+        "url": "https://roadmap.sh/ai-data-scientist",
+        "type": "Guide"
+      },
+      {
+        "title": "Kaggle Learn Micro-Courses",
+        "url": "https://www.kaggle.com/learn",
+        "type": "Practice"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "AI / ML Engineering Intern",
+        "companyType": "AI Startups (Unstop)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "Python",
+          "Scikit-learn",
+          "LLM APIs"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=machine%20learning"
+      },
+      {
+        "title": "Junior GenAI / ML Engineer",
+        "companyType": "High-Growth Startups",
+        "location": "Remote / Hybrid",
+        "skills": [
+          "Python",
+          "FastAPI",
+          "RAG / Evals"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=AI%20ML%20Engineer%20Intern&location=India"
+      },
+      {
+        "title": "Applied AI Engineer (Entry Level)",
+        "companyType": "YC AI Companies",
+        "location": "Remote",
+        "skills": [
+          "Python",
+          "ML Core",
+          "Model Serving"
+        ],
+        "applyUrl": "https://www.workatastartup.com/jobs?role=eng"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "datascience",
+    "title": "Data Scientist",
+    "tagline": "Turn messy data into clear decisions and business insights.",
+    "description": "Query databases, run statistical experiments, visualize trends, and build predictive models that guide product teams.",
+    "avgDemand": "Strong demand in fintech, SaaS & analytics",
+    "skills": [
+      {
+        "id": "sql_query",
+        "name": "SQL & Data Extraction",
+        "weight": 25,
+        "description": "Joins, CTEs, window functions",
+        "recommendedSources": [
+          {
+            "title": "Mode Analytics SQL Tutorial",
+            "url": "https://mode.com/sql-tutorial/",
+            "tag": "Interactive"
+          },
+          {
+            "title": "Ankit Bansal Complex SQL",
+            "url": "https://www.youtube.com/@ankitbansal6",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "python_pandas",
+        "name": "Python & Pandas",
+        "weight": 20,
+        "description": "Dataframes, cleaning, grouping",
+        "recommendedSources": [
+          {
+            "title": "Kaggle Data Cleaning & Pandas",
+            "url": "https://www.kaggle.com/learn/data-cleaning",
+            "tag": "Interactive"
+          },
+          {
+            "title": "Keith Galli Pandas Tutorial",
+            "url": "https://www.youtube.com/watch?v=vmEHCJofslg",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "stats_ab",
+        "name": "Statistics & A/B Testing",
+        "weight": 25,
+        "description": "Hypothesis tests, p-values, confidence",
+        "recommendedSources": [
+          {
+            "title": "StatQuest Statistics & Hypothesis Testing",
+            "url": "https://www.youtube.com/@statquest",
+            "tag": "YouTube"
+          },
+          {
+            "title": "Seeing Theory (Visual Stats)",
+            "url": "https://seeing-theory.brown.edu/",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "viz_story",
+        "name": "Data Viz & Storytelling",
+        "weight": 15,
+        "description": "Clear charts, executive insights",
+        "recommendedSources": [
+          {
+            "title": "Storytelling with Data Guide",
+            "url": "https://www.storytellingwithdata.com/blog",
+            "tag": "Guide"
+          },
+          {
+            "title": "Kaggle Data Visualization",
+            "url": "https://www.kaggle.com/learn/data-visualization",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "applied_ml",
+        "name": "Applied Predictive Modeling",
+        "weight": 15,
+        "description": "Forecasting, clustering, regression",
+        "recommendedSources": [
+          {
+            "title": "Scikit-learn User Guide",
+            "url": "https://scikit-learn.org/stable/user_guide.html",
+            "tag": "Docs"
+          },
+          {
+            "title": "CampusX End-to-End ML Projects",
+            "url": "https://www.youtube.com/@campusx-official",
+            "tag": "YouTube"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Spot the Flawed A/B Test",
+      "prompt": "A product manager ran an A/B test on a checkout button for 1 day (50 users total), saw p = 0.24, and wants to ship Variant B. What do you advise?",
+      "hint": "Check sample size and statistical significance (p < 0.05).",
+      "scenarioCode": "users_A = 25, conv_A = 4 (16%)\nusers_B = 25, conv_B = 6 (24%)\np_value = 0.24",
+      "scenarioOptions": [
+        "Ship Variant B immediately, 24% > 16%",
+        "Wait — sample size is too small and p = 0.24 is not statistically significant",
+        "Delete Group A and keep testing Group B only",
+        "Convert p-value to percentage and ship"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "With only 50 users and p = 0.24 (> 0.05), the difference is likely random noise. Run the test longer until power is met."
+    },
+    "questionBank": [
+      {
+        "id": "ds-1",
+        "skillId": "sql_query",
+        "skillName": "SQL & Data Extraction",
+        "question": "Which SQL feature lets you compute a running total per user without collapsing rows?",
+        "options": [
+          "GROUP BY",
+          "Window functions (SUM() OVER ...)",
+          "DISTINCT",
+          "INNER JOIN"
+        ],
+        "correctIndex": 1,
+        "explanation": "Window functions compute aggregates across partitions while preserving individual rows."
+      },
+      {
+        "id": "ds-2",
+        "skillId": "sql_query",
+        "skillName": "SQL & Data Extraction",
+        "question": "What does a `LEFT JOIN` return?",
+        "options": [
+          "Only matching rows from both tables",
+          "All rows from the left table, plus matching rows from the right (or NULL)",
+          "Only unmatched rows",
+          "Cartesian product always"
+        ],
+        "correctIndex": 1,
+        "explanation": "LEFT JOIN preserves every row from the left table."
+      },
+      {
+        "id": "ds-3",
+        "skillId": "python_pandas",
+        "skillName": "Python & Pandas",
+        "question": "In Pandas, what does `df.groupby('city')['revenue'].mean()` return?",
+        "options": [
+          "Total rows in df",
+          "Average revenue for each unique city",
+          "A sorted list of cities only",
+          "Missing values count"
+        ],
+        "correctIndex": 1,
+        "explanation": "`groupby` splits by city and aggregates the mean revenue per group."
+      },
+      {
+        "id": "ds-4",
+        "skillId": "python_pandas",
+        "skillName": "Python & Pandas",
+        "question": "Which method helps inspect missing values across all columns quickly?",
+        "options": [
+          "df.isna().sum()",
+          "df.head(1)",
+          "df.columns.upper()",
+          "df.drop_duplicates()"
+        ],
+        "correctIndex": 0,
+        "explanation": "`df.isna().sum()` counts NaN/null values per column."
+      },
+      {
+        "id": "ds-5",
+        "skillId": "stats_ab",
+        "skillName": "Statistics & A/B Testing",
+        "question": "What does a p-value of 0.03 mean in an A/B test (alpha = 0.05)?",
+        "options": [
+          "There is a 97% chance the product will make money",
+          "If the null hypothesis were true, seeing a difference this extreme has a 3% chance",
+          "3% of users liked the feature",
+          "The test failed"
+        ],
+        "correctIndex": 1,
+        "explanation": "A p-value measures how likely the observed data is assuming no real effect (null)."
+      },
+      {
+        "id": "ds-6",
+        "skillId": "stats_ab",
+        "skillName": "Statistics & A/B Testing",
+        "question": "Why shouldn't you 'peek' and stop an A/B test the moment p < 0.05 on day 1?",
+        "options": [
+          "It inflates false positive rates significantly",
+          "SQL crashes",
+          "Users notice the p-value",
+          "It makes sample size too large"
+        ],
+        "correctIndex": 0,
+        "explanation": "Repeated peeking inflates Type I error (false positives)."
+      },
+      {
+        "id": "ds-7",
+        "skillId": "viz_story",
+        "skillName": "Data Viz & Storytelling",
+        "question": "Which chart is clearest for comparing a trend over 12 months?",
+        "options": [
+          "Pie chart",
+          "Line chart",
+          "3D radar",
+          "Scatter plot without axes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Line charts show continuous time-series trends cleanly."
+      },
+      {
+        "id": "ds-8",
+        "skillId": "viz_story",
+        "skillName": "Data Viz & Storytelling",
+        "question": "What makes a data insight actionable for a business stakeholder?",
+        "options": [
+          "Listing 40 raw columns",
+          "Connecting the metric change to a clear recommendation and expected impact",
+          "Using rainbow gradients",
+          "Hiding sample sizes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Stakeholders need 'So what?' and 'What should we do next?'."
+      },
+      {
+        "id": "ds-9",
+        "skillId": "applied_ml",
+        "skillName": "Applied Predictive Modeling",
+        "question": "Which technique groups customers into segments when you have NO pre-existing labels?",
+        "options": [
+          "Linear Regression",
+          "K-Means Clustering",
+          "Logistic Regression",
+          "Decision Tree Classifier"
+        ],
+        "correctIndex": 1,
+        "explanation": "K-Means is unsupervised clustering for unlabeled segmentation."
+      },
+      {
+        "id": "ds-10",
+        "skillId": "applied_ml",
+        "skillName": "Applied Predictive Modeling",
+        "question": "If a regression model predicts house prices, which metric measures average error in the same unit (rupees/dollars)?",
+        "options": [
+          "RMSE / MAE",
+          "Accuracy",
+          "F1-Score",
+          "ROC-AUC"
+        ],
+        "correctIndex": 0,
+        "explanation": "MAE and RMSE measure continuous prediction error in target units."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "ds-proj-1",
+        "title": "E-Commerce Cohort & Funnel Analysis",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "sql_query",
+          "viz_story"
+        ],
+        "stack": [
+          "SQL",
+          "Pandas",
+          "Matplotlib / Recharts"
+        ],
+        "description": "Analyze where users drop off from visit -> cart -> checkout and write a 1-page executive summary.",
+        "deliverables": [
+          "SQL queries file",
+          "Funnel chart",
+          "3 actionable product recommendations"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/topics/cohort-analysis",
+        "referenceRepoLabel": "Explore Cohort & Funnel Analysis Repos"
+      },
+      {
+        "id": "ds-proj-2",
+        "title": "A/B Test Simulator & Experiment Analyzer",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "python_pandas",
+          "stats_ab"
+        ],
+        "stack": [
+          "Python",
+          "SciPy",
+          "Streamlit"
+        ],
+        "description": "Build a tool that takes control/variant conversion data and outputs p-value, confidence interval, and ship/hold advice.",
+        "deliverables": [
+          "Statistical test module",
+          "Interactive UI",
+          "Edge-case tests"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/topics/ab-testing-python",
+        "referenceRepoLabel": "Explore Python A/B Testing Repos"
+      },
+      {
+        "id": "ds-proj-3",
+        "title": "Customer Segmentation & LTV Dashboard",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "sql_query",
+          "python_pandas",
+          "applied_ml",
+          "viz_story"
+        ],
+        "stack": [
+          "Python",
+          "Scikit-learn",
+          "SQL",
+          "Dashboard"
+        ],
+        "description": "Cluster users using RFM metrics and present retention strategies per segment.",
+        "deliverables": [
+          "Public GitHub repo",
+          "Cluster profiles",
+          "Live dashboard link"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/topics/customer-segmentation",
+        "referenceRepoLabel": "Explore RFM Segmentation Repos"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "type": "Practice"
+      },
+      {
+        "title": "Data Science Interview Prep",
+        "url": "https://roadmap.sh/ai-data-scientist",
+        "type": "Guide"
+      },
+      {
+        "title": "Seeing Theory (Visual Stats)",
+        "url": "https://seeing-theory.brown.edu/",
+        "type": "Guide"
+      },
+      {
+        "title": "StrataScratch SQL Questions",
+        "url": "https://www.stratascratch.com/",
+        "type": "Practice"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Data Science / Analytics Intern",
+        "companyType": "Fintech & SaaS (Unstop)",
+        "location": "Gurugram / Bengaluru",
+        "skills": [
+          "SQL",
+          "Pandas",
+          "A/B Testing"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=data%20science"
+      },
+      {
+        "title": "Junior Product Analyst",
+        "companyType": "E-Commerce & Consumer Tech",
+        "location": "Bengaluru / Mumbai",
+        "skills": [
+          "SQL",
+          "Statistics",
+          "Data Viz"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst%20Intern&location=India"
+      },
+      {
+        "title": "Associate Data Scientist",
+        "companyType": "Analytics Teams",
+        "location": "Hybrid / Remote",
+        "skills": [
+          "Python",
+          "SQL",
+          "Applied ML"
+        ],
+        "applyUrl": "https://wellfound.com/role/l/data-scientist/india"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "backend",
+    "title": "Backend & Cloud Engineer",
+    "tagline": "Power scalable APIs, databases, and reliable cloud systems.",
+    "description": "Architect fast APIs, secure authentication, optimize database queries, and deploy containerized services.",
+    "avgDemand": "Core backbone role in every tech company",
+    "skills": [
+      {
+        "id": "lang_oop",
+        "name": "Node / Python & Clean Code",
+        "weight": 20,
+        "description": "Async I/O, error handling, modules",
+        "recommendedSources": [
+          {
+            "title": "Striver A2Z DSA & Clean Code",
+            "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/",
+            "tag": "Sheet"
+          },
+          {
+            "title": "Hussein Nasser Backend Engineering",
+            "url": "https://www.youtube.com/@hnasr",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "api_auth",
+        "name": "REST APIs & Auth",
+        "weight": 25,
+        "description": "JWT/Sessions, rate limiting, validation",
+        "recommendedSources": [
+          {
+            "title": "OWASP REST Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+            "tag": "Docs"
+          },
+          {
+            "title": "Piyush Garg Backend & Auth",
+            "url": "https://www.youtube.com/@piyushgargdev",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "db_design",
+        "name": "Databases & Indexing",
+        "weight": 25,
+        "description": "ACID, normalization, query tuning",
+        "recommendedSources": [
+          {
+            "title": "Use The Index, Luke (SQL Indexing)",
+            "url": "https://use-the-index-luke.com/",
+            "tag": "Guide"
+          },
+          {
+            "title": "PostgreSQL Exercises",
+            "url": "https://pgexercises.com/",
+            "tag": "Practice"
+          }
+        ]
+      },
+      {
+        "id": "caching_sys",
+        "name": "Caching & System Design",
+        "weight": 15,
+        "description": "Redis, queues, load balancing",
+        "recommendedSources": [
+          {
+            "title": "System Design Primer (GitHub)",
+            "url": "https://github.com/donnemartin/system-design-primer",
+            "tag": "GitHub"
+          },
+          {
+            "title": "Redis University Free Courses",
+            "url": "https://redis.io/learn/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "docker_ci",
+        "name": "Docker, Linux & CI/CD",
+        "weight": 15,
+        "description": "Containers, logs, GitHub Actions",
+        "recommendedSources": [
+          {
+            "title": "TechWorld with Nana Docker",
+            "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+            "tag": "YouTube"
+          },
+          {
+            "title": "GitHub Actions Quickstart",
+            "url": "https://docs.github.com/en/actions/quickstart",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Fix the Slow API Endpoint",
+      "prompt": "Your `/api/orders` endpoint takes 4.2 seconds because it runs 1 query for 50 orders, then loops to run 50 separate queries for each user's name. What is this bug called and how do you fix it?",
+      "hint": "1 query + N queries = ?",
+      "scenarioCode": "const orders = await db.query('SELECT * FROM orders LIMIT 50');\nfor (const o of orders) {\n  o.user = await db.query('SELECT name FROM users WHERE id = ?', [o.userId]);\n}",
+      "scenarioOptions": [
+        "Memory leak — restart the server hourly",
+        "N+1 Query Problem — use a single SQL JOIN or WHERE id IN (...)",
+        "CORS error — add headers",
+        "Race condition — remove async/await"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "This is the classic N+1 query problem. Replacing the loop with a single JOIN or batched `IN` query drops latency from seconds to milliseconds."
+    },
+    "questionBank": [
+      {
+        "id": "be-1",
+        "skillId": "lang_oop",
+        "skillName": "Node / Python & Clean Code",
+        "question": "Why is non-blocking async I/O important for a backend API server?",
+        "options": [
+          "It lets the server handle other incoming requests while waiting on DB/network calls",
+          "It makes CPU math 100x faster",
+          "It removes the need for a database",
+          "It encrypts JSON"
+        ],
+        "correctIndex": 0,
+        "explanation": "Async I/O prevents threads from sitting idle while waiting for slow network/DB responses."
+      },
+      {
+        "id": "be-2",
+        "skillId": "lang_oop",
+        "skillName": "Node / Python & Clean Code",
+        "question": "What should a well-designed API return when an unexpected unhandled exception occurs?",
+        "options": [
+          "Full database password and stack trace",
+          "500 Internal Server Error with a generic safe message, while logging details server-side",
+          "200 OK with empty body",
+          "404 Not Found"
+        ],
+        "correctIndex": 1,
+        "explanation": "Never leak internal stack traces or secrets to clients; log them privately."
+      },
+      {
+        "id": "be-3",
+        "skillId": "api_auth",
+        "skillName": "REST APIs & Auth",
+        "question": "How should user passwords ALWAYS be stored in a database?",
+        "options": [
+          "Plain text",
+          "Base64 encoded",
+          "Salted slow hash (e.g. bcrypt / Argon2)",
+          "Encrypted with a hardcoded key in frontend"
+        ],
+        "correctIndex": 2,
+        "explanation": "Salted adaptive hashes like bcrypt/Argon2 resist rainbow tables and brute-force attacks."
+      },
+      {
+        "id": "be-4",
+        "skillId": "api_auth",
+        "skillName": "REST APIs & Auth",
+        "question": "What does rate limiting protect your API against?",
+        "options": [
+          "SQL syntax errors",
+          "Brute-force attacks, scraping, and accidental DDoS spikes",
+          "Slow CSS",
+          "Missing Git commits"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rate limiting caps requests per IP/user to keep services stable and secure."
+      },
+      {
+        "id": "be-5",
+        "skillId": "db_design",
+        "skillName": "Databases & Indexing",
+        "question": "What does the 'A' (Atomicity) in ACID transactions guarantee?",
+        "options": [
+          "Either all operations in the transaction succeed, or none are applied",
+          "Queries run automatically every hour",
+          "Data is stored in JSON",
+          "All tables have 1 column"
+        ],
+        "correctIndex": 0,
+        "explanation": "Atomicity prevents partial updates (e.g. debiting account A without crediting account B)."
+      },
+      {
+        "id": "be-6",
+        "skillId": "db_design",
+        "skillName": "Databases & Indexing",
+        "question": "When is a database index actually harmful if overused?",
+        "options": [
+          "It slows down INSERT/UPDATE/DELETE writes because indexes must also be updated",
+          "It deletes rows",
+          "It breaks SELECT queries",
+          "It disables foreign keys"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every extra index adds write overhead and storage cost."
+      },
+      {
+        "id": "be-7",
+        "skillId": "caching_sys",
+        "skillName": "Caching & System Design",
+        "question": "Why put Redis in front of PostgreSQL for frequently read, rarely changing data?",
+        "options": [
+          "In-memory reads are sub-millisecond and reduce load on the primary DB",
+          "Redis replaces SQL joins",
+          "Postgres cannot store strings",
+          "Redis persists nothing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Caching hot reads in memory drastically lowers latency and DB CPU usage."
+      },
+      {
+        "id": "be-8",
+        "skillId": "caching_sys",
+        "skillName": "Caching & System Design",
+        "question": "Why offload heavy tasks like sending 1,000 emails to a background job queue?",
+        "options": [
+          "So the HTTP request responds immediately instead of timing out",
+          "Because emails require 3D graphics",
+          "To avoid using SMTP",
+          "To make the database bigger"
+        ],
+        "correctIndex": 0,
+        "explanation": "Queues decouple slow background work from user-facing API latency."
+      },
+      {
+        "id": "be-9",
+        "skillId": "docker_ci",
+        "skillName": "Docker, Linux & CI/CD",
+        "question": "What problem does Docker solve for backend teams?",
+        "options": [
+          "Packages app + runtime + dependencies so it runs identically everywhere",
+          "Writes unit tests automatically",
+          "Replaces GitHub",
+          "Doubles internet speed"
+        ],
+        "correctIndex": 0,
+        "explanation": "Containers eliminate 'works on my machine' environment mismatches."
+      },
+      {
+        "id": "be-10",
+        "skillId": "docker_ci",
+        "skillName": "Docker, Linux & CI/CD",
+        "question": "What should a CI pipeline run on every Pull Request before merging?",
+        "options": [
+          "Linting, type-checking, and automated tests",
+          "Manual screenshots only",
+          "Database wipe",
+          "Nothing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Automated checks catch regressions before broken code hits `main`."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "be-proj-1",
+        "title": "Rate-Limited Auth & Notes REST API",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "lang_oop",
+          "api_auth"
+        ],
+        "stack": [
+          "Node.js / FastAPI",
+          "JWT",
+          "Zod"
+        ],
+        "description": "Build a clean REST API with bcrypt password hashing, JWT auth middleware, and IP rate limiting.",
+        "deliverables": [
+          "Swagger/OpenAPI docs",
+          "Unit tests",
+          "Postman collection"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/hagopj13/node-express-boilerplate",
+        "referenceRepoLabel": "Reference: Production Node REST API Boilerplate"
+      },
+      {
+        "id": "be-proj-2",
+        "title": "High-Speed Cached Leaderboard Service",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "db_design",
+          "caching_sys"
+        ],
+        "stack": [
+          "Postgres",
+          "Redis",
+          "Docker"
+        ],
+        "description": "Design a transactional score service backed by Postgres with Redis caching and benchmark before/after latency.",
+        "deliverables": [
+          "Docker Compose setup",
+          "Benchmark comparison",
+          "Clean schema"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/redis/redis-om-node",
+        "referenceRepoLabel": "Reference: Redis + Node Caching Patterns"
+      },
+      {
+        "id": "be-proj-3",
+        "title": "Webhook & Background Job Processor",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "api_auth",
+          "db_design",
+          "caching_sys",
+          "docker_ci"
+        ],
+        "stack": [
+          "Node/Python",
+          "Queue",
+          "Postgres",
+          "GitHub Actions"
+        ],
+        "description": "Ingest webhooks reliably with idempotency keys, retry failed jobs, and run CI tests on every PR.",
+        "deliverables": [
+          "Public GitHub repo",
+          "CI workflow green badge",
+          "Architecture diagram"
+        ],
+        "status": "not_started",
+        "referenceRepoUrl": "https://github.com/triggerdotdev/trigger.dev",
+        "referenceRepoLabel": "Reference: Background Jobs & Webhook Engine"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "System Design Primer",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "type": "System Design"
+      },
+      {
+        "title": "Backend Roadmap (roadmap.sh)",
+        "url": "https://roadmap.sh/backend",
+        "type": "Guide"
+      },
+      {
+        "title": "PostgreSQL Exercises",
+        "url": "https://pgexercises.com/",
+        "type": "Practice"
+      },
+      {
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/",
+        "type": "Cheat Sheet"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Backend Engineering Intern",
+        "companyType": "SaaS & Infra Startups (Unstop)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "Node.js / Python",
+          "REST APIs",
+          "SQL"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=backend%20developer"
+      },
+      {
+        "title": "Junior Backend / Cloud Engineer",
+        "companyType": "Product Companies (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "Databases",
+          "Redis",
+          "Docker"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Backend%20Developer%20Intern&location=India"
+      },
+      {
+        "title": "Platform / API Engineer",
+        "companyType": "YC Startups",
+        "location": "Remote",
+        "skills": [
+          "APIs",
+          "Postgres",
+          "CI/CD"
+        ],
+        "applyUrl": "https://www.workatastartup.com/jobs?role=eng"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity Engineer",
+    "tagline": "Defend apps, networks, and cloud systems from real-world attacks.",
+    "description": "Audit vulnerabilities, secure web apps (OWASP), monitor network traffic, and respond to security incidents.",
+    "avgDemand": "High demand in fintech, enterprise & security teams",
+    "skills": [
+      {
+        "id": "net_sec",
+        "name": "Networking & Linux",
+        "weight": 20,
+        "description": "TCP/IP, DNS, firewalls, Linux CLI",
+        "recommendedSources": [
+          {
+            "title": "NetworkChuck Networking & Linux",
+            "url": "https://www.youtube.com/@NetworkChuck",
+            "tag": "YouTube"
+          },
+          {
+            "title": "TryHackMe Pre-Security Path",
+            "url": "https://tryhackme.com/path/outline/presecurity",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "web_owasp",
+        "name": "Web Security & OWASP",
+        "weight": 25,
+        "description": "XSS, SQLi, CSRF, auth flaws",
+        "recommendedSources": [
+          {
+            "title": "PortSwigger Web Security Academy",
+            "url": "https://portswigger.net/web-security",
+            "tag": "Interactive"
+          },
+          {
+            "title": "OWASP Top 10 Guide",
+            "url": "https://owasp.org/www-project-top-ten/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "vuln_test",
+        "name": "PenTesting & Tools",
+        "weight": 20,
+        "description": "Nmap, Burp Suite, Wireshark",
+        "recommendedSources": [
+          {
+            "title": "TryHackMe Jr Penetration Tester",
+            "url": "https://tryhackme.com/path/outline/jrpenetrationtester",
+            "tag": "Interactive"
+          },
+          {
+            "title": "Hack The Box Academy",
+            "url": "https://academy.hackthebox.com/",
+            "tag": "Practice"
+          }
+        ]
+      },
+      {
+        "id": "sec_ops",
+        "name": "SOC & Incident Response",
+        "weight": 20,
+        "description": "SIEM logs, threat hunting, triage",
+        "recommendedSources": [
+          {
+            "title": "LetsDefend SOC Analyst Path",
+            "url": "https://letsdefend.io/",
+            "tag": "Interactive"
+          },
+          {
+            "title": "MITRE ATT&CK Matrix",
+            "url": "https://attack.mitre.org/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "python_sec",
+        "name": "Security Scripting (Python)",
+        "weight": 15,
+        "description": "Automating scans, log parsing",
+        "recommendedSources": [
+          {
+            "title": "Automate the Boring Stuff (Python)",
+            "url": "https://automatetheboringstuff.com/",
+            "tag": "Book"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Spot the SQL Injection Bug",
+      "prompt": "A login query builds SQL using string concatenation. An attacker enters admin' OR '1'='1 and logs in without a password. How do you fix this?",
+      "hint": "Separate SQL structure from user data.",
+      "scenarioCode": "const q = `SELECT * FROM users WHERE email = '${email}' AND pass = '${pass}'`;",
+      "scenarioOptions": [
+        "Hide the error message on the frontend",
+        "Use Parameterized Queries / Prepared Statements",
+        "Base64-encode the password before concatenating",
+        "Switch from GET to POST only"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "Parameterized queries treat user input strictly as data, never executable SQL."
+    },
+    "questionBank": [
+      {
+        "id": "cs-1",
+        "skillId": "net_sec",
+        "skillName": "Networking & Linux",
+        "question": "Which port does HTTPS use by default?",
+        "options": [
+          "22",
+          "80",
+          "443",
+          "3306"
+        ],
+        "correctIndex": 2,
+        "explanation": "HTTPS runs over TLS on port 443."
+      },
+      {
+        "id": "cs-2",
+        "skillId": "net_sec",
+        "skillName": "Networking & Linux",
+        "question": "What does `chmod 600 id_rsa` enforce on Linux?",
+        "options": [
+          "Everyone can read/write",
+          "Only the owner can read and write the private key",
+          "File becomes executable by all",
+          "Deletes the key"
+        ],
+        "correctIndex": 1,
+        "explanation": "600 grants rw------- to the owner only, required for SSH keys."
+      },
+      {
+        "id": "cs-3",
+        "skillId": "web_owasp",
+        "skillName": "Web Security & OWASP",
+        "question": "What does Cross-Site Scripting (XSS) allow an attacker to do?",
+        "options": [
+          "Run malicious JavaScript in a victim browser",
+          "Reboot the database server",
+          "Bypass TLS certificates",
+          "Delete Git history"
+        ],
+        "correctIndex": 0,
+        "explanation": "XSS injects untrusted scripts into pages viewed by other users."
+      },
+      {
+        "id": "cs-4",
+        "skillId": "web_owasp",
+        "skillName": "Web Security & OWASP",
+        "question": "Which cookie flag prevents client-side JS (`document.cookie`) from reading a session token?",
+        "options": [
+          "Secure",
+          "HttpOnly",
+          "Max-Age",
+          "Domain"
+        ],
+        "correctIndex": 1,
+        "explanation": "HttpOnly blocks JavaScript access to sensitive session cookies."
+      },
+      {
+        "id": "cs-5",
+        "skillId": "vuln_test",
+        "skillName": "PenTesting & Tools",
+        "question": "Which tool is primarily used to intercept and modify HTTP requests between browser and server?",
+        "options": [
+          "Nmap",
+          "Burp Suite",
+          "Git",
+          "Docker"
+        ],
+        "correctIndex": 1,
+        "explanation": "Burp Suite acts as an intercepting proxy for web app security testing."
+      },
+      {
+        "id": "cs-6",
+        "skillId": "vuln_test",
+        "skillName": "PenTesting & Tools",
+        "question": "What is `nmap` mainly used for?",
+        "options": [
+          "Port scanning & service discovery",
+          "Encrypting hard drives",
+          "Building React apps",
+          "Managing SQL schemas"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nmap discovers open ports, running services, and hosts on a network."
+      },
+      {
+        "id": "cs-7",
+        "skillId": "sec_ops",
+        "skillName": "SOC & Incident Response",
+        "question": "Why do SOC teams centralize logs in a SIEM?",
+        "options": [
+          "To correlate alerts across servers, firewalls, and endpoints in one place",
+          "To speed up CSS",
+          "To replace passwords",
+          "To compress images"
+        ],
+        "correctIndex": 0,
+        "explanation": "A SIEM aggregates and correlates security events to spot attacks."
+      },
+      {
+        "id": "cs-8",
+        "skillId": "sec_ops",
+        "skillName": "SOC & Incident Response",
+        "question": "What is the Principle of Least Privilege?",
+        "options": [
+          "Give users/services only the minimum permissions needed for their job",
+          "Make every user an admin",
+          "Disable all logins",
+          "Store keys in public repos"
+        ],
+        "correctIndex": 0,
+        "explanation": "Least privilege limits blast radius if an account is compromised."
+      },
+      {
+        "id": "cs-9",
+        "skillId": "python_sec",
+        "skillName": "Security Scripting (Python)",
+        "question": "Why parse auth logs with Python regex/scripts?",
+        "options": [
+          "Quickly detect brute-force IP spikes across thousands of lines",
+          "Replace firewalls",
+          "Compile C++",
+          "Run SQL"
+        ],
+        "correctIndex": 0,
+        "explanation": "Scripting automates repetitive triage and anomaly detection."
+      },
+      {
+        "id": "cs-10",
+        "skillId": "python_sec",
+        "skillName": "Security Scripting (Python)",
+        "question": "Which Python module helps make HTTP requests when testing API security?",
+        "options": [
+          "requests / httpx",
+          "turtle",
+          "tkinter",
+          "math"
+        ],
+        "correctIndex": 0,
+        "explanation": "requests/httpx lets you script automated API checks."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "cs-proj-1",
+        "title": "Password Strength & Breach Auditor CLI",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "python_sec",
+          "web_owasp"
+        ],
+        "stack": [
+          "Python",
+          "SHA-1 k-Anonymity API"
+        ],
+        "description": "Build a CLI that checks password entropy and safely queries HaveIBeenPwned without sending plaintext.",
+        "deliverables": [
+          "Python CLI script",
+          "Unit tests",
+          "Security README"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/password-strength-checker",
+        "referenceRepoLabel": "Explore Security CLI Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "cs-proj-2",
+        "title": "Vulnerable Web App Audit & Patch Report",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "web_owasp",
+          "vuln_test"
+        ],
+        "stack": [
+          "OWASP Juice Shop",
+          "Burp Suite"
+        ],
+        "description": "Find 5 OWASP Top 10 bugs on a legal lab app, document PoCs, and write the exact code fixes.",
+        "deliverables": [
+          "Pentest report PDF/MD",
+          "Remediation patches"
+        ],
+        "referenceRepoUrl": "https://github.com/juice-shop/juice-shop",
+        "referenceRepoLabel": "Reference: OWASP Juice Shop Lab",
+        "status": "not_started"
+      },
+      {
+        "id": "cs-proj-3",
+        "title": "Mini SIEM Log Anomaly Detector",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "net_sec",
+          "sec_ops",
+          "python_sec"
+        ],
+        "stack": [
+          "Python",
+          "Linux Logs",
+          "Dashboard"
+        ],
+        "description": "Ingest SSH/HTTP logs, flag brute-force & 404 scanning IPs, and visualize alerts.",
+        "deliverables": [
+          "Public GitHub repo",
+          "Sample alert output",
+          "Architecture doc"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/siem-python",
+        "referenceRepoLabel": "Explore Mini SIEM Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security",
+        "type": "Practice"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Cybersecurity / AppSec Intern",
+        "companyType": "Fintech & SaaS (Unstop)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "OWASP",
+          "Networking",
+          "Linux"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=cyber%20security"
+      },
+      {
+        "title": "Junior SOC Analyst / Security Engineer",
+        "companyType": "Enterprise & Startups (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "SIEM",
+          "Burp Suite",
+          "Python"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Cyber%20Security%20Intern&location=India"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "devops",
+    "title": "DevOps & Cloud Engineer",
+    "tagline": "Automate deployments, containers, and reliable cloud infrastructure.",
+    "description": "Build CI/CD pipelines, containerize apps with Docker/Kubernetes, manage AWS/GCP infra, and monitor uptime.",
+    "avgDemand": "High demand in cloud-native & SaaS teams",
+    "skills": [
+      {
+        "id": "linux_bash",
+        "name": "Linux & Shell Scripting",
+        "weight": 20,
+        "description": "Processes, permissions, bash automation",
+        "recommendedSources": [
+          {
+            "title": "Linux Journey",
+            "url": "https://linuxjourney.com/",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "docker_k8s",
+        "name": "Docker & Containers",
+        "weight": 25,
+        "description": "Dockerfiles, Compose, images",
+        "recommendedSources": [
+          {
+            "title": "TechWorld with Nana Docker",
+            "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+            "tag": "YouTube"
+          }
+        ]
+      },
+      {
+        "id": "cicd_git",
+        "name": "CI/CD & GitHub Actions",
+        "weight": 20,
+        "description": "Automated build, test, deploy pipelines",
+        "recommendedSources": [
+          {
+            "title": "GitHub Actions Docs",
+            "url": "https://docs.github.com/en/actions",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "cloud_iac",
+        "name": "Cloud (AWS/GCP) & Terraform",
+        "weight": 20,
+        "description": "IAM, VPC, S3, Infrastructure as Code",
+        "recommendedSources": [
+          {
+            "title": "AWS Cloud Practitioner Essentials",
+            "url": "https://explore.skillbuilder.aws/",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "obs_mon",
+        "name": "Monitoring & Reliability",
+        "weight": 15,
+        "description": "Logs, Prometheus, health checks",
+        "recommendedSources": [
+          {
+            "title": "SRE Book (Google)",
+            "url": "https://sre.google/sre-book/table-of-contents/",
+            "tag": "Book"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Shrink a Bloated Docker Image",
+      "prompt": "Your Node.js Docker image is 1.4 GB and takes 6 minutes to deploy because it ships compilers and devDependencies. What is the clean fix?",
+      "hint": "Build in one stage, copy only production artifacts to a slim runtime stage.",
+      "scenarioCode": "FROM node:20\nCOPY . .\nRUN npm install && npm run build\nCMD [\"npm\", \"start\"]",
+      "scenarioOptions": [
+        "Add more RAM to the server",
+        "Use Multi-Stage Builds + node:20-alpine + .dockerignore",
+        "Delete package.json",
+        "Run npm install inside CMD"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "Multi-stage builds with alpine + .dockerignore routinely cut images from >1GB down to ~150MB."
+    },
+    "questionBank": [
+      {
+        "id": "do-1",
+        "skillId": "linux_bash",
+        "skillName": "Linux & Shell Scripting",
+        "question": "Which command checks which process is listening on port 3000?",
+        "options": [
+          "ls -la",
+          "lsof -i :3000 / ss -tulpn",
+          "mkdir 3000",
+          "cat /etc/hosts"
+        ],
+        "correctIndex": 1,
+        "explanation": "`lsof` or `ss` inspects active sockets and ports."
+      },
+      {
+        "id": "do-2",
+        "skillId": "linux_bash",
+        "skillName": "Linux & Shell Scripting",
+        "question": "What does `&&` do between two shell commands (`npm test && npm run build`)?",
+        "options": [
+          "Runs build only if test succeeds (exit code 0)",
+          "Runs both in parallel always",
+          "Ignores errors",
+          "Deletes logs"
+        ],
+        "correctIndex": 0,
+        "explanation": "`&&` short-circuits if the first command fails."
+      },
+      {
+        "id": "do-3",
+        "skillId": "docker_k8s",
+        "skillName": "Docker & Containers",
+        "question": "Why put `COPY package*.json ./` and `RUN npm ci` BEFORE `COPY . .` in a Dockerfile?",
+        "options": [
+          "To leverage Docker layer caching so deps are not reinstalled on every code edit",
+          "Docker requires alphabetical order",
+          "To encrypt node_modules",
+          "To skip building"
+        ],
+        "correctIndex": 0,
+        "explanation": "Unchanged dependency layers stay cached across builds."
+      },
+      {
+        "id": "do-4",
+        "skillId": "docker_k8s",
+        "skillName": "Docker & Containers",
+        "question": "What is `docker-compose` mainly used for?",
+        "options": [
+          "Running multi-container apps (e.g. App + Postgres + Redis) together locally",
+          "Editing CSS",
+          "Buying domains",
+          "Writing SQL"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compose defines and links multiple services in one YAML file."
+      },
+      {
+        "id": "do-5",
+        "skillId": "cicd_git",
+        "skillName": "CI/CD & GitHub Actions",
+        "question": "What is the goal of Continuous Integration (CI)?",
+        "options": [
+          "Automatically build and test every code push/PR to catch bugs early",
+          "Deploy manually via FTP",
+          "Skip code reviews",
+          "Delete branches"
+        ],
+        "correctIndex": 0,
+        "explanation": "CI catches regressions automatically before merging."
+      },
+      {
+        "id": "do-6",
+        "skillId": "cicd_git",
+        "skillName": "CI/CD & GitHub Actions",
+        "question": "Where should deployment secrets (API keys, SSH keys) be stored in GitHub Actions?",
+        "options": [
+          "Hardcoded in workflow YAML",
+          "GitHub Repository Secrets",
+          "README.md",
+          "package.json"
+        ],
+        "correctIndex": 1,
+        "explanation": "Repository Secrets are encrypted and masked in CI logs."
+      },
+      {
+        "id": "do-7",
+        "skillId": "cloud_iac",
+        "skillName": "Cloud (AWS/GCP) & Terraform",
+        "question": "What does Infrastructure as Code (Terraform) solve?",
+        "options": [
+          "Version-controlled, repeatable cloud provisioning instead of manual console clicks",
+          "Faster React rendering",
+          "Free GPUs",
+          "Automatic SQL joins"
+        ],
+        "correctIndex": 0,
+        "explanation": "IaC makes environments reproducible and reviewable in Git."
+      },
+      {
+        "id": "do-8",
+        "skillId": "cloud_iac",
+        "skillName": "Cloud (AWS/GCP) & Terraform",
+        "question": "Why attach an IAM Role to a cloud server instead of hardcoding AWS keys?",
+        "options": [
+          "Temporary rotating credentials with zero hardcoded secrets",
+          "It makes S3 free",
+          "It disables HTTPS",
+          "It hides logs"
+        ],
+        "correctIndex": 0,
+        "explanation": "IAM roles eliminate long-lived leaked credentials."
+      },
+      {
+        "id": "do-9",
+        "skillId": "obs_mon",
+        "skillName": "Monitoring & Reliability",
+        "question": "What is a `/health` endpoint used for in production?",
+        "options": [
+          "Load balancers/orchestrators ping it to verify the app is alive before routing traffic",
+          "Storing user passwords",
+          "Rendering charts",
+          "Running migrations"
+        ],
+        "correctIndex": 0,
+        "explanation": "Health checks enable zero-downtime restarts and rollouts."
+      },
+      {
+        "id": "do-10",
+        "skillId": "obs_mon",
+        "skillName": "Monitoring & Reliability",
+        "question": "Which three pillars make up observability?",
+        "options": [
+          "Logs, Metrics, and Traces",
+          "HTML, CSS, JS",
+          "Git, Docker, SQL",
+          "CPU, RAM, Disk only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Logs, metrics, and distributed traces together explain system behavior."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "do-proj-1",
+        "title": "Multi-Stage Dockerized App + Compose",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "linux_bash",
+          "docker_k8s"
+        ],
+        "stack": [
+          "Docker",
+          "Compose",
+          "Nginx"
+        ],
+        "description": "Containerize a web API + Postgres with healthchecks and shrink image size via multi-stage builds.",
+        "deliverables": [
+          "Dockerfile",
+          "docker-compose.yml",
+          "Before/after size README"
+        ],
+        "referenceRepoUrl": "https://github.com/docker/awesome-compose",
+        "referenceRepoLabel": "Reference: Docker Awesome Compose",
+        "status": "not_started"
+      },
+      {
+        "id": "do-proj-2",
+        "title": "Zero-Downtime CI/CD Pipeline",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "cicd_git",
+          "obs_mon"
+        ],
+        "stack": [
+          "GitHub Actions",
+          "Docker Hub",
+          "Healthchecks"
+        ],
+        "description": "Auto-run tests, build container image, and deploy on main branch push.",
+        "deliverables": [
+          ".github/workflows/ci.yml",
+          "Green CI badge"
+        ],
+        "referenceRepoUrl": "https://github.com/sdras/awesome-actions",
+        "referenceRepoLabel": "Reference: Awesome GitHub Actions",
+        "status": "not_started"
+      },
+      {
+        "id": "do-proj-3",
+        "title": "Terraform Cloud Infra + Monitoring Stack",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "cloud_iac",
+          "obs_mon",
+          "docker_k8s"
+        ],
+        "stack": [
+          "Terraform",
+          "Prometheus",
+          "Grafana"
+        ],
+        "description": "Provision cloud compute/network via Terraform and wire up Grafana alerts.",
+        "deliverables": [
+          "Public GitHub repo",
+          "Terraform plan output",
+          "Grafana screenshot"
+        ],
+        "referenceRepoUrl": "https://github.com/veggiemonk/awesome-docker",
+        "referenceRepoLabel": "Explore Cloud & Monitoring Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "DevOps Roadmap (roadmap.sh)",
+        "url": "https://roadmap.sh/devops",
+        "type": "Guide"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "DevOps / Cloud Intern",
+        "companyType": "SaaS & Cloud Teams (Unstop)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "Linux",
+          "Docker",
+          "CI/CD"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=devops"
+      },
+      {
+        "title": "Junior Site Reliability / Cloud Engineer",
+        "companyType": "Tech Companies (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "AWS",
+          "Docker",
+          "Terraform"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=DevOps%20Intern&location=India"
+      }
+    ],
+    "field": "Engineering & Tech"
+  },
+  {
+    "id": "medtech",
+    "field": "Medical & Healthcare",
+    "title": "Healthcare & MedTech Analyst",
+    "tagline": "Bridge clinical medicine, patient data, and modern digital health.",
+    "description": "Analyze clinical trial data, evaluate diagnostic metrics, manage health informatics (HL7/FHIR), and improve patient outcomes.",
+    "avgDemand": "High demand in healthtech, pharma & hospital analytics",
+    "skills": [
+      {
+        "id": "clinical_data",
+        "name": "Clinical & Health Data",
+        "weight": 20,
+        "description": "EHR systems, HIPAA/privacy, patient cohorts",
+        "recommendedSources": [
+          {
+            "title": "Coursera Health Informatics Intro",
+            "url": "https://www.coursera.org/learn/health-informatics",
+            "tag": "Course"
+          },
+          {
+            "title": "NIH Clinical Data Standards",
+            "url": "https://www.nlm.nih.gov/healthit/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "biostats",
+        "name": "Biostatistics & Trials",
+        "weight": 25,
+        "description": "P-values, sensitivity/specificity, trial bias",
+        "recommendedSources": [
+          {
+            "title": "StatQuest Biostatistics Basics",
+            "url": "https://www.youtube.com/@statquest",
+            "tag": "YouTube"
+          },
+          {
+            "title": "Khan Academy Statistics",
+            "url": "https://www.khanacademy.org/math/statistics-probability",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "med_excel_sql",
+        "name": "Excel & Healthcare SQL",
+        "weight": 20,
+        "description": "Patient cohort queries, pivot tables",
+        "recommendedSources": [
+          {
+            "title": "SQLBolt Interactive SQL",
+            "url": "https://sqlbolt.com/",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "med_ai_eval",
+        "name": "Medical AI & Diagnostics",
+        "weight": 20,
+        "description": "False negatives, ROC-AUC, triage safety",
+        "recommendedSources": [
+          {
+            "title": "AI for Medicine (DeepLearning.AI)",
+            "url": "https://www.coursera.org/specializations/ai-for-medicine",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "med_ethics",
+        "name": "Regulatory & Ethics",
+        "weight": 15,
+        "description": "Patient consent, bias audits, documentation",
+        "recommendedSources": [
+          {
+            "title": "WHO Digital Health Guidelines",
+            "url": "https://www.who.int/health-topics/digital-health",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Evaluate a Cancer Screening Test",
+      "prompt": "A new screening AI gets 96% overall accuracy on 1,000 patients, but misses 18 out of 30 actual cancer cases (low Recall/Sensitivity). Should the hospital deploy it?",
+      "hint": "In medical screening, what is worse: a false alarm or missing a sick patient?",
+      "scenarioCode": "Total Patients = 1000 | Actual Positive = 30\nDetected (True Positive) = 12 | Missed (False Negative) = 18",
+      "scenarioOptions": [
+        "Deploy immediately — 96% accuracy is great",
+        "Reject & retrain — high False Negatives (low sensitivity) put real patients at risk",
+        "Delete the positive cases from the dataset",
+        "Only report accuracy on healthy patients"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "In clinical screening, Sensitivity (Recall) is critical. Missing 60% of actual cases makes the test unsafe despite high overall accuracy."
+    },
+    "questionBank": [
+      {
+        "id": "mt-1",
+        "skillId": "clinical_data",
+        "skillName": "Clinical & Health Data",
+        "question": "Why must patient names and phone numbers be removed before sharing hospital data with analysts?",
+        "options": [
+          "To protect patient privacy (de-identification / HIPAA)",
+          "To make Excel files smaller",
+          "Because SQL cannot store names",
+          "To speed up Wi-Fi"
+        ],
+        "correctIndex": 0,
+        "explanation": "De-identification protects patient confidentiality and legal compliance."
+      },
+      {
+        "id": "mt-2",
+        "skillId": "clinical_data",
+        "skillName": "Clinical & Health Data",
+        "question": "What does an EHR (Electronic Health Record) store?",
+        "options": [
+          "A patient’s longitudinal diagnoses, labs, meds, and visits",
+          "Only hospital electricity bills",
+          "Doctor salaries",
+          "Marketing emails"
+        ],
+        "correctIndex": 0,
+        "explanation": "EHRs centralize clinical history for care and research."
+      },
+      {
+        "id": "mt-3",
+        "skillId": "biostats",
+        "skillName": "Biostatistics & Trials",
+        "question": "In a clinical trial, why do we use a randomized control group (placebo/standard care)?",
+        "options": [
+          "To isolate whether the new treatment truly caused the improvement",
+          "To double hospital revenue",
+          "To skip ethics approval",
+          "To avoid measuring outcomes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Randomization controls for confounding variables and placebo effects."
+      },
+      {
+        "id": "mt-4",
+        "skillId": "biostats",
+        "skillName": "Biostatistics & Trials",
+        "question": "What does Sensitivity (True Positive Rate) measure in a diagnostic test?",
+        "options": [
+          "Out of all actually sick patients, how many the test correctly catches",
+          "How fast the lab prints reports",
+          "Cost per test",
+          "Number of healthy people"
+        ],
+        "correctIndex": 0,
+        "explanation": "High sensitivity minimizes missed diagnoses (False Negatives)."
+      },
+      {
+        "id": "mt-5",
+        "skillId": "med_excel_sql",
+        "skillName": "Excel & Healthcare SQL",
+        "question": "Which SQL query finds patients readmitted within 30 days?",
+        "options": [
+          "Filtering discharge-to-readmission date difference <= 30",
+          "SELECT * FROM billing",
+          "DROP TABLE patients",
+          "ORDER BY name"
+        ],
+        "correctIndex": 0,
+        "explanation": "Date-difference filtering identifies 30-day readmission cohorts."
+      },
+      {
+        "id": "mt-6",
+        "skillId": "med_excel_sql",
+        "skillName": "Excel & Healthcare SQL",
+        "question": "Which Excel tool quickly summarizes average wait time by hospital department?",
+        "options": [
+          "Pivot Table",
+          "Spell Check",
+          "Page Border",
+          "WordArt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pivot Tables group and aggregate metrics across categories instantly."
+      },
+      {
+        "id": "mt-7",
+        "skillId": "med_ai_eval",
+        "skillName": "Medical AI & Diagnostics",
+        "question": "Why should medical AI tools act as \"decision support\" for doctors rather than fully replacing them?",
+        "options": [
+          "Edge cases and patient context require human clinical judgment & accountability",
+          "Computers cannot run at night",
+          "Doctors only use paper",
+          "AI cannot read numbers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Human-in-the-loop ensures safety, empathy, and accountability."
+      },
+      {
+        "id": "mt-8",
+        "skillId": "med_ai_eval",
+        "skillName": "Medical AI & Diagnostics",
+        "question": "If a chest X-ray model was trained only on adult males, what risk does it face in a general clinic?",
+        "options": [
+          "Demographic bias and lower accuracy on women/children",
+          "Faster inference",
+          "Zero risk",
+          "Smaller file size"
+        ],
+        "correctIndex": 0,
+        "explanation": "Unrepresentative training data causes dangerous subgroup performance drops."
+      },
+      {
+        "id": "mt-9",
+        "skillId": "med_ethics",
+        "skillName": "Regulatory & Ethics",
+        "question": "What is Informed Consent in clinical research?",
+        "options": [
+          "Patients clearly understand risks/benefits and voluntarily agree to participate",
+          "Signing a blank form",
+          "Hiding side effects",
+          "Automatic enrollment without telling"
+        ],
+        "correctIndex": 0,
+        "explanation": "Informed consent is a foundational pillar of medical ethics."
+      },
+      {
+        "id": "mt-10",
+        "skillId": "med_ethics",
+        "skillName": "Regulatory & Ethics",
+        "question": "Why document every data-cleaning step in a clinical study?",
+        "options": [
+          "For reproducibility and regulatory auditability",
+          "To use more paper",
+          "To hide errors",
+          "To slow down review"
+        ],
+        "correctIndex": 0,
+        "explanation": "Audit trails ensure scientific integrity and regulatory compliance."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "mt-proj-1",
+        "title": "Hospital Readmission Cohort Analysis",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "clinical_data",
+          "med_excel_sql"
+        ],
+        "stack": [
+          "Excel / SQL",
+          "Public Health Dataset"
+        ],
+        "description": "Analyze diabetes readmission rates by age group and length of stay, and present 3 care recommendations.",
+        "deliverables": [
+          "Summary report",
+          "Charts",
+          "Clean dataset"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/healthcare-analytics",
+        "referenceRepoLabel": "Explore Healthcare Analytics Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "mt-proj-2",
+        "title": "Diagnostic Sensitivity vs Specificity Calculator",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "biostats",
+          "med_ai_eval"
+        ],
+        "stack": [
+          "Python / Excel",
+          "Confusion Matrix"
+        ],
+        "description": "Build an interactive calculator showing how disease prevalence changes Positive Predictive Value.",
+        "deliverables": [
+          "Working tool/notebook",
+          "Clinical interpretation note"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/medical-ai",
+        "referenceRepoLabel": "Explore Medical AI Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "mt-proj-3",
+        "title": "Clinical Trial Fairness & Bias Audit",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "biostats",
+          "med_ai_eval",
+          "med_ethics"
+        ],
+        "stack": [
+          "Python",
+          "Fairness Metrics",
+          "Report"
+        ],
+        "description": "Audit a public health model across age and gender subgroups and document remediation steps.",
+        "deliverables": [
+          "Public GitHub repo",
+          "Subgroup fairness report"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/clinical-data",
+        "referenceRepoLabel": "Explore Clinical Data Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Health Informatics & Clinical Data Guide",
+        "url": "https://www.coursera.org/learn/health-informatics",
+        "type": "Guide"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Healthcare Data / Clinical Analyst Intern",
+        "companyType": "HealthTech & Pharma (Unstop)",
+        "location": "Bengaluru / Hyderabad / Remote",
+        "skills": [
+          "Biostatistics",
+          "Excel / SQL",
+          "Clinical Data"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=healthcare"
+      },
+      {
+        "title": "Junior Health Informatics Analyst",
+        "companyType": "Digital Health Startups (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "EHR Data",
+          "Analytics",
+          "Medical AI"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Healthcare%20Data%20Analyst%20Intern&location=India"
+      }
+    ]
+  },
+  {
+    "id": "product_analyst",
+    "field": "Business & Finance",
+    "title": "Product & Business Analyst",
+    "tagline": "Use metrics, finance, and user insights to grow products and revenue.",
+    "description": "Define KPIs, analyze funnels, build financial/unit-economics models, and guide business strategy.",
+    "avgDemand": "High demand in consulting, fintech, e-commerce & SaaS",
+    "skills": [
+      {
+        "id": "biz_excel",
+        "name": "Excel & Financial Modeling",
+        "weight": 20,
+        "description": "Unit economics, CAC/LTV, forecasting",
+        "recommendedSources": [
+          {
+            "title": "Corporate Finance Institute Free Excel",
+            "url": "https://corporatefinanceinstitute.com/resources/excel/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "prod_metrics",
+        "name": "Product Metrics & Funnels",
+        "weight": 25,
+        "description": "Retention, conversion, North Star metric",
+        "recommendedSources": [
+          {
+            "title": "Lenny’s Podcast & Product Guides",
+            "url": "https://www.lennysnewsletter.com/",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "biz_sql",
+        "name": "Business SQL & Dashboards",
+        "weight": 20,
+        "description": "Cohort queries, revenue breakdowns",
+        "recommendedSources": [
+          {
+            "title": "Mode SQL for Business",
+            "url": "https://mode.com/sql-tutorial/",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "market_case",
+        "name": "Case Studies & Guesstimates",
+        "weight": 20,
+        "description": "Structured problem solving, root-cause",
+        "recommendedSources": [
+          {
+            "title": "PM Exercises & Case Studies",
+            "url": "https://www.productmanagementexercises.com/",
+            "tag": "Practice"
+          }
+        ]
+      },
+      {
+        "id": "stakeholder_comm",
+        "name": "Stakeholder Storytelling",
+        "weight": 15,
+        "description": "Executive decks, clear recommendations",
+        "recommendedSources": [
+          {
+            "title": "Minto Pyramid Principle Summary",
+            "url": "https://untools.co/minto-pyramid",
+            "tag": "Guide"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Fix Failing Unit Economics",
+      "prompt": "An ed-tech app spends Rs. 1,200 to acquire 1 user (CAC). That user pays Rs. 300/month and stays for an average of 3 months (LTV = Rs. 900). What is the core problem?",
+      "hint": "Compare Customer Acquisition Cost (CAC) vs Lifetime Value (LTV).",
+      "scenarioCode": "CAC = Rs. 1,200\nARPU = Rs. 300/month | Avg Retention = 3 months\nLTV = 300 * 3 = Rs. 900",
+      "scenarioOptions": [
+        "Everything is profitable, spend 10x more on ads",
+        "LTV (Rs. 900) < CAC (Rs. 1,200) — you lose Rs. 300 per user; improve retention or cut CAC",
+        "Lower the monthly price to Rs. 50",
+        "Ignore retention and focus only on app colors"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "When LTV < CAC, growth burns cash on every user. Healthy SaaS/consumer businesses target LTV >= 3x CAC."
+    },
+    "questionBank": [
+      {
+        "id": "pa-1",
+        "skillId": "biz_excel",
+        "skillName": "Excel & Financial Modeling",
+        "question": "What does CAC stand for in business analytics?",
+        "options": [
+          "Customer Acquisition Cost",
+          "Cash Asset Calculation",
+          "Client Annual Contract",
+          "Company Audit Code"
+        ],
+        "correctIndex": 0,
+        "explanation": "CAC is total sales/marketing spend divided by new customers acquired."
+      },
+      {
+        "id": "pa-2",
+        "skillId": "biz_excel",
+        "skillName": "Excel & Financial Modeling",
+        "question": "Which Excel formula looks up a price by Product ID from a table?",
+        "options": [
+          "XLOOKUP / VLOOKUP",
+          "SUMIF only",
+          "CONCAT",
+          "LEN"
+        ],
+        "correctIndex": 0,
+        "explanation": "XLOOKUP/VLOOKUP retrieves matching values across tables."
+      },
+      {
+        "id": "pa-3",
+        "skillId": "prod_metrics",
+        "skillName": "Product Metrics & Funnels",
+        "question": "If 10,000 people install an app, 4,000 sign up, and 400 make a purchase, where is the biggest drop-off?",
+        "options": [
+          "Sign-up to Purchase (90% drop)",
+          "Install to Sign-up",
+          "No drop-off",
+          "App store listing"
+        ],
+        "correctIndex": 0,
+        "explanation": "4,000 -> 400 is a 90% drop-off between signup and purchase."
+      },
+      {
+        "id": "pa-4",
+        "skillId": "prod_metrics",
+        "skillName": "Product Metrics & Funnels",
+        "question": "Why is Day-30 Retention often more important than total Downloads?",
+        "options": [
+          "Downloads can be bought with ads, while retention proves real user value",
+          "Downloads cannot be counted",
+          "Retention is always 100%",
+          "SQL ignores downloads"
+        ],
+        "correctIndex": 0,
+        "explanation": "Retention measures whether users actually stick around."
+      },
+      {
+        "id": "pa-5",
+        "skillId": "biz_sql",
+        "skillName": "Business SQL & Dashboards",
+        "question": "Which SQL clause groups revenue by `month`?",
+        "options": [
+          "GROUP BY month",
+          "WHERE month",
+          "DROP month",
+          "JOIN month"
+        ],
+        "correctIndex": 0,
+        "explanation": "GROUP BY aggregates metrics per distinct month."
+      },
+      {
+        "id": "pa-6",
+        "skillId": "biz_sql",
+        "skillName": "Business SQL & Dashboards",
+        "question": "What makes an executive dashboard effective?",
+        "options": [
+          "3–5 clear KPIs tied to decisions, not 30 cluttered charts",
+          "Rainbow backgrounds",
+          "Raw unformatted tables only",
+          "No labels"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clarity and decision-relevance beat chart overload."
+      },
+      {
+        "id": "pa-7",
+        "skillId": "market_case",
+        "skillName": "Case Studies & Guesstimates",
+        "question": "When asked \"Why did Zomato orders drop 12% yesterday?\", what is your first step?",
+        "options": [
+          "Segment the drop (city, platform iOS/Android, payment step, weather/outage)",
+          "Guess randomly",
+          "Redesign the logo",
+          "Blame marketing immediately"
+        ],
+        "correctIndex": 0,
+        "explanation": "Structured segmentation isolates whether it is a bug, ops issue, or external factor."
+      },
+      {
+        "id": "pa-8",
+        "skillId": "market_case",
+        "skillName": "Case Studies & Guesstimates",
+        "question": "In a market-sizing guesstimate, why state your assumptions clearly?",
+        "options": [
+          "Interviewers evaluate your structured logic more than the exact final number",
+          "So you don’t need math",
+          "To make the answer longer",
+          "To avoid using percentages"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clear, realistic assumptions show structured business thinking."
+      },
+      {
+        "id": "pa-9",
+        "skillId": "stakeholder_comm",
+        "skillName": "Stakeholder Storytelling",
+        "question": "What is the \"Bottom Line Up Front\" (Pyramid Principle) in a business deck?",
+        "options": [
+          "State the main recommendation first, then show supporting data",
+          "Hide the conclusion until slide 25",
+          "Only show raw SQL code",
+          "Use 10-point font paragraphs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Busy leaders want the answer first, followed by evidence."
+      },
+      {
+        "id": "pa-10",
+        "skillId": "stakeholder_comm",
+        "skillName": "Stakeholder Storytelling",
+        "question": "How do you handle a stakeholder who disagrees with your data finding?",
+        "options": [
+          "Walk through the data/methodology calmly and align on shared business goals",
+          "Ignore them",
+          "Change the numbers to agree",
+          "Cancel the project"
+        ],
+        "correctIndex": 0,
+        "explanation": "Collaborative alignment builds trust and drives action."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "pa-proj-1",
+        "title": "SaaS Unit Economics & Cohort Model",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "biz_excel",
+          "prod_metrics"
+        ],
+        "stack": [
+          "Excel / Google Sheets",
+          "KPIs"
+        ],
+        "description": "Build a 12-month CAC, LTV, Churn, and Payback Period model for a subscription startup.",
+        "deliverables": [
+          "Interactive sheet link",
+          "1-page memo"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/financial-modeling",
+        "referenceRepoLabel": "Explore Financial Modeling Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "pa-proj-2",
+        "title": "Product Teardown & Root-Cause Case Study",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "prod_metrics",
+          "market_case",
+          "stakeholder_comm"
+        ],
+        "stack": [
+          "Notion / Deck",
+          "Funnel Analysis"
+        ],
+        "description": "Pick an Indian consumer app, map its onboarding funnel, and propose 3 high-ROI experiments.",
+        "deliverables": [
+          "5-slide case deck",
+          "Success metrics"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/product-management",
+        "referenceRepoLabel": "Explore Product Case Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "pa-proj-3",
+        "title": "E-Commerce Revenue & Retention SQL Dashboard",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "biz_sql",
+          "prod_metrics"
+        ],
+        "stack": [
+          "SQL",
+          "BI Dashboard"
+        ],
+        "description": "Write SQL queries to uncover top customer cohorts and present an executive summary.",
+        "deliverables": [
+          "Public GitHub/Notion link",
+          "SQL scripts"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/business-intelligence",
+        "referenceRepoLabel": "Explore BI & SQL Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Product Management & Case Exercises",
+        "url": "https://www.productmanagementexercises.com/",
+        "type": "Practice"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Business / Product Analyst Intern",
+        "companyType": "Consulting & Startups (Unstop)",
+        "location": "Gurugram / Bengaluru / Mumbai",
+        "skills": [
+          "Excel",
+          "SQL",
+          "Product Metrics"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=business%20analyst"
+      },
+      {
+        "title": "Associate Product / Strategy Analyst",
+        "companyType": "Fintech & SaaS (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "Case Studies",
+          "Funnels",
+          "SQL"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Business%20Analyst%20Intern&location=India"
+      }
+    ]
+  },
+  {
+    "id": "uiux",
+    "field": "Design & Creative",
+    "title": "UI / UX & Product Designer",
+    "tagline": "Craft intuitive, accessible, and human-centered digital products.",
+    "description": "Run user research, design wireframes and interactive Figma prototypes, and build scalable design systems.",
+    "avgDemand": "Strong demand in product startups, SaaS & agencies",
+    "skills": [
+      {
+        "id": "ux_research",
+        "name": "User Research & Flows",
+        "weight": 20,
+        "description": "Interviews, personas, user journeys",
+        "recommendedSources": [
+          {
+            "title": "Nielsen Norman Group UX Articles",
+            "url": "https://www.nngroup.com/articles/",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "figma_ui",
+        "name": "Figma & Visual Hierarchy",
+        "weight": 25,
+        "description": "Auto-layout, typography, spacing, components",
+        "recommendedSources": [
+          {
+            "title": "Figma Official Learn Design",
+            "url": "https://www.figma.com/resource-library/design-basics/",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "prototyping",
+        "name": "Wireframing & Prototyping",
+        "weight": 20,
+        "description": "Low-fi to interactive flows, micro-interactions",
+        "recommendedSources": [
+          {
+            "title": "Figma Prototyping Guide",
+            "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "accessibility",
+        "name": "Accessibility & Usability",
+        "weight": 20,
+        "description": "WCAG contrast, usability testing, heuristics",
+        "recommendedSources": [
+          {
+            "title": "WebAIM Contrast & Accessibility",
+            "url": "https://webaim.org/resources/contrastchecker/",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "design_sys",
+        "name": "Design Systems & Handoff",
+        "weight": 15,
+        "description": "Tokens, dev handoff, responsive grids",
+        "recommendedSources": [
+          {
+            "title": "Material Design 3 Guidelines",
+            "url": "https://m3.material.io/",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Fix a High-Dropoff Checkout Screen",
+      "prompt": "Users keep abandoning your mobile checkout screen because the \"Pay Now\" button is light gray text on a white background, and 8 optional fields appear before payment. What fixes this first?",
+      "hint": "Think about visual contrast, cognitive load, and progressive disclosure.",
+      "scenarioCode": "Checkout Dropoff = 68%\nButton Contrast = 1.8:1 (Low)\nForm Fields = 12 fields on 1 screen",
+      "scenarioOptions": [
+        "Add more popup ads on checkout",
+        "Increase CTA contrast (>= 4.5:1), remove optional fields, and simplify into clear steps",
+        "Make the font smaller to fit more text",
+        "Remove the back button"
+      ],
+      "scenarioCorrectIndex": 1,
+      "scenarioExplanation": "High contrast + fewer form fields reduces friction and immediately lifts checkout completion."
+    },
+    "questionBank": [
+      {
+        "id": "ux-1",
+        "skillId": "ux_research",
+        "skillName": "User Research & Flows",
+        "question": "Why talk to 5–8 real users BEFORE jumping into high-fidelity Figma screens?",
+        "options": [
+          "To validate the real user pain point and avoid polishing the wrong solution",
+          "Because Figma costs extra",
+          "To copy a competitor pixel-for-pixel",
+          "To skip testing later"
+        ],
+        "correctIndex": 0,
+        "explanation": "Discovery research ensures you solve an actual user problem."
+      },
+      {
+        "id": "ux-2",
+        "skillId": "ux_research",
+        "skillName": "User Research & Flows",
+        "question": "What is a User Journey Map used for?",
+        "options": [
+          "Visualizing every step, emotion, and friction point a user experiences",
+          "Writing backend SQL",
+          "Choosing server RAM",
+          "Compressing PNGs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Journey maps expose where users feel confused or frustrated."
+      },
+      {
+        "id": "ux-3",
+        "skillId": "figma_ui",
+        "skillName": "Figma & Visual Hierarchy",
+        "question": "How does Visual Hierarchy help a user scan a page in 3 seconds?",
+        "options": [
+          "Size, contrast, and spacing guide the eye to the primary action first",
+          "Using 10 different fonts",
+          "Centering every paragraph",
+          "Making all buttons identical gray"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hierarchy communicates importance without forcing users to read everything."
+      },
+      {
+        "id": "ux-4",
+        "skillId": "figma_ui",
+        "skillName": "Figma & Visual Hierarchy",
+        "question": "Why use Auto Layout and Components in Figma?",
+        "options": [
+          "Consistent spacing and instant updates across all screens",
+          "To export MP3 files",
+          "To slow down developers",
+          "To avoid grids"
+        ],
+        "correctIndex": 0,
+        "explanation": "Components and Auto Layout keep designs scalable and responsive."
+      },
+      {
+        "id": "ux-5",
+        "skillId": "prototyping",
+        "skillName": "Wireframing & Prototyping",
+        "question": "Why start with low-fidelity wireframes before colors and shadows?",
+        "options": [
+          "It lets you test layout and flow fast without getting attached to visuals",
+          "Low-fi cannot have buttons",
+          "Colors are banned in UX",
+          "Developers prefer blurry images"
+        ],
+        "correctIndex": 0,
+        "explanation": "Low-fi wireframes keep feedback focused on structure and usability."
+      },
+      {
+        "id": "ux-6",
+        "skillId": "prototyping",
+        "skillName": "Wireframing & Prototyping",
+        "question": "What is an empty state in UI design?",
+        "options": [
+          "A helpful screen shown when a user has no data yet, guiding their first action",
+          "A broken 404 page",
+          "A blank white screen",
+          "A login error"
+        ],
+        "correctIndex": 0,
+        "explanation": "Good empty states onboard users instead of leaving them stuck."
+      },
+      {
+        "id": "ux-7",
+        "skillId": "accessibility",
+        "skillName": "Accessibility & Usability",
+        "question": "What is the minimum WCAG AA contrast ratio for normal body text?",
+        "options": [
+          "4.5:1",
+          "1.2:1",
+          "2.0:1",
+          "100:1"
+        ],
+        "correctIndex": 0,
+        "explanation": "4.5:1 ensures text remains readable for users with low vision."
+      },
+      {
+        "id": "ux-8",
+        "skillId": "accessibility",
+        "skillName": "Accessibility & Usability",
+        "question": "In a usability test, what should you avoid saying to the user?",
+        "options": [
+          "Leading questions like \"Don’t you think this button is obvious?\"",
+          "Asking them to think aloud",
+          "Giving them a realistic task",
+          "Observing where they hesitate"
+        ],
+        "correctIndex": 0,
+        "explanation": "Leading questions bias feedback; observe natural behavior instead."
+      },
+      {
+        "id": "ux-9",
+        "skillId": "design_sys",
+        "skillName": "Design Systems & Handoff",
+        "question": "What are Design Tokens?",
+        "options": [
+          "Named reusable values for colors, spacing, and typography shared between Figma and code",
+          "Crypto coins",
+          "Password hashes",
+          "Stock icons"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tokens keep design and engineering 100% consistent."
+      },
+      {
+        "id": "ux-10",
+        "skillId": "design_sys",
+        "skillName": "Design Systems & Handoff",
+        "question": "What makes developer handoff smooth?",
+        "options": [
+          "Labeled frames, responsive constraints, hover/error states, and clear specs",
+          "Sending 1 flat JPEG",
+          "Hiding mobile screens",
+          "Using random pixel gaps"
+        ],
+        "correctIndex": 0,
+        "explanation": "Documented states and consistent spacing prevent guesswork in code."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "ux-proj-1",
+        "title": "Mobile App Redesign Case Study",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "ux_research",
+          "figma_ui"
+        ],
+        "stack": [
+          "Figma",
+          "Heuristic Audit"
+        ],
+        "description": "Audit a confusing daily-use app, run 3 user interviews, and redesign 5 key screens with before/after rationale.",
+        "deliverables": [
+          "Figma prototype link",
+          "Case study PDF/Notion"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/ui-ux-design",
+        "referenceRepoLabel": "Explore UI/UX Case Study Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "ux-proj-2",
+        "title": "Accessible SaaS Design System",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "figma_ui",
+          "accessibility",
+          "design_sys"
+        ],
+        "stack": [
+          "Figma Variables",
+          "WCAG AA"
+        ],
+        "description": "Build a reusable component library (buttons, inputs, modals, cards) with light/warm tokens and contrast checks.",
+        "deliverables": [
+          "Figma library link",
+          "Token documentation"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/design-system",
+        "referenceRepoLabel": "Explore Design System Repos",
+        "status": "not_started"
+      },
+      {
+        "id": "ux-proj-3",
+        "title": "End-to-End Product Flow + Usability Test",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "ux_research",
+          "prototyping",
+          "accessibility"
+        ],
+        "stack": [
+          "Figma Prototype",
+          "Usability Testing"
+        ],
+        "description": "Design a complete 0-to-1 product flow, test it with 5 users, and document iterations.",
+        "deliverables": [
+          "Interactive prototype URL",
+          "Test findings report"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/ux-research",
+        "referenceRepoLabel": "Explore UX Research Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Nielsen Norman Group UX Guide",
+        "url": "https://www.nngroup.com/articles/",
+        "type": "Guide"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "UI / UX Design Intern",
+        "companyType": "Product Startups (Unstop)",
+        "location": "Bengaluru / Remote",
+        "skills": [
+          "Figma",
+          "User Research",
+          "Prototyping"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=ui%20ux"
+      },
+      {
+        "title": "Junior Product Designer",
+        "companyType": "SaaS & Design Studios (LinkedIn)",
+        "location": "Pan India",
+        "skills": [
+          "Design Systems",
+          "Figma",
+          "Usability"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=UI%20UX%20Designer%20Intern&location=India"
+      }
+    ]
+  }
+]
