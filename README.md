@@ -79,7 +79,7 @@ Compass strictly separates **effort** from **proof**. Your **Role Readiness Scor
 * **Design & Creative:** UI / UX & Product Designer
 
 ### Cloud Sync & Persistence
-Progress auto-saves in `localStorage` via Zustand. Signing in with an email in **Save / Sign In** syncs the full workspace to **Supabase** (`/api/profile`), allowing students to resume on any laptop or phone without passwords or OTP friction.
+Progress auto-saves in `localStorage` via Zustand. Signing in with an **Email + 4-digit PIN** (SHA-256 hashed server-side before read/write) syncs the full workspace to **Supabase** (`/api/profile`), preventing unauthorized access by email alone while letting students resume across devices.
 
 ---
 
