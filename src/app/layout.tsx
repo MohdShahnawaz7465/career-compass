@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: 'Compass by Unsaid — AI Career Development Companion',
   description:
     'Try a role, find your honest skill gaps, and prove your readiness with a personalised AI roadmap.',
+  icons: {
+    icon: '/compass-logo.svg',
+  },
 };
 
 export default function RootLayout({

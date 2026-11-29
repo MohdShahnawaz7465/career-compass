@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Compass, RotateCcw, User } from 'lucide-react';
+import { RotateCcw, User } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 import type { AppStep } from '@/types/career';
 import AccountModal from '@/components/AccountModal';
@@ -55,9 +55,11 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center">
-              <Compass className="w-5 h-5" />
-            </div>
+            <img
+              src="/compass-logo.svg"
+              alt="Compass logo"
+              className="w-9 h-9 rounded-xl shadow-xs"
+            />
             <div>
               <span className="font-bold text-base tracking-tight text-stone-900">
                 Compass
