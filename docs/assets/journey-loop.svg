@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" fill="none">
+  <rect width="880" height="220" rx="18" fill="#FAF8F5" stroke="#E7E5E4" stroke-width="2"/>
+
+  <!-- Step 1 -->
+  <rect x="24" y="48" width="108" height="116" rx="14" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+  <text x="78" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#B45309">STEP 1</text>
+  <text x="78" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">Onboarding</text>
+  <text x="78" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">PDF Resume</text>
+  <text x="78" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">&amp; JD Matcher</text>
+
+  <path d="M134 106 L146 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 2 -->
+  <rect x="148" y="48" width="108" height="116" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="202" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#B45309">STEP 2</text>
+  <text x="202" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">Test Drive</text>
+  <text x="202" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">Sandpack IDE</text>
+  <text x="202" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">&amp; Scenarios</text>
+
+  <path d="M258 106 L270 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 3 -->
+  <rect x="272" y="48" width="108" height="116" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="326" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">STEP 3</text>
+  <text x="326" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">Skill Check</text>
+  <text x="326" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">10-Min Quiz</text>
+  <text x="326" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">&amp; Gap Radar</text>
+
+  <path d="M382 106 L394 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 4 -->
+  <rect x="396" y="48" width="108" height="116" rx="14" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="450" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#6D28D9">STEP 4</text>
+  <text x="450" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">AI Roadmap</text>
+  <text x="450" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">Flowchart +</text>
+  <text x="450" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">Teach It Back</text>
+
+  <path d="M506 106 L518 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 5 -->
+  <rect x="520" y="48" width="108" height="116" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="574" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#047857">STEP 5</text>
+  <text x="574" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">Projects</text>
+  <text x="574" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">GitHub Proof</text>
+  <text x="574" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">&amp; Passport</text>
+
+  <path d="M630 106 L642 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 6 -->
+  <rect x="644" y="48" width="100" height="116" rx="14" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+  <text x="694" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#B45309">STEP 6</text>
+  <text x="694" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1C1917">Interview</text>
+  <text x="694" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">AI Coach</text>
+  <text x="694" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#57534E">&amp; Scoring</text>
+
+  <path d="M746 106 L758 106" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Step 7 -->
+  <rect x="760" y="48" width="96" height="116" rx="14" fill="#1C1917" stroke="#D97706" stroke-width="2"/>
+  <text x="808" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#FCD34D">STEP 7</text>
+  <text x="808" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Jobs</text>
+  <text x="808" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#D6D3D1">Live Roles &amp;</text>
+  <text x="808" y="133" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#D6D3D1">Internships</text>
+
+  <!-- Bottom tagline -->
+  <text x="440" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#57534E">Try karo (Test Drive)  →  Target chuno (Skill Gap)  →  Prove karo (Quiz + GitHub Proof)</text>
+</svg>

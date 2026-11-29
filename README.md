@@ -1,77 +1,161 @@
-# Compass — AI-Powered Career Development Platform
+<div align="center">
 
-> **Try karo → Target chuno → Prove karo.**  
-> Built for the **UnsaidTalks AI-Powered Career Development Hackathon (29 November 2026)**.
+<img src="docs/assets/compass-logo.svg" alt="Compass logo" width="110">
 
----
+# Compass
 
-## Demo & Working Video (Mandatory)
-* **Working Demo Video (Google Drive):** `[PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE]` *(Ensure sharing is set to "Anyone with the link can view")*
-* **Live Deployed App:** `[PASTE_YOUR_VERCEL_URL_HERE]` *(Optional)*
+**Try karo → Target chuno → Prove karo.**  
+*An honest AI-powered career development companion built for the UnsaidTalks Hackathon (29 November 2026).*
 
----
+<br>
 
-## 1. Project Overview & Problem Solved
-Students across engineering, management, medical, and design streams often struggle with career confusion — relying on scattered tutorials and generic roadmaps without knowing **where they stand**, **what skills they actually lack**, or **what to build next**.
+[![Last commit](https://img.shields.io/github/last-commit/MohdShahnawaz7465/career-compass?labelColor=1c1917&color=d97706&style=flat-square)](https://github.com/MohdShahnawaz7465/career-compass/commits)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-d97706?labelColor=1c1917&style=flat-square&logo=nextdotjs&logoColor=faf8f5)](package.json)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-d97706?labelColor=1c1917&style=flat-square&logo=typescript&logoColor=faf8f5)](tsconfig.json)
+[![Gemini 2.0 Flash](https://img.shields.io/badge/Gemini-2.0%20Flash-d97706?labelColor=1c1917&style=flat-square&logo=googlegemini&logoColor=faf8f5)](#ai-tools-used--their-contribution)
+[![Supabase](https://img.shields.io/badge/Supabase-Cloud%20Sync-10b981?labelColor=1c1917&style=flat-square&logo=supabase&logoColor=faf8f5)](#cloud-sync--persistence)
+[![React Flow](https://img.shields.io/badge/React%20Flow-Interactive%20Maps-10b981?labelColor=1c1917&style=flat-square)](#key-features)
 
-**Compass** solves this by taking a student from **confusion to verified career readiness** through an honest, structured 7-step journey:
-1. **Onboarding & Honest Audit:** Course/stream selector (`B.Tech`, `MCA`, `MBA`, `B.Com`, `B.Pharma`, `MBBS`, `B.Des`, etc.), PDF Resume parser, and **JD Matcher**.
-2. **Career Test Drive:** Interactive mini-challenges (live **Sandpack** React editor & real-world debugging scenarios) before locking a target role.
-3. **10-Minute Diagnostic Skill Check:** Timed 10-question assessment (5 core skills × 2 questions) generating a **Skill Gap Report**, **Recharts Radar Chart**, and **React Flow Skill Passport**.
-4. **Adaptive AI Roadmap & Study Log:** Visual **Roadmap Flowchart** (`@xyflow/react`), **Busy-Week Re-Planner** (with Before vs. After end-date shift), daily/weekly **Study Track Record**, curated **YouTube/Docs learning sources**, and **Concept Check: Teach It Back** (voice or text).
-5. **Practical Portfolio Projects:** Tiered real-world projects with **reference GitHub repos**; requires a real GitHub/live URL to upgrade skills to **`Project-Backed (100%)`**.
-6. **AI Mock Interview Coach:** Role-specific interview questions graded `/10` with strengths, missing keywords, and model answers.
-7. **Opportunities & Job Openings:** Live internship and entry-level job boards matched to the student's target role.
+[Demo & Video](#demo--working-video) · [Problem & Solution](#project-overview--problem-solved) · [How It Works](#how-the-7-step-journey-works) · [AI & Scoring](#ai-tools-used--their-contribution) · [Run Locally](#how-to-run-locally)
+
+</div>
 
 ---
 
-## 2. Key Features
-* **Honest Progress vs. Readiness Separation:** Ticking roadmap tasks tracks *Effort Progress %*; **Verified Readiness %** rises *only* through Quiz Verification, Teach-It-Back checks, or GitHub Project Proof.
-* **Skill Passport (`Claimed → Quiz-Verified → Project-Backed`):** Deterministic weighted scoring (`roles.json` + `scoring.ts`) — AI explains and guides, never hallucinates fake scores.
-* **Cross-Device Cloud Sync:** Lightweight Email Sign-In backed by **Supabase** + `localStorage` auto-save.
-* **Multi-Field & Inclusive:** Supports 9 career tracks across **Engineering & Tech**, **Medical & Healthcare**, **Business & Finance**, and **Design & Creative**.
+## Demo & Working Video
+
+> **Mandatory Screen Recording & Live Deployment**
+> - **Working Demo Video (Google Drive):** `[PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE]` *(Sharing set to: Anyone with the link can view)*
+> - **Live Deployed App (Vercel):** `[PASTE_YOUR_VERCEL_URL_HERE]`
 
 ---
 
-## 3. Tech Stack Used
-* **Frontend & Full-Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS
-* **State & Persistence:** Zustand + `localStorage` + **Supabase** REST API (`student_profiles`)
-* **Interactive & Visual Libraries:**
-  * `@xyflow/react` (React Flow) — Interactive Roadmap Flowchart & Skill Passport Graph
-  * `@codesandbox/sandpack-react` (Sandpack) — In-browser live React/JS code editor
-  * `recharts` — Skill Gap Radar Chart
-  * `motion` — Smooth UI animations
-  * `unpdf` — Server-side PDF resume text extraction
-  * **Web Speech API** — Voice input for Concept Check: Teach It Back
+## Project Overview & Problem Solved
+
+Students across engineering (`B.Tech`, `MCA`, `BCA`, `M.Tech`), management (`BBA`, `MBA`, `B.Com`, `M.Com`), medical (`MBBS`, `B.Pharma`, `M.Pharma`), and design (`B.Des`) streams face the same three questions:
+
+1. **Where do I stand today?** *(Unstructured resumes and self-guessed skills)*
+2. **What does my target role actually require?** *(Generic internet roadmaps don't match individual gaps)*
+3. **What should I do next — and is it working?** *(Watching playlists feels productive, but doesn't prove job readiness)*
+
+**Compass** moves a student from career confusion to verified industry readiness without generic advice or fake gamification. Ticking a checklist never inflates your readiness score — **only verified quizzes, concept teach-backs, and real GitHub project links** move your score forward.
+
+<div align="center">
+  <img src="docs/assets/journey-loop.svg" alt="Compass 7-step career journey diagram: Onboarding, Test Drive, Skill Check, AI Roadmap, Projects, Interview Coach, and Jobs" width="880">
+</div>
 
 ---
 
-## 4. AI Tools Used & Their Contribution
-* **Google Gemini (`gemini-2.0-flash`) via Vercel AI SDK (`ai`, `@ai-sdk/google`) + Zod:**
-  * **Resume & Skill Auditor (`/api/ai/audit`, `/api/ai/parse-resume`):** Extracts skills from uploaded PDFs/text and flags missing project proof.
-  * **Career Discovery & JD Matcher (`/api/ai/discover`):** Recommends best-fit roles and compares student profiles against pasted job descriptions.
-  * **Adaptive Roadmap Architect (`/api/ai/roadmap`):** Generates and re-balances week-by-week learning plans when weekly hours change.
-  * **Teach-It-Back Evaluator (`/api/ai/explain`):** Grades student explanations in plain words, asks a follow-up question, and recommends re-watch sources if clarity is low.
-  * **Mock Interview Coach (`/api/ai/interview`):** Generates role-specific questions and evaluates answers with missing keywords and model responses.
-  * *(Includes an honest `"Sample plan (Offline fallback)"` mode so the platform remains 100% functional even offline or under rate limits.)*
+## How the 7-Step Journey Works
+
+| Step | Screen | What Happens |
+| :---: | :--- | :--- |
+| **1** | **Onboarding & Audit** | Select degree/course, interests, weekly hours, and up to **3 career goals** across **4 fields** (or pick *"Not sure yet"*). Upload a **PDF resume** (`unpdf` extracts real text) or paste a **Job Description (JD)** for an instant match report. |
+| **2** | **Career Test Drive** | Before committing, try a 10-minute real-world task — a live **Sandpack React editor** for Full Stack or realistic debugging/decision scenarios for AI/ML, Data Science, Backend, Cybersecurity, DevOps, MedTech, Business, and UI/UX. |
+| **3** | **10-Min Skill Check** | A focused **10-question timed quiz** (5 weighted skills × 2 questions, 10:00 countdown). Generates a **You Have \| Identified Gaps \| To Develop** breakdown, a **Recharts Skill Radar**, and a **React Flow Skill Passport**. |
+| **4** | **Adaptive AI Roadmap** | Renders a colorful **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Before vs. After** Busy-Week Re-Planner (shifting end dates when hours drop), a **Day/Week Study Log**, curated **YouTube/Docs sources**, and **Teach It Back** (voice or text). |
+| **5** | **Practical Projects** | Tiered real-world projects with **reference GitHub repos**, plus **"+ Suggest Project for My Gaps"** AI generator. Submitting a **GitHub/live URL** upgrades targeted skills to **`Project-Backed (100%)`**. |
+| **6** | **AI Mock Interviewer** | Role-specific interview questions tailored to weak skills, graded `/10` with strengths, missing keywords, and a clean model answer. |
+| **7** | **Jobs & Openings** | Curated internship and entry-level job boards matched to the student's target role and verified skills. |
 
 ---
 
-## 5. How to Run the Project Locally
+## Key Features
 
-1. **Clone the repository:**
+### Honest Progress vs. Verified Readiness
+Compass strictly separates **effort** from **proof**. Your **Role Readiness Score (0–100%)** is never hallucinated by an LLM — it is computed deterministically from `src/data/roles.json` weights and `src/lib/scoring.ts`:
+
+| Proof Tier | Credit | How You Unlock It |
+| :--- | :---: | :--- |
+| **Not Verified** | `0%` | Default state for missing skills |
+| **Claimed** | `20%` | Detected from uploaded PDF resume or bio |
+| **Quiz-Verified** | `60%` | Score `2/2` on that skill's diagnostic questions or pass **Teach It Back** |
+| **Project-Backed** | `100%` | Submit a real **GitHub repo or live demo URL** on a project targeting that skill |
+
+### Multi-Field & Multi-Course Support (9 Tracks)
+* **Engineering & Tech:** Full Stack Developer, AI / ML Engineer, Data Scientist, Backend & Cloud Engineer, Cybersecurity Engineer, DevOps & Cloud Engineer
+* **Medical & Healthcare:** Healthcare & MedTech Analyst
+* **Business & Finance:** Product & Business Analyst
+* **Design & Creative:** UI / UX & Product Designer
+
+### Cloud Sync & Persistence
+Progress auto-saves in `localStorage` via Zustand. Signing in with an email in **Save / Sign In** syncs the full workspace to **Supabase** (`/api/profile`), allowing students to resume on any laptop or phone without passwords or OTP friction.
+
+---
+
+## Tech Stack Used
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework** | Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS |
+| **AI & Schemas** | Google Gemini (`gemini-2.0-flash`), Vercel AI SDK (`ai`, `@ai-sdk/google`), Zod |
+| **Interactive UI** | `@xyflow/react` (React Flow), `@codesandbox/sandpack-react` (Sandpack), `recharts`, `motion`, `lucide-react` |
+| **PDF & Voice** | `unpdf` (server-side PDF text extraction), Web Speech API (voice Teach It Back) |
+| **State & Cloud** | Zustand (`persist`), Supabase REST API (`student_profiles` table) |
+
+---
+
+## AI Tools Used & Their Contribution
+
+All AI calls use **Google Gemini (`gemini-2.0-flash`)** via the **Vercel AI SDK** (`generateObject`) with strict **Zod** schemas so the UI never breaks on malformed output. Every route also includes a deterministic fallback labeled **`Sample plan (Offline fallback)`**.
+
+| Endpoint | Role in the Platform |
+| :--- | :--- |
+| `POST /api/ai/parse-resume` | Extracts clean text from uploaded PDFs via `unpdf`, identifies claimed skills, and flags missing project proof |
+| `POST /api/ai/audit` | Audits pasted resume/bio text into claimed skills and experience level |
+| `POST /api/ai/discover` | Ranks top 3 matching career paths (`discover`) or scores resume-vs-JD fit (`jd`) |
+| `POST /api/ai/roadmap` | Builds personalised week-by-week roadmaps (`generate`) and re-balances timelines when hours drop (`replan`) |
+| `POST /api/ai/explain` | Grades **Concept Check: Teach It Back** (`/10`), asks a follow-up question, and surfaces re-watch links if `< 6/10` |
+| `POST /api/ai/projects` | Generates a custom real-world project tailored specifically to the student's remaining weak skills |
+| `POST /api/ai/interview` | Generates role-specific interview questions and evaluates answers with missing keywords + model answers |
+
+---
+
+## Repository Layout
+
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── ai/            # audit, discover, explain, interview, parse-resume, projects, roadmap
+│   │   └── profile/       # Supabase cloud sync GET/POST endpoint
+│   ├── globals.css        # Warm editorial theme (#FAF8F5) + React Flow styles
+│   ├── layout.tsx         # Root metadata & typography
+│   └── page.tsx           # 7-step navigation shell & auto-scroll
+├── components/
+│   ├── AccountModal.tsx   # Email Sign-In / Sign-Out & Supabase Cloud Sync
+│   ├── RoadmapFlowchart.tsx
+│   ├── SkillPassportGraph.tsx
+│   └── Step1Onboarding.tsx ... Step6Jobs.tsx
+├── data/roles.json        # 9 career tracks, weighted skills, 10-Q banks, resources, repos, jobs
+├── lib/
+│   ├── ai.ts              # Gemini model initializer
+│   └── scoring.ts         # Deterministic readiness formula, end-date shift, next-best-step
+├── store/useCareerStore.ts
+└── types/career.ts
+docs/assets/               # SVG logo & journey diagram used in this README
+```
+
+---
+
+## How to Run Locally
+
+### Prerequisites
+* Node.js 20+ and npm
+* *(Optional)* Free [Google AI Studio](https://aistudio.google.com/apikey) Gemini API key
+* *(Optional)* Free [Supabase](https://supabase.com) project for cross-device cloud sync
+
+### Setup
+
+1. **Clone and install dependencies:**
    ```bash
-   git clone <YOUR_PUBLIC_GITHUB_REPO_URL>
+   git clone https://github.com/MohdShahnawaz7465/career-compass.git
    cd career-compass
-   ```
-
-2. **Install dependencies:**
-   ```bash
    npm install
    ```
 
-3. **Set up environment variables:**
-   Copy `.env.example` to `.env.local` and add your keys *(never commit `.env.local`)*:
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` *(never commit `.env.local`)*:
    ```bash
    cp .env.example .env.local
    ```
@@ -81,8 +165,27 @@ Students across engineering, management, medical, and design streams often strug
    SUPABASE_ANON_KEY=your_supabase_anon_key
    ```
 
-4. **Start the development server:**
+3. **Start the development server:**
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+   Open [http://localhost:3000](http://localhost:3000).
+
+<details>
+<summary>Optional: Supabase table SQL & troubleshooting</summary>
+
+To enable cross-device cloud sync in Supabase, run this in your **Supabase SQL Editor**:
+
+```sql
+create table student_profiles (
+  email text primary key,
+  state jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table student_profiles disable row level security;
+```
+
+* **Seeing `"Sample plan (Offline fallback)"`?** Make sure `GOOGLE_GENERATIVE_AI_API_KEY` is set in `.env.local` and restart `npm run dev`.
+* **Build check:** Run `npm run build` to verify TypeScript and Next.js production bundling.
+
+</details>
