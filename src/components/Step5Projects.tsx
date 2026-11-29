@@ -7,6 +7,7 @@ import {
   ExternalLink,
   BarChart3,
   ArrowRight,
+  Sparkles,
 } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { PROOF_MULTIPLIER } from '@/lib/scoring';
@@ -17,6 +18,7 @@ export default function Step5Projects() {
     profile,
     skills,
     projects,
+    addProject,
     completeProjectWithProof,
     setStep,
     getReadinessScore,
@@ -24,6 +26,7 @@ export default function Step5Projects() {
 
   const role = getRoleById(profile.targetRoleId);
   const [proofUrls, setProofUrls] = useState<Record<string, string>>({});
+  const [generatingProj, setGeneratingProj] = useState(false);
 
   if (!role) {
     return (
@@ -42,6 +45,31 @@ export default function Step5Projects() {
 
   const readiness = getReadinessScore();
 
+  const handleGenerateCustomProject = async () => {
+    setGeneratingProj(true);
+    try {
+      const weak = skills.filter(
+        (s) => s.proofLevel === 'none' || s.proofLevel === 'claimed'
+      );
+      const res = await fetch('/api/ai/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          roleId: role.id,
+          weakSkillIds: weak.map((s) => s.skillId),
+          weakSkillNames: weak.map((s) => s.skillName),
+          existingTitles: projects.map((p) => p.title),
+        }),
+      });
+      const data = await res.json();
+      if (data.project) {
+        addProject(data.project);
+      }
+    } finally {
+      setGeneratingProj(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -57,11 +85,22 @@ export default function Step5Projects() {
             <span className="font-semibold text-emerald-700">Project-Backed (100%)</span>.
           </p>
         </div>
-        <div className="px-5 py-3 rounded-2xl bg-stone-900 text-white text-center shrink-0">
-          <div className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
-            Verified Readiness
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={handleGenerateCustomProject}
+            disabled={generatingProj}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-semibold cursor-pointer disabled:opacity-50"
+          >
+            <Sparkles className="w-4 h-4 text-amber-600" />
+            {generatingProj ? 'Suggesting...' : '+ Suggest Project for My Gaps'}
+          </button>
+          <div className="px-5 py-3 rounded-2xl bg-stone-900 text-white text-center">
+            <div className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
+              Verified Readiness
+            </div>
+            <div className="text-2xl font-extrabold">{readiness}%</div>
           </div>
-          <div className="text-2xl font-extrabold">{readiness}%</div>
         </div>
       </div>
 

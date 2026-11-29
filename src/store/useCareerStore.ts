@@ -56,6 +56,7 @@ interface CareerState {
   toggleTask: (weekNumber: number, taskId: string) => void;
   applyReplan: (newHours: number, updatedWeeks: RoadmapWeek[], note: string, isFallback?: boolean) => void;
   markExplainBackPassed: (skillId: string) => void;
+  addProject: (project: ProjectTemplate) => void;
   completeProjectWithProof: (projectId: string, proofUrl: string) => void;
   addInterviewAttempt: (attempt: InterviewAttempt) => void;
   addStudyLog: (weekLabel: string, topic: string, hours: number) => void;
@@ -302,6 +303,11 @@ export const useCareerStore = create<CareerState>()(
                 }
               : s
           ),
+        })),
+
+      addProject: (project) =>
+        set((state) => ({
+          projects: [project, ...state.projects],
         })),
 
       completeProjectWithProof: (projectId, proofUrl) =>
