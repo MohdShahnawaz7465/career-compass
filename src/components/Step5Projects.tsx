@@ -45,6 +45,19 @@ export default function Step5Projects() {
 
   const readiness = getReadinessScore();
 
+  const isValidProofUrl = (raw: string) => {
+    try {
+      const parsed = new URL(raw.trim());
+      return (
+        (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+        parsed.hostname.includes('.') &&
+        parsed.pathname.length > 1
+      );
+    } catch {
+      return false;
+    }
+  };
+
   const handleGenerateCustomProject = async () => {
     setGeneratingProj(true);
     try {
@@ -168,11 +181,11 @@ export default function Step5Projects() {
                 />
                 <button
                   type="button"
-                  disabled={!(proofUrls[proj.id] || '').trim().startsWith('http')}
+                  disabled={!isValidProofUrl(proofUrls[proj.id] || '')}
                   onClick={() => completeProjectWithProof(proj.id, proofUrls[proj.id])}
                   className="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  Verify Project Proof
+                  Verify Project Proof (Valid URL Required)
                 </button>
               </div>
             )}

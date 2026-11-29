@@ -1,6 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 
+const failedAttempts = new Map<string, { count: number; lockedUntil: number }>();
+const MAX_PIN_ATTEMPTS = 5;
+const LOCKOUT_MS = 10 * 60 * 1000;
+
+function checkRateLimit(email: string): number {
+  const entry = failedAttempts.get(email);
+  if (!entry) return 0;
+  if (Date.now() > entry.lockedUntil && entry.count >= MAX_PIN_ATTEMPTS) {
+    failedAttempts.delete(email);
+    return 0;
+  }
+  return entry.count >= MAX_PIN_ATTEMPTS ? Math.ceil((entry.lockedUntil - Date.now()) / 60000) : 0;
+}
+
+function recordFailedAttempt(email: string) {
+  const prev = failedAttempts.get(email) || { count: 0, lockedUntil: 0 };
+  const nextCount = prev.count + 1;
+  failedAttempts.set(email, {
+    count: nextCount,
+    lockedUntil: nextCount >= MAX_PIN_ATTEMPTS ? Date.now() + LOCKOUT_MS : 0,
+  });
+}
+
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, '');
   const key = process.env.SUPABASE_ANON_KEY?.trim();
@@ -39,6 +62,14 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  const lockedMins = checkRateLimit(email);
+  if (lockedMins > 0) {
+    return NextResponse.json(
+      { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${lockedMins} min.` },
+      { status: 429 }
+    );
+  }
+
   const cfg = getSupabaseConfig();
   if (!cfg) {
     return NextResponse.json({ cloudEnabled: false, state: null });
@@ -52,11 +83,13 @@ export async function GET(req: NextRequest) {
 
     const expectedHash = stored._pinHash as string | undefined;
     if (expectedHash && expectedHash !== hashPin(email, pin)) {
+      recordFailedAttempt(email);
       return NextResponse.json(
         { cloudEnabled: true, error: 'Incorrect PIN for this account.' },
         { status: 401 }
       );
     }
+    failedAttempts.delete(email);
 
     const safeState = { ...stored };
     delete safeState._pinHash;
@@ -82,7 +115,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const cfg = getSupabaseConfig();
+    const lockedMins = checkRateLimit(email);
+  if (lockedMins > 0) {
+    return NextResponse.json(
+      { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${lockedMins} min.` },
+      { status: 429 }
+    );
+  }
+
+  const cfg = getSupabaseConfig();
     if (!cfg) {
       return NextResponse.json({ cloudEnabled: false, saved: false });
     }
@@ -90,11 +131,13 @@ export async function POST(req: NextRequest) {
     const incomingHash = hashPin(cleanEmail, cleanPin);
     const existing = await fetchStoredState(cfg, cleanEmail);
     if (existing?._pinHash && existing._pinHash !== incomingHash) {
+      recordFailedAttempt(cleanEmail);
       return NextResponse.json(
         { cloudEnabled: true, saved: false, error: 'Incorrect PIN — cannot overwrite existing profile.' },
         { status: 401 }
       );
     }
+    failedAttempts.delete(cleanEmail);
 
     const res = await fetch(`${cfg.url}/rest/v1/student_profiles?on_conflict=email`, {
       method: 'POST',

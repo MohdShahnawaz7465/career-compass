@@ -61,7 +61,17 @@ function buildFallbackJDMatch(jdText: string, resumeText: string): JDMatchResult
   const resLower = resumeText.toLowerCase();
 
   let suggestedRoleId: RoleId = 'fullstack';
-  if (jdLower.includes('machine learning') || jdLower.includes('pytorch') || jdLower.includes('llm')) {
+  if (jdLower.includes('owasp') || jdLower.includes('penetration') || jdLower.includes('siem') || jdLower.includes('cyber')) {
+    suggestedRoleId = 'cybersecurity';
+  } else if (jdLower.includes('terraform') || jdLower.includes('kubernetes') || jdLower.includes('ci/cd') || jdLower.includes('devops')) {
+    suggestedRoleId = 'devops';
+  } else if (jdLower.includes('clinical') || jdLower.includes('ehr') || jdLower.includes('biostat') || jdLower.includes('health')) {
+    suggestedRoleId = 'medtech';
+  } else if (jdLower.includes('figma') || jdLower.includes('wireframe') || jdLower.includes('wcag') || jdLower.includes('ui/ux')) {
+    suggestedRoleId = 'uiux';
+  } else if (jdLower.includes('unit economics') || jdLower.includes('cac') || jdLower.includes('product analyst') || jdLower.includes('business analyst')) {
+    suggestedRoleId = 'product_analyst';
+  } else if (jdLower.includes('machine learning') || jdLower.includes('pytorch') || jdLower.includes('llm')) {
     suggestedRoleId = 'aiml';
   } else if (jdLower.includes('sql') && (jdLower.includes('a/b') || jdLower.includes('analytics'))) {
     suggestedRoleId = 'datascience';

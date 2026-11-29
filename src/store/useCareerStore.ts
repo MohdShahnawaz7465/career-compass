@@ -54,7 +54,7 @@ interface CareerState {
   submitQuiz: (answers: Record<string, number>) => void;
   setRoadmap: (weeks: RoadmapWeek[], isFallback?: boolean) => void;
   toggleTask: (weekNumber: number, taskId: string) => void;
-  applyReplan: (newHours: number, updatedWeeks: RoadmapWeek[], note: string, isFallback?: boolean) => void;
+  applyReplan: (newHours: number, newTargetWeeks: number, updatedWeeks: RoadmapWeek[], note: string, isFallback?: boolean) => void;
   markExplainBackPassed: (skillId: string) => void;
   addProject: (project: ProjectTemplate) => void;
   completeProjectWithProof: (projectId: string, proofUrl: string) => void;
@@ -263,11 +263,11 @@ export const useCareerStore = create<CareerState>()(
           ),
         })),
 
-      applyReplan: (newHours, updatedWeeks, note, isFallback = false) =>
+      applyReplan: (newHours, newTargetWeeks, updatedWeeks, note, isFallback = false) =>
         set((state) => {
           const prevHours = state.profile.weeklyHours;
           const prevWeeks = state.profile.targetWeeks;
-          const newTotalWeeks = updatedWeeks.length || prevWeeks;
+          const newTotalWeeks = Math.max(4, newTargetWeeks || prevWeeks);
           return {
             profile: {
               ...state.profile,

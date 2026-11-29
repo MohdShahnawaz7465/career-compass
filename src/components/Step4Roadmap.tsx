@@ -178,7 +178,7 @@ export default function Step4Roadmap() {
       });
       const data = await res.json();
       if (data.weeks) {
-        applyReplan(newHours, data.weeks, data.note, data.isFallback);
+        applyReplan(newHours, scaledWeeks, data.weeks, data.note, data.isFallback);
       }
     } finally {
       setReplanning(false);

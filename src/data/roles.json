@@ -2337,12 +2337,12 @@
         "skillName": "Clinical & Health Data",
         "question": "Why must patient names and phone numbers be removed before sharing hospital data with analysts?",
         "options": [
-          "To protect patient privacy (de-identification / HIPAA)",
           "To make Excel files smaller",
+          "To protect patient privacy (de-identification / HIPAA)",
           "Because SQL cannot store names",
           "To speed up Wi-Fi"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "De-identification protects patient confidentiality and legal compliance."
       },
       {
@@ -2351,12 +2351,12 @@
         "skillName": "Clinical & Health Data",
         "question": "What does an EHR (Electronic Health Record) store?",
         "options": [
-          "A patient’s longitudinal diagnoses, labs, meds, and visits",
           "Only hospital electricity bills",
           "Doctor salaries",
+          "A patient’s longitudinal diagnoses, labs, meds, and visits",
           "Marketing emails"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "EHRs centralize clinical history for care and research."
       },
       {
@@ -2365,12 +2365,12 @@
         "skillName": "Biostatistics & Trials",
         "question": "In a clinical trial, why do we use a randomized control group (placebo/standard care)?",
         "options": [
-          "To isolate whether the new treatment truly caused the improvement",
           "To double hospital revenue",
           "To skip ethics approval",
-          "To avoid measuring outcomes"
+          "To avoid measuring outcomes",
+          "To isolate whether the new treatment truly caused the improvement"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Randomization controls for confounding variables and placebo effects."
       },
       {
@@ -2393,12 +2393,12 @@
         "skillName": "Excel & Healthcare SQL",
         "question": "Which SQL query finds patients readmitted within 30 days?",
         "options": [
-          "Filtering discharge-to-readmission date difference <= 30",
           "SELECT * FROM billing",
+          "Filtering discharge-to-readmission date difference <= 30",
           "DROP TABLE patients",
           "ORDER BY name"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Date-difference filtering identifies 30-day readmission cohorts."
       },
       {
@@ -2407,12 +2407,12 @@
         "skillName": "Excel & Healthcare SQL",
         "question": "Which Excel tool quickly summarizes average wait time by hospital department?",
         "options": [
-          "Pivot Table",
           "Spell Check",
           "Page Border",
+          "Pivot Table",
           "WordArt"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Pivot Tables group and aggregate metrics across categories instantly."
       },
       {
@@ -2421,12 +2421,12 @@
         "skillName": "Medical AI & Diagnostics",
         "question": "Why should medical AI tools act as \"decision support\" for doctors rather than fully replacing them?",
         "options": [
-          "Edge cases and patient context require human clinical judgment & accountability",
           "Computers cannot run at night",
           "Doctors only use paper",
-          "AI cannot read numbers"
+          "AI cannot read numbers",
+          "Edge cases and patient context require human clinical judgment & accountability"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Human-in-the-loop ensures safety, empathy, and accountability."
       },
       {
@@ -2449,12 +2449,12 @@
         "skillName": "Regulatory & Ethics",
         "question": "What is Informed Consent in clinical research?",
         "options": [
-          "Patients clearly understand risks/benefits and voluntarily agree to participate",
           "Signing a blank form",
+          "Patients clearly understand risks/benefits and voluntarily agree to participate",
           "Hiding side effects",
           "Automatic enrollment without telling"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Informed consent is a foundational pillar of medical ethics."
       },
       {
@@ -2463,12 +2463,12 @@
         "skillName": "Regulatory & Ethics",
         "question": "Why document every data-cleaning step in a clinical study?",
         "options": [
-          "For reproducibility and regulatory auditability",
           "To use more paper",
           "To hide errors",
+          "For reproducibility and regulatory auditability",
           "To slow down review"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Audit trails ensure scientific integrity and regulatory compliance."
       }
     ],
@@ -2668,12 +2668,12 @@
         "skillName": "Excel & Financial Modeling",
         "question": "What does CAC stand for in business analytics?",
         "options": [
-          "Customer Acquisition Cost",
           "Cash Asset Calculation",
+          "Customer Acquisition Cost",
           "Client Annual Contract",
           "Company Audit Code"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "CAC is total sales/marketing spend divided by new customers acquired."
       },
       {
@@ -2682,12 +2682,12 @@
         "skillName": "Excel & Financial Modeling",
         "question": "Which Excel formula looks up a price by Product ID from a table?",
         "options": [
-          "XLOOKUP / VLOOKUP",
           "SUMIF only",
           "CONCAT",
+          "XLOOKUP / VLOOKUP",
           "LEN"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "XLOOKUP/VLOOKUP retrieves matching values across tables."
       },
       {
@@ -2696,12 +2696,12 @@
         "skillName": "Product Metrics & Funnels",
         "question": "If 10,000 people install an app, 4,000 sign up, and 400 make a purchase, where is the biggest drop-off?",
         "options": [
-          "Sign-up to Purchase (90% drop)",
           "Install to Sign-up",
           "No drop-off",
-          "App store listing"
+          "App store listing",
+          "Sign-up to Purchase (90% drop)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "4,000 -> 400 is a 90% drop-off between signup and purchase."
       },
       {
@@ -2724,12 +2724,12 @@
         "skillName": "Business SQL & Dashboards",
         "question": "Which SQL clause groups revenue by `month`?",
         "options": [
-          "GROUP BY month",
           "WHERE month",
+          "GROUP BY month",
           "DROP month",
           "JOIN month"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "GROUP BY aggregates metrics per distinct month."
       },
       {
@@ -2738,12 +2738,12 @@
         "skillName": "Business SQL & Dashboards",
         "question": "What makes an executive dashboard effective?",
         "options": [
-          "3–5 clear KPIs tied to decisions, not 30 cluttered charts",
           "Rainbow backgrounds",
           "Raw unformatted tables only",
+          "3–5 clear KPIs tied to decisions, not 30 cluttered charts",
           "No labels"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Clarity and decision-relevance beat chart overload."
       },
       {
@@ -2752,12 +2752,12 @@
         "skillName": "Case Studies & Guesstimates",
         "question": "When asked \"Why did Zomato orders drop 12% yesterday?\", what is your first step?",
         "options": [
-          "Segment the drop (city, platform iOS/Android, payment step, weather/outage)",
           "Guess randomly",
           "Redesign the logo",
-          "Blame marketing immediately"
+          "Blame marketing immediately",
+          "Segment the drop (city, platform iOS/Android, payment step, weather/outage)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Structured segmentation isolates whether it is a bug, ops issue, or external factor."
       },
       {
@@ -2780,12 +2780,12 @@
         "skillName": "Stakeholder Storytelling",
         "question": "What is the \"Bottom Line Up Front\" (Pyramid Principle) in a business deck?",
         "options": [
-          "State the main recommendation first, then show supporting data",
           "Hide the conclusion until slide 25",
+          "State the main recommendation first, then show supporting data",
           "Only show raw SQL code",
           "Use 10-point font paragraphs"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Busy leaders want the answer first, followed by evidence."
       },
       {
@@ -2794,12 +2794,12 @@
         "skillName": "Stakeholder Storytelling",
         "question": "How do you handle a stakeholder who disagrees with your data finding?",
         "options": [
-          "Walk through the data/methodology calmly and align on shared business goals",
           "Ignore them",
           "Change the numbers to agree",
+          "Walk through the data/methodology calmly and align on shared business goals",
           "Cancel the project"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Collaborative alignment builds trust and drives action."
       }
     ],
@@ -2997,12 +2997,12 @@
         "skillName": "User Research & Flows",
         "question": "Why talk to 5–8 real users BEFORE jumping into high-fidelity Figma screens?",
         "options": [
-          "To validate the real user pain point and avoid polishing the wrong solution",
           "Because Figma costs extra",
+          "To validate the real user pain point and avoid polishing the wrong solution",
           "To copy a competitor pixel-for-pixel",
           "To skip testing later"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Discovery research ensures you solve an actual user problem."
       },
       {
@@ -3011,12 +3011,12 @@
         "skillName": "User Research & Flows",
         "question": "What is a User Journey Map used for?",
         "options": [
-          "Visualizing every step, emotion, and friction point a user experiences",
           "Writing backend SQL",
           "Choosing server RAM",
+          "Visualizing every step, emotion, and friction point a user experiences",
           "Compressing PNGs"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Journey maps expose where users feel confused or frustrated."
       },
       {
@@ -3025,12 +3025,12 @@
         "skillName": "Figma & Visual Hierarchy",
         "question": "How does Visual Hierarchy help a user scan a page in 3 seconds?",
         "options": [
-          "Size, contrast, and spacing guide the eye to the primary action first",
           "Using 10 different fonts",
           "Centering every paragraph",
-          "Making all buttons identical gray"
+          "Making all buttons identical gray",
+          "Size, contrast, and spacing guide the eye to the primary action first"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Hierarchy communicates importance without forcing users to read everything."
       },
       {
@@ -3053,12 +3053,12 @@
         "skillName": "Wireframing & Prototyping",
         "question": "Why start with low-fidelity wireframes before colors and shadows?",
         "options": [
-          "It lets you test layout and flow fast without getting attached to visuals",
           "Low-fi cannot have buttons",
+          "It lets you test layout and flow fast without getting attached to visuals",
           "Colors are banned in UX",
           "Developers prefer blurry images"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Low-fi wireframes keep feedback focused on structure and usability."
       },
       {
@@ -3067,12 +3067,12 @@
         "skillName": "Wireframing & Prototyping",
         "question": "What is an empty state in UI design?",
         "options": [
-          "A helpful screen shown when a user has no data yet, guiding their first action",
           "A broken 404 page",
           "A blank white screen",
+          "A helpful screen shown when a user has no data yet, guiding their first action",
           "A login error"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Good empty states onboard users instead of leaving them stuck."
       },
       {
@@ -3081,12 +3081,12 @@
         "skillName": "Accessibility & Usability",
         "question": "What is the minimum WCAG AA contrast ratio for normal body text?",
         "options": [
-          "4.5:1",
           "1.2:1",
           "2.0:1",
-          "100:1"
+          "100:1",
+          "4.5:1"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "4.5:1 ensures text remains readable for users with low vision."
       },
       {
@@ -3109,12 +3109,12 @@
         "skillName": "Design Systems & Handoff",
         "question": "What are Design Tokens?",
         "options": [
-          "Named reusable values for colors, spacing, and typography shared between Figma and code",
           "Crypto coins",
+          "Named reusable values for colors, spacing, and typography shared between Figma and code",
           "Password hashes",
           "Stock icons"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Tokens keep design and engineering 100% consistent."
       },
       {
@@ -3123,12 +3123,12 @@
         "skillName": "Design Systems & Handoff",
         "question": "What makes developer handoff smooth?",
         "options": [
-          "Labeled frames, responsive constraints, hover/error states, and clear specs",
           "Sending 1 flat JPEG",
           "Hiding mobile screens",
+          "Labeled frames, responsive constraints, hover/error states, and clear specs",
           "Using random pixel gaps"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Documented states and consistent spacing prevent guesswork in code."
       }
     ],

@@ -32,7 +32,8 @@ function buildFallbackRoadmap(
   roleId: RoleId,
   weeklyHours: number,
   targetWeeks: number,
-  gaps: string[]
+  gaps: string[],
+  existingWeeks: RoadmapWeek[] = []
 ): { weeks: RoadmapWeek[]; note: string } {
   const role = ROLES.find((r) => r.id === roleId) || ROLES[0];
   const phases = Math.min(Math.max(4, Math.round(targetWeeks / 2)), 8);
@@ -44,6 +45,7 @@ function buildFallbackRoadmap(
     const endW = Math.min(targetWeeks, (idx + 1) * weeksPerPhase);
     const label = startW === endW ? `Week ${startW}` : `Weeks ${startW}–${endW}`;
     const isGap = gaps.some((g) => g.toLowerCase().includes(skill.name.toLowerCase().split(' ')[0]));
+    const prevWeek = existingWeeks[idx];
 
     return {
       weekNumber: idx + 1,
@@ -53,9 +55,9 @@ function buildFallbackRoadmap(
       estimatedHours: weeklyHours * weeksPerPhase,
       skillIds: [skill.id],
       tasks: [
-        { id: `w${idx + 1}-t1`, title: `Core concepts: ${skill.name}`, isDone: false },
-        { id: `w${idx + 1}-t2`, title: `Hands-on exercise (${skill.description})`, isDone: false },
-        { id: `w${idx + 1}-t3`, title: `Explain-Back check on ${skill.name}`, isDone: false },
+        { id: `w${idx + 1}-t1`, title: `Core concepts: ${skill.name}`, isDone: Boolean(prevWeek?.tasks?.[0]?.isDone) },
+        { id: `w${idx + 1}-t2`, title: `Hands-on exercise (${skill.description})`, isDone: Boolean(prevWeek?.tasks?.[1]?.isDone) },
+        { id: `w${idx + 1}-t3`, title: `Explain-Back check on ${skill.name}`, isDone: Boolean(prevWeek?.tasks?.[2]?.isDone) },
       ],
     };
   });
@@ -95,7 +97,7 @@ export async function POST(req: NextRequest) {
         : targetWeeks;
 
     if (!model) {
-      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps);
+      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps, existingWeeks);
       return NextResponse.json({ ...fb, isFallback: true });
     }
 
@@ -125,7 +127,7 @@ Create 4 to 6 structured milestone phases (each with 3 concrete tasks, isDone: f
         isFallback: false,
       });
     } catch {
-      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps);
+      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps, existingWeeks);
       return NextResponse.json({ ...fb, isFallback: true });
     }
   } catch {

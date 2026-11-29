@@ -20,13 +20,21 @@ export async function POST(req: NextRequest) {
     const model = getGeminiModel();
     if (!model) {
       const words = explanation.trim().split(/\s+/).length;
-      const understood = words >= 12;
+      const skillWords = skillName
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((w: string) => w.length >= 3);
+      const lowerExp = explanation.toLowerCase();
+      const mentionsConcept =
+        skillWords.some((w: string) => lowerExp.includes(w)) ||
+        /\b(because|example|used for|helps|when|data|api|model|user|test|design)\b/.test(lowerExp);
+      const understood = words >= 15 && mentionsConcept;
       return NextResponse.json({
         understood,
-        score: understood ? 8 : 5,
+        score: understood ? 8 : 4,
         feedback: understood
-          ? `Good clarity on ${skillName}! You explained the core idea in your own words without jargon.`
-          : `Too brief (${words} words). Try explaining *why* ${skillName} matters and give one concrete example.`,
+          ? `Good clarity on ${skillName}! You explained the core idea in your own words.`
+          : `Needs more depth (${words} words). Explain *how* ${skillName} works and include a concrete example.`,
         followUpQuestion: `Can you give one real-world bug or scenario where ${skillName} saved the day?`,
         isFallback: true,
       });
