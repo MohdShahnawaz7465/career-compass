@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -33,6 +33,15 @@ export default function RoadmapFlowchart({
   onSelectWeek: (weekNumber: number) => void;
   onToggleTask?: (weekNumber: number, taskId: string) => void;
 }) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
   const activeWeekObj =
     weeks.find((w) => w.weekNumber === selectedWeek) || weeks[0] || null;
 
@@ -44,9 +53,9 @@ export default function RoadmapFlowchart({
       const isSelected = (selectedWeek ?? weeks[0]?.weekNumber) === w.weekNumber;
 
       const palette = PHASE_PALETTE[idx % PHASE_PALETTE.length];
-      const row = Math.floor(idx / 3);
+      const row = isMobile ? idx : Math.floor(idx / 3);
       const colInRow = idx % 3;
-      const col = row % 2 === 0 ? colInRow : 2 - colInRow;
+      const col = isMobile ? 0 : row % 2 === 0 ? colInRow : 2 - colInRow;
 
       const bg = allDone ? '#D1FAE5' : palette.bg;
       const border = isSelected
@@ -57,9 +66,19 @@ export default function RoadmapFlowchart({
 
       return {
         id: `week-${w.weekNumber}`,
-        position: { x: col * 270 + 20, y: row * 145 + 20 },
-        sourcePosition: row % 2 === 0 ? Position.Right : Position.Left,
-        targetPosition: row % 2 === 0 ? Position.Left : Position.Right,
+        position: isMobile
+          ? { x: 20, y: idx * 125 + 10 }
+          : { x: col * 270 + 20, y: row * 145 + 20 },
+        sourcePosition: isMobile
+          ? Position.Bottom
+          : row % 2 === 0
+            ? Position.Right
+            : Position.Left,
+        targetPosition: isMobile
+          ? Position.Top
+          : row % 2 === 0
+            ? Position.Left
+            : Position.Right,
         data: {
           weekNumber: w.weekNumber,
           label: (
@@ -118,18 +137,20 @@ export default function RoadmapFlowchart({
     }));
 
     return { nodes: flowNodes, edges: flowEdges };
-  }, [weeks, selectedWeek]);
+  }, [weeks, selectedWeek, isMobile]);
 
   if (!weeks.length) return null;
 
   return (
     <div className="space-y-3">
-      <div className="h-[340px] w-full rounded-2xl border border-stone-200 bg-[#FAF8F5] overflow-hidden">
+      <div className="h-[380px] sm:h-[340px] w-full rounded-2xl border border-stone-200 bg-[#FAF8F5] overflow-hidden">
         <ReactFlow
+          key={`rf-${weeks.length}-${isMobile ? 'm' : 'd'}`}
           nodes={nodes}
           edges={edges}
           fitView
-          fitViewOptions={{ padding: 0.16 }}
+          minZoom={0.25}
+          fitViewOptions={{ padding: 0.14 }}
           onNodeClick={(_, node) => {
             const wk = Number((node.data as { weekNumber?: number })?.weekNumber);
             if (wk) onSelectWeek(wk);

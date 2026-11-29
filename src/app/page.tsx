@@ -33,6 +33,12 @@ export default function HomePage() {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (mounted) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [currentStep, mounted]);
+
   if (!mounted) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAF8F5] text-stone-500 text-sm">
