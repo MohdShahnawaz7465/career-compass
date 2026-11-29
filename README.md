@@ -26,7 +26,7 @@
 
 > **Mandatory Screen Recording & Live Deployment**
 > - **Working Demo Video (Google Drive):** `[PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE]` *(Sharing set to: Anyone with the link can view)*
-> - **Live Deployed App (Vercel):** `[PASTE_YOUR_VERCEL_URL_HERE]`
+> - **Live Deployed App (Vercel):** https://career-compass-puce-eta.vercel.app/
 
 ---
 
