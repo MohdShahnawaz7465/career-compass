@@ -12,7 +12,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/MohdShahnawaz7465/career-compass?labelColor=1c1917&color=d97706&style=flat-square)](https://github.com/MohdShahnawaz7465/career-compass/commits)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-d97706?labelColor=1c1917&style=flat-square&logo=nextdotjs&logoColor=faf8f5)](package.json)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-d97706?labelColor=1c1917&style=flat-square&logo=typescript&logoColor=faf8f5)](tsconfig.json)
-[![Gemini 2.0 Flash](https://img.shields.io/badge/Gemini-2.0%20Flash-d97706?labelColor=1c1917&style=flat-square&logo=googlegemini&logoColor=faf8f5)](#ai-tools-used--their-contribution)
+[![Gemini 3.6 Flash](https://img.shields.io/badge/Gemini-3.6%20Flash-d97706?labelColor=1c1917&style=flat-square&logo=googlegemini&logoColor=faf8f5)](#ai-tools-used--their-contribution)
 [![Supabase](https://img.shields.io/badge/Supabase-Cloud%20Sync-10b981?labelColor=1c1917&style=flat-square&logo=supabase&logoColor=faf8f5)](#cloud-sync--persistence)
 [![React Flow](https://img.shields.io/badge/React%20Flow-Interactive%20Maps-10b981?labelColor=1c1917&style=flat-square)](#key-features)
 
@@ -88,7 +88,7 @@ Progress auto-saves in `localStorage` via Zustand. Signing in with an email in *
 | Layer | Technologies |
 | :--- | :--- |
 | **Framework** | Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS |
-| **AI & Schemas** | Google Gemini (`gemini-2.0-flash`), Vercel AI SDK (`ai`, `@ai-sdk/google`), Zod |
+| **AI & Schemas** | Google Gemini (`gemini-3.6-flash`), Vercel AI SDK (`ai`, `@ai-sdk/google`), Zod |
 | **Interactive UI** | `@xyflow/react` (React Flow), `@codesandbox/sandpack-react` (Sandpack), `recharts`, `motion`, `lucide-react` |
 | **PDF & Voice** | `unpdf` (server-side PDF text extraction), Web Speech API (voice Teach It Back) |
 | **State & Cloud** | Zustand (`persist`), Supabase REST API (`student_profiles` table) |
@@ -97,7 +97,7 @@ Progress auto-saves in `localStorage` via Zustand. Signing in with an email in *
 
 ## AI Tools Used & Their Contribution
 
-All AI calls use **Google Gemini (`gemini-2.0-flash`)** via the **Vercel AI SDK** (`generateObject`) with strict **Zod** schemas so the UI never breaks on malformed output. Every route also includes a deterministic fallback labeled **`Sample plan (Offline fallback)`**.
+All AI calls use **Google Gemini (`gemini-3.6-flash`)** via the **Vercel AI SDK** (`generateObject`) with strict **Zod** schemas so the UI never breaks on malformed output. Every route also includes a deterministic fallback labeled **`Sample plan (Offline fallback)`**.
 
 | Endpoint | Role in the Platform |
 | :--- | :--- |

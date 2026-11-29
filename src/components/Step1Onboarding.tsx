@@ -27,21 +27,29 @@ const INTEREST_OPTIONS = [
   'Building Products',
 ];
 
-const DEGREE_GROUPS = [
+const DEGREE_GROUPS: {
+  label: string;
+  field: RoleField | 'All Fields';
+  courses: string[];
+}[] = [
   {
     label: 'Engineering & Computer Applications',
+    field: 'Engineering & Tech',
     courses: ['B.Tech / B.E', 'M.Tech', 'BCA', 'MCA', 'B.Sc IT / CS', 'Diploma'],
   },
   {
     label: 'Management & Commerce',
+    field: 'Business & Finance',
     courses: ['BBA', 'MBA', 'B.Com', 'M.Com'],
   },
   {
     label: 'Medical & Pharmacy',
+    field: 'Medical & Healthcare',
     courses: ['MBBS', 'B.Pharma', 'M.Pharma', 'B.Sc Nursing / Biotech', 'BDS / BAMS'],
   },
   {
     label: 'Design, Arts & Others',
+    field: 'Design & Creative',
     courses: ['B.Des', 'BA / MA', 'Other'],
   },
 ];
@@ -242,10 +250,19 @@ export default function Step1Onboarding() {
                   onChange={(e) => {
                     const deg = e.target.value;
                     if (!deg) return;
+                    const matchedGroup = DEGREE_GROUPS.find((g) => g.courses.includes(deg));
+                    const nextField = matchedGroup?.field || 'All Fields';
+                    setSelectedField(nextField);
                     if (deg === 'Other') {
-                      updateProfile({ education: '' });
+                      setSelectedField('All Fields');
+                      updateProfile({ education: '', selectedRoleIds: [], targetRoleId: null, goalUnsure: true });
                     } else {
-                      updateProfile({ education: `${deg}, 2nd Year` });
+                      updateProfile({
+                        education: `${deg}, 2nd Year`,
+                        selectedRoleIds: [],
+                        targetRoleId: null,
+                        goalUnsure: true,
+                      });
                     }
                   }}
                   className="w-1/2 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs font-medium"

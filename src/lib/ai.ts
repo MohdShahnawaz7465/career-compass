@@ -6,5 +6,5 @@ export function getGeminiModel() {
     return null;
   }
   const google = createGoogleGenerativeAI({ apiKey });
-  return google('gemini-2.0-flash');
+  return google('gemini-3.6-flash');
 }
