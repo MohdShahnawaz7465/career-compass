@@ -27,31 +27,12 @@ const INTEREST_OPTIONS = [
   'Building Products',
 ];
 
-const DEGREE_GROUPS: {
-  label: string;
-  field: RoleField | 'All Fields';
-  courses: string[];
-}[] = [
-  {
-    label: 'Engineering & Computer Applications',
-    field: 'Engineering & Tech',
-    courses: ['B.Tech / B.E', 'M.Tech', 'BCA', 'MCA', 'B.Sc IT / CS', 'Diploma'],
-  },
-  {
-    label: 'Management & Commerce',
-    field: 'Business & Finance',
-    courses: ['BBA', 'MBA', 'B.Com', 'M.Com'],
-  },
-  {
-    label: 'Medical & Pharmacy',
-    field: 'Medical & Healthcare',
-    courses: ['MBBS', 'B.Pharma', 'M.Pharma', 'B.Sc Nursing / Biotech', 'BDS / BAMS'],
-  },
-  {
-    label: 'Design, Arts & Others',
-    field: 'Design & Creative',
-    courses: ['B.Des', 'BA / MA', 'Other'],
-  },
+const STREAM_OPTIONS: { label: string; field: RoleField | 'All Fields' }[] = [
+  { label: 'Engineering & Tech', field: 'Engineering & Tech' },
+  { label: 'Medical & Healthcare', field: 'Medical & Healthcare' },
+  { label: 'Business & Finance', field: 'Business & Finance' },
+  { label: 'Design & Creative', field: 'Design & Creative' },
+  { label: 'Other', field: 'All Fields' },
 ];
 
 export default function Step1Onboarding() {
@@ -239,26 +220,22 @@ export default function Step1Onboarding() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-stone-600 mb-1">Course / Degree & Stream</label>
+              <label className="block text-xs font-medium text-stone-600 mb-1">Field / Stream & Degree</label>
               <div className="flex gap-2">
                 <select
                   value={
-                    DEGREE_GROUPS.flatMap((g) => g.courses).find((c) =>
-                      profile.education.startsWith(c)
-                    ) || ''
+                    STREAM_OPTIONS.find((s) => s.field === selectedField && s.label !== 'Other')?.label || ''
                   }
                   onChange={(e) => {
-                    const deg = e.target.value;
-                    if (!deg) return;
-                    const matchedGroup = DEGREE_GROUPS.find((g) => g.courses.includes(deg));
-                    const nextField = matchedGroup?.field || 'All Fields';
-                    setSelectedField(nextField);
-                    if (deg === 'Other') {
-                      setSelectedField('All Fields');
+                    const val = e.target.value;
+                    if (!val) return;
+                    const matched = STREAM_OPTIONS.find((s) => s.label === val);
+                    setSelectedField(matched?.field || 'All Fields');
+                    if (val === 'Other') {
                       updateProfile({ education: '', selectedRoleIds: [], targetRoleId: null, goalUnsure: true });
                     } else {
                       updateProfile({
-                        education: `${deg}, 2nd Year`,
+                        education: val,
                         selectedRoleIds: [],
                         targetRoleId: null,
                         goalUnsure: true,
@@ -267,22 +244,18 @@ export default function Step1Onboarding() {
                   }}
                   className="w-1/2 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs font-medium"
                 >
-                  <option value="">Select Course...</option>
-                  {DEGREE_GROUPS.map((grp) => (
-                    <optgroup key={grp.label} label={grp.label}>
-                      {grp.courses.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </optgroup>
+                  <option value="">Select Stream...</option>
+                  {STREAM_OPTIONS.map((s) => (
+                    <option key={s.label} value={s.label}>
+                      {s.label}
+                    </option>
                   ))}
                 </select>
                 <input
                   type="text"
                   value={profile.education}
                   onChange={(e) => updateProfile({ education: e.target.value })}
-                  placeholder="Year / Branch (e.g. MCA, 1st Yr)"
+                  placeholder="Degree / Year (e.g. B.Tech 3rd Yr)"
                   className="w-1/2 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs"
                 />
               </div>
