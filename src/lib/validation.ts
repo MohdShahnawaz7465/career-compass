@@ -34,6 +34,7 @@ export const ExplainRequestSchema = z.object({
 export const InterviewRequestSchema = z.object({
   action: z.enum(['question', 'evaluate']).default('question'),
   roleId: RoleIdSchema.default('fullstack'),
+  difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
   weakSkills: z.array(z.string().max(100)).max(10).default([]),
   question: z.string().max(1500).default(''),
   userAnswer: z.string().max(4000).default(''),
