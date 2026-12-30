@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
 import { RotateCcw, User } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 import type { AppStep } from '@/types/career';
@@ -10,8 +11,8 @@ import Step2TestDrive from '@/components/Step2TestDrive';
 import Step3Assessment from '@/components/Step3Assessment';
 import Step4Roadmap from '@/components/Step4Roadmap';
 import Step5Projects from '@/components/Step5Projects';
-import Step5Interview from '@/components/Step5Interview';
-import Step6Jobs from '@/components/Step6Jobs';
+import Step6Interview from '@/components/Step6Interview';
+import Step7Jobs from '@/components/Step7Jobs';
 
 const STEPS: { id: AppStep; label: string }[] = [
   { id: 1, label: '1. Onboarding' },
@@ -26,12 +27,12 @@ const STEPS: { id: AppStep; label: string }[] = [
 export default function HomePage() {
   const { currentStep, setStep, resetAll, getReadinessScore, profile } =
     useCareerStore();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [accountOpen, setAccountOpen] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (mounted) {
@@ -55,9 +56,12 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur border-b border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <img
+            <Image
               src="/compass-logo.svg"
               alt="Compass logo"
+              width={36}
+              height={36}
+              unoptimized
               className="w-9 h-9 rounded-xl shadow-xs"
             />
             <div>
@@ -87,8 +91,13 @@ export default function HomePage() {
             </button>
             <button
               type="button"
-              onClick={resetAll}
+              onClick={() => {
+                if (window.confirm('Reset all local progress for this session? Cloud-synced accounts stay saved.')) {
+                  resetAll();
+                }
+              }}
               title="Reset local progress"
+              aria-label="Reset local progress"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-xs font-medium text-stone-700 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -126,8 +135,8 @@ export default function HomePage() {
         {currentStep === 3 && <Step3Assessment />}
         {currentStep === 4 && <Step4Roadmap />}
         {currentStep === 5 && <Step5Projects />}
-        {currentStep === 6 && <Step5Interview />}
-        {currentStep === 7 && <Step6Jobs />}
+        {currentStep === 6 && <Step6Interview />}
+        {currentStep === 7 && <Step7Jobs />}
       </main>
 
       <AccountModal open={accountOpen} onClose={() => setAccountOpen(false)} />
