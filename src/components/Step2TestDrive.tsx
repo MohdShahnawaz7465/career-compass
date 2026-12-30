@@ -6,19 +6,24 @@ import { Compass, Play, CheckCircle2, ArrowRight, Eye } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 import rolesData from '@/data/roles.json';
 import type { RoleDefinition, RoleId } from '@/types/career';
+import InteractiveTestDrive, { hasInteractiveDomainLab } from './InteractiveTestDrive';
 
 const ROLES = rolesData as RoleDefinition[];
 
 const RELATED_ROLES: Record<RoleId, RoleId[]> = {
   aiml: ['aiml', 'datascience'],
-  datascience: ['datascience', 'aiml'],
-  fullstack: ['fullstack', 'backend'],
+  datascience: ['datascience', 'aiml', 'product_analyst'],
+  fullstack: ['fullstack', 'backend', 'uiux'],
   backend: ['backend', 'fullstack', 'devops'],
   cybersecurity: ['cybersecurity', 'backend', 'devops'],
   devops: ['devops', 'backend', 'cybersecurity'],
-  medtech: ['medtech', 'datascience'],
-  product_analyst: ['product_analyst', 'datascience', 'uiux'],
-  uiux: ['uiux', 'fullstack', 'product_analyst'],
+  embedded_mech: ['embedded_mech', 'backend', 'devops'],
+  medtech: ['medtech', 'pharma_clinical', 'datascience'],
+  pharma_clinical: ['pharma_clinical', 'medtech', 'datascience'],
+  product_analyst: ['product_analyst', 'finance_analyst', 'digital_marketing'],
+  finance_analyst: ['finance_analyst', 'product_analyst', 'datascience'],
+  digital_marketing: ['digital_marketing', 'product_analyst', 'uiux'],
+  uiux: ['uiux', 'digital_marketing', 'fullstack'],
 };
 
 export default function Step2TestDrive() {
@@ -269,8 +274,15 @@ export default function Step2TestDrive() {
               />
             </div>
           </div>
+        ) : hasInteractiveDomainLab(activeRole.id) && !activeRole.testDrive.scenarioCode ? (
+          <InteractiveTestDrive roleId={activeRole.id} />
         ) : (
           <div className="space-y-4">
+            {hasInteractiveDomainLab(activeRole.id) && (
+              <div className="pb-4 border-b border-stone-200 dark:border-stone-800">
+                <InteractiveTestDrive roleId={activeRole.id} />
+              </div>
+            )}
             {activeRole.testDrive.scenarioCode && (
               <pre className="p-4 rounded-xl bg-stone-900 text-amber-100 text-xs overflow-x-auto font-mono">
                 {activeRole.testDrive.scenarioCode}
