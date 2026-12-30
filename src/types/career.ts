@@ -11,8 +11,12 @@ export type RoleId =
   | 'backend'
   | 'cybersecurity'
   | 'devops'
+  | 'embedded_mech'
   | 'medtech'
+  | 'pharma_clinical'
   | 'product_analyst'
+  | 'finance_analyst'
+  | 'digital_marketing'
   | 'uiux';
 
 export type SkillProofLevel =
@@ -106,6 +110,34 @@ export interface JobOpening {
   location: string;
   skills: string[];
   applyUrl: string;
+}
+
+export interface LiveJobListing {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  category: string;
+  salary?: string;
+  publishedAt: string;
+  applyUrl: string;
+  tags: string[];
+  snippet: string;
+  source: 'remotive' | 'arbeitnow';
+}
+
+export interface ReviewCard {
+  id: string;
+  kind: 'quiz' | 'interview';
+  skillOrTopic: string;
+  front: string;
+  back: string;
+}
+
+export interface ReviewCardState {
+  intervalDays: number;
+  streak: number;
+  dueAt: number; // epoch ms
 }
 
 export interface RoleDefinition {
