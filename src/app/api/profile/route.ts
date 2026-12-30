@@ -1,38 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createHash } from 'crypto';
-
-const failedAttempts = new Map<string, { count: number; lockedUntil: number }>();
-const MAX_PIN_ATTEMPTS = 5;
-const LOCKOUT_MS = 10 * 60 * 1000;
-
-function checkRateLimit(email: string): number {
-  const entry = failedAttempts.get(email);
-  if (!entry) return 0;
-  if (Date.now() > entry.lockedUntil && entry.count >= MAX_PIN_ATTEMPTS) {
-    failedAttempts.delete(email);
-    return 0;
-  }
-  return entry.count >= MAX_PIN_ATTEMPTS ? Math.ceil((entry.lockedUntil - Date.now()) / 60000) : 0;
-}
-
-function recordFailedAttempt(email: string) {
-  const prev = failedAttempts.get(email) || { count: 0, lockedUntil: 0 };
-  const nextCount = prev.count + 1;
-  failedAttempts.set(email, {
-    count: nextCount,
-    lockedUntil: nextCount >= MAX_PIN_ATTEMPTS ? Date.now() + LOCKOUT_MS : 0,
-  });
-}
+import {
+  hashPinScrypt,
+  isValidEmail,
+  isValidPin,
+  pinRateLimiter,
+  verifyPin,
+} from '@/lib/security';
+import { MAX_PROFILE_STATE_BYTES, ProfileActionSchema } from '@/lib/validation';
 
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key || url.includes('your_supabase')) return null;
   return { url, key };
-}
-
-function hashPin(email: string, pin: string): string {
-  return createHash('sha256').update(`${email}:${pin.trim()}`).digest('hex');
 }
 
 async function fetchStoredState(cfg: { url: string; key: string }, email: string) {
@@ -46,121 +26,166 @@ async function fetchStoredState(cfg: { url: string; key: string }, email: string
       cache: 'no-store',
     }
   );
-  if (!res.ok) return null;
+  if (!res.ok) {
+    console.error('[profile] Supabase fetch failed:', res.status);
+    return null;
+  }
   const rows = await res.json();
   return (rows?.[0]?.state as Record<string, unknown>) || null;
 }
 
-export async function GET(req: NextRequest) {
-  const email = req.nextUrl.searchParams.get('email')?.trim().toLowerCase();
-  const pin = req.nextUrl.searchParams.get('pin')?.trim() || '';
+async function upsertStoredState(
+  cfg: { url: string; key: string },
+  email: string,
+  state: Record<string, unknown>,
+  pinHash: string
+): Promise<boolean> {
+  const res = await fetch(`${cfg.url}/rest/v1/student_profiles?on_conflict=email`, {
+    method: 'POST',
+    headers: {
+      apikey: cfg.key,
+      Authorization: `Bearer ${cfg.key}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates',
+    },
+    body: JSON.stringify({
+      email,
+      state: { ...state, _pinHash: pinHash },
+      updated_at: new Date().toISOString(),
+    }),
+  });
+  if (!res.ok) {
+    console.error('[profile] Supabase upsert failed:', res.status);
+  }
+  return res.ok;
+}
 
-  if (!email || !pin) {
+/** Disallow PINs in URL query strings to prevent log/proxy/history leakage. */
+export async function GET() {
+  return NextResponse.json(
+    { error: 'Use POST /api/profile with { action: "load" | "save", email, pin }.' },
+    { status: 405, headers: { Allow: 'POST' } }
+  );
+}
+
+export async function POST(req: NextRequest) {
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+  }
+
+  const parsed = ProfileActionSchema.safeParse(rawBody);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Email and 4-digit PIN are required' },
+      { error: 'Enter a valid email and a 4–12 character PIN (no spaces).' },
       { status: 400 }
     );
   }
 
-  const lockedMins = checkRateLimit(email);
-  if (lockedMins > 0) {
+  const { action, email, pin, state } = parsed.data;
+  if (!isValidEmail(email) || !isValidPin(pin)) {
     return NextResponse.json(
-      { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${lockedMins} min.` },
-      { status: 429 }
+      { error: 'Enter a valid email and a 4–12 character PIN (no spaces).' },
+      { status: 400 }
+    );
+  }
+
+  const rateKey = `pin:${email}`;
+  const rate = pinRateLimiter.isBlocked(rateKey);
+  if (rate.blocked) {
+    const mins = Math.max(1, Math.ceil(rate.retryAfterSec / 60));
+    return NextResponse.json(
+      { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${mins} min.` },
+      { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
     );
   }
 
   const cfg = getSupabaseConfig();
   if (!cfg) {
-    return NextResponse.json({ cloudEnabled: false, state: null });
+    return NextResponse.json({ cloudEnabled: false, state: null, saved: false });
   }
 
   try {
-    const stored = await fetchStoredState(cfg, email);
-    if (!stored) {
-      return NextResponse.json({ cloudEnabled: true, state: null });
+    const existing = await fetchStoredState(cfg, email);
+
+    if (action === 'load') {
+      if (!existing) {
+        return NextResponse.json({ cloudEnabled: true, state: null });
+      }
+      const expectedHash = existing._pinHash as string | undefined;
+      if (!expectedHash) {
+        return NextResponse.json(
+          { cloudEnabled: true, error: 'Legacy profile is missing a PIN hash and cannot be accessed.' },
+          { status: 403 }
+        );
+      }
+
+      const check = verifyPin(email, pin, expectedHash);
+      if (!check.valid) {
+        pinRateLimiter.recordFailure(rateKey);
+        return NextResponse.json(
+          { cloudEnabled: true, error: 'Incorrect PIN for this account.' },
+          { status: 401 }
+        );
+      }
+
+      // Reset lockout counter for this account only after verified login
+      pinRateLimiter.clearKey(rateKey);
+
+      const safeState = { ...existing };
+      delete safeState._pinHash;
+
+      // Seamlessly upgrade legacy SHA-256 hashes to salted scrypt
+      if (check.needsUpgrade) {
+        await upsertStoredState(cfg, email, safeState, hashPinScrypt(pin));
+      }
+
+      return NextResponse.json({ cloudEnabled: true, state: safeState });
     }
 
-    const expectedHash = stored._pinHash as string | undefined;
-    if (expectedHash && expectedHash !== hashPin(email, pin)) {
-      recordFailedAttempt(email);
+    // action === 'save'
+    if (!state) {
+      return NextResponse.json({ error: 'Profile state payload is required.' }, { status: 400 });
+    }
+    const serialized = JSON.stringify(state);
+    if (Buffer.byteLength(serialized, 'utf8') > MAX_PROFILE_STATE_BYTES) {
       return NextResponse.json(
-        { cloudEnabled: true, error: 'Incorrect PIN for this account.' },
-        { status: 401 }
+        { error: 'Profile state exceeds maximum allowed size (256 KB).' },
+        { status: 413 }
       );
     }
-    failedAttempts.delete(email);
 
-    const safeState = { ...stored };
-    delete safeState._pinHash;
-    return NextResponse.json({
-      cloudEnabled: true,
-      state: safeState,
-    });
-  } catch {
-    return NextResponse.json({ cloudEnabled: false, state: null });
-  }
-}
-
-export async function POST(req: NextRequest) {
-  try {
-    const { email, pin, state } = await req.json();
-    const cleanEmail = email?.trim().toLowerCase();
-    const cleanPin = pin?.trim() || '';
-
-    if (!cleanEmail || !cleanPin || !state) {
-      return NextResponse.json(
-        { error: 'Email, PIN, and state are required' },
-        { status: 400 }
-      );
+    if (existing) {
+      const expectedHash = existing._pinHash as string | undefined;
+      if (!expectedHash) {
+        return NextResponse.json(
+          { cloudEnabled: true, saved: false, error: 'Legacy profile cannot be overwritten without PIN migration.' },
+          { status: 403 }
+        );
+      }
+      const check = verifyPin(email, pin, expectedHash);
+      if (!check.valid) {
+        pinRateLimiter.recordFailure(rateKey);
+        return NextResponse.json(
+          { cloudEnabled: true, saved: false, error: 'Incorrect PIN — cannot overwrite existing profile.' },
+          { status: 401 }
+        );
+      }
+      pinRateLimiter.clearKey(rateKey);
     }
 
-    const lockedMins = checkRateLimit(cleanEmail);
-  if (lockedMins > 0) {
+    const sanitizedState = { ...state };
+    delete sanitizedState._pinHash;
+
+    const saved = await upsertStoredState(cfg, email, sanitizedState, hashPinScrypt(pin));
+    return NextResponse.json({ cloudEnabled: true, saved });
+  } catch (err) {
+    console.error('[profile] Unexpected error:', err);
     return NextResponse.json(
-      { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${lockedMins} min.` },
-      { status: 429 }
+      { cloudEnabled: false, state: null, saved: false, error: 'Cloud sync temporarily unavailable.' },
+      { status: 500 }
     );
-  }
-
-  const cfg = getSupabaseConfig();
-    if (!cfg) {
-      return NextResponse.json({ cloudEnabled: false, saved: false });
-    }
-
-    const incomingHash = hashPin(cleanEmail, cleanPin);
-    const existing = await fetchStoredState(cfg, cleanEmail);
-    if (existing?._pinHash && existing._pinHash !== incomingHash) {
-      recordFailedAttempt(cleanEmail);
-      return NextResponse.json(
-        { cloudEnabled: true, saved: false, error: 'Incorrect PIN — cannot overwrite existing profile.' },
-        { status: 401 }
-      );
-    }
-    failedAttempts.delete(cleanEmail);
-
-    const res = await fetch(`${cfg.url}/rest/v1/student_profiles?on_conflict=email`, {
-      method: 'POST',
-      headers: {
-        apikey: cfg.key,
-        Authorization: `Bearer ${cfg.key}`,
-        'Content-Type': 'application/json',
-        Prefer: 'resolution=merge-duplicates',
-      },
-      body: JSON.stringify({
-        email: cleanEmail,
-        state: { ...state, _pinHash: incomingHash },
-        updated_at: new Date().toISOString(),
-      }),
-    });
-
-    const detail = res.ok ? null : await res.text();
-    return NextResponse.json({
-      cloudEnabled: true,
-      saved: res.ok,
-      detail,
-    });
-  } catch {
-    return NextResponse.json({ cloudEnabled: false, saved: false });
   }
 }
