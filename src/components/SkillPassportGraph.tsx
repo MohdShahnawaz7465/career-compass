@@ -114,9 +114,9 @@ export default function SkillPassportGraph({
   }, [roleTitle, skills, readinessScore]);
 
   return (
-    <div className="h-[340px] w-full rounded-2xl border border-stone-200 bg-[#FAF8F5] overflow-hidden">
+    <div className="h-[340px] w-full rounded-2xl border border-stone-200 dark:border-stone-700 bg-[#FAF8F5] dark:bg-stone-950 overflow-hidden">
       <ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}>
-        <Background gap={18} color="#E7E5E4" />
+        <Background gap={18} color="#D6D3D1" />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>
