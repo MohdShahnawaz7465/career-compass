@@ -2,6 +2,27 @@
 
 All notable changes to Compass (`career-compass`) are documented in this file.
 
+## [0.3.0] - 2026-12-30
+
+### Added — Multi-Domain Depth (Tier 3)
+- Expanded career tracks from 9 to **13 balanced tracks** across Engineering/Hardware, Healthcare/Pharma, Business/Finance/Marketing, and Design: added **Financial Analyst & Consulting**, **Clinical Research & Pharma Ops**, **Digital Marketing & Growth**, and **Embedded Systems & CAD Engineer** (each with 5 weighted skills summing to 100, 10 curated learning links, 10-question diagnostic bank, 3 tiered projects with deliverables, interview guides, and job boards).
+- Added **domain-native interactive Step 2 Test Drive mini-labs** (`src/components/InteractiveTestDrive.tsx` + `src/lib/domainLabs.ts`):
+  - **Unit Economics & LTV:CAC Sandbox** for Business, Finance, and Marketing tracks.
+  - **Live WCAG Contrast & Readability Lab** for UI/UX Design.
+  - **Clinical Screening Threshold Simulator** (Sensitivity / Specificity / PPV confusion matrix) for Healthcare & Pharma.
+- Added **`GET /api/jobs?roleId=...`** public live remote job feed route (Remotive primary + Arbeitnow fallback, 15-min TTL cache, rate limiting, HTML snippet stripping, honest offline fallback badge).
+- Added **Spaced-Repetition Review Queue** (`src/lib/reviewQueue.ts` + `src/components/ReviewDeck.tsx`) turning missed quiz questions and interview missing keywords into SM-2-lite flashcards (`Again` / `Good` / `Easy`) inside Steps 3 and 6.
+
+### Added & Upgraded — UI / UX Overhaul
+- Added `HeroBanner`, `ToastProvider` (replaces native `alert()`), `ConfirmDialog` (replaces `window.confirm()`), `StepFooterNav`, **Dark Mode toggle**, **English / Hinglish tagline toggle**, completion checkmarks on the stepper, and a clean site footer.
+- Added **Shareable Skill Passport** modal (`SkillPassportModal.tsx` + `passportExport.ts`) with Copy Markdown, Download `.md`, and Print / Save PDF (`@media print`).
+- Added **Recharts weekly `StudyChart`**, active-day badge, and inline edit/delete on Step 4 study logs.
+- Fixed mobile overflow in `AccountModal`, separated full-width `Field / Stream` & `Degree / Year` inputs (`h-[42px]`), neutral grey disabled buttons, icon-only mobile Account/Reset buttons, and `.pdf/.txt/.md` upload validation matching the API.
+- Added safe inline markdown rendering (`InlineText.tsx` + `inlineMarkdown.ts`) fixing literal backticks/asterisks in quiz questions, pre-quiz **Start Skill Check** gate, `A–D` / `1–4` / Arrow shortcuts, and **Retake Quiz** without wiping roadmaps.
+- Surfaced previously unused `proj.deliverables` checklists, project status toggles, proof URL editing, custom project deletion, `role.interviewResources` guides, **Easy / Medium / Hard** interview difficulty selector, voice answer button, expandable history accordions, **Saved / Applied / Interviewing** job tracker, and copyable **Tailored Cold Email / LinkedIn Intro**.
+- Balanced curated learning resources so all **65 skills** across all **13 tracks** have 2 official sources each.
+- Added offline `node:test` suites (`tests/inlineMarkdown.test.ts`, `tests/passportExport.test.ts`, `tests/domainLabs.test.ts`, `tests/reviewQueue.test.ts`).
+
 ## [0.2.0] - 2026-12-30
 
 ### Security & Reliability
