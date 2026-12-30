@@ -3325,5 +3325,1476 @@
         "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=UI%20UX%20Designer%20Intern&location=India"
       }
     ]
+  },
+  {
+    "id": "finance_analyst",
+    "field": "Business & Finance",
+    "title": "Financial Analyst & Consulting",
+    "tagline": "Model cash flows, value companies, and turn financial statements into executive decisions.",
+    "description": "Strong demand across investment banking, corporate FP&A, consulting, and startup finance teams for B.Com, BBA, MBA, and Economics students.",
+    "avgDemand": "Consistent demand across FP&A, consulting, fintech & equity research",
+    "skills": [
+      {
+        "id": "fin_statements",
+        "name": "3-Statement Accounting",
+        "weight": 25,
+        "description": "Connecting Income Statement, Balance Sheet, and Cash Flow Statement accurately",
+        "recommendedSources": [
+          {
+            "title": "Corporate Finance Institute Accounting Guide",
+            "url": "https://corporatefinanceinstitute.com/resources/accounting/",
+            "tag": "Guide"
+          },
+          {
+            "title": "AccountingCoach Free Courses",
+            "url": "https://www.accountingcoach.com/accounting-basics/explanation",
+            "tag": "Interactive"
+          }
+        ]
+      },
+      {
+        "id": "fin_excel",
+        "name": "Excel & Financial Modeling",
+        "weight": 25,
+        "description": "Dynamic formulas, INDEX/MATCH, XLOOKUP, pivot tables, and scenario sensitivity tables",
+        "recommendedSources": [
+          {
+            "title": "CFI Free Excel Crash Course",
+            "url": "https://corporatefinanceinstitute.com/resources/excel/",
+            "tag": "Docs"
+          },
+          {
+            "title": "Microsoft Excel Training Center",
+            "url": "https://support.microsoft.com/en-us/excel",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "fin_valuation",
+        "name": "Valuation & DCF",
+        "weight": 20,
+        "description": "Discounted Cash Flow, WACC, EV/EBITDA multiples, and comparable company analysis",
+        "recommendedSources": [
+          {
+            "title": "Aswath Damodaran Valuation Lectures",
+            "url": "https://pages.stern.nyu.edu/~adamodar/",
+            "tag": "Course"
+          },
+          {
+            "title": "Investopedia Valuation Basics",
+            "url": "https://www.investopedia.com/terms/d/dcf.asp",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "fin_ratios",
+        "name": "Ratios & Unit Economics",
+        "weight": 15,
+        "description": "ROE, gross/EBITDA margin, liquidity ratios, working capital, and LTV:CAC",
+        "recommendedSources": [
+          {
+            "title": "Investopedia Financial Ratios",
+            "url": "https://www.investopedia.com/financial-ratios-4689817",
+            "tag": "Guide"
+          },
+          {
+            "title": "a16z Startup Metrics Guide",
+            "url": "https://a16z.com/16-startup-metrics/",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "fin_story",
+        "name": "Executive Memo & Pitching",
+        "weight": 15,
+        "description": "Distilling spreadsheets into clear slide decks, variance commentary, and recommendations",
+        "recommendedSources": [
+          {
+            "title": "Storytelling With Data Blog",
+            "url": "https://www.storytellingwithdata.com/blog",
+            "tag": "Guide"
+          },
+          {
+            "title": "Minto Pyramid Principle Summary",
+            "url": "https://untools.co/minto-pyramid",
+            "tag": "Guide"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "Mini-Lab: SaaS Unit Economics & Margin Sanity Check",
+      "prompt": "Drag the sliders to test whether a startup's acquisition spend is sustainable before presenting to the CFO.",
+      "hint": "Healthy SaaS businesses typically aim for LTV:CAC >= 3x and CAC payback under 12 months."
+    },
+    "questionBank": [
+      {
+        "id": "fa-1",
+        "skillId": "fin_statements",
+        "skillName": "3-Statement Accounting",
+        "question": "If depreciation increases by ₹100 (tax rate 25%), what happens to ending cash flow?",
+        "options": [
+          "Drops by ₹100",
+          "Increases by ₹25 (tax shield)",
+          "Increases by ₹100",
+          "No change at all"
+        ],
+        "correctIndex": 1,
+        "explanation": "Depreciation is a non-cash expense: EBIT drops ₹100, taxes drop ₹25, Net Income drops ₹75, then adding back ₹100 non-cash depreciation raises cash by ₹25."
+      },
+      {
+        "id": "fa-2",
+        "skillId": "fin_statements",
+        "skillName": "3-Statement Accounting",
+        "question": "A company records ₹500 in Credit Sales but collects cash next quarter. Which cash flow line changes today?",
+        "options": [
+          "Operating Cash Flow rises ₹500",
+          "Accounts Receivable rises ₹500, netting Cash to ₹0",
+          "Financing Cash Flow rises ₹500",
+          "Retained Earnings drops ₹500"
+        ],
+        "correctIndex": 1,
+        "explanation": "Net Income increases, but the increase in Accounts Receivable subtracts the same amount in Working Capital, so cash collected today is ₹0."
+      },
+      {
+        "id": "fa-3",
+        "skillId": "fin_excel",
+        "skillName": "Excel & Financial Modeling",
+        "question": "Why is hardcoding a tax rate like `=B5*0.25` inside 12 formulas discouraged in financial models?",
+        "options": [
+          "Excel cannot multiply decimals",
+          "It breaks scenario switching and hides assumptions",
+          "It slows PivotTables down",
+          "It converts currency to text"
+        ],
+        "correctIndex": 1,
+        "explanation": "Always keep inputs in one blue Assumptions block and reference them with absolute addresses like `$B$2` so sensitivity updates flow everywhere."
+      },
+      {
+        "id": "fa-4",
+        "skillId": "fin_excel",
+        "skillName": "Excel & Financial Modeling",
+        "question": "Which Excel lookup works cleanly when the return column sits to the *left* of the lookup column?",
+        "options": [
+          "Basic VLOOKUP only",
+          "`XLOOKUP` or `INDEX/MATCH`",
+          "SUMIF",
+          "CONCAT"
+        ],
+        "correctIndex": 1,
+        "explanation": "Classic VLOOKUP only looks rightwards; `XLOOKUP` and `INDEX/MATCH` handle lookups in any direction without breaking when columns are inserted."
+      },
+      {
+        "id": "fa-5",
+        "skillId": "fin_valuation",
+        "skillName": "Valuation & DCF",
+        "question": "What does Enterprise Value (EV) measure compared to Market Cap?",
+        "options": [
+          "Total value to shareholders only",
+          "Value of the core business to *all* capital providers (debt + equity minus cash)",
+          "Annual revenue before expenses",
+          "Book value of fixed assets"
+        ],
+        "correctIndex": 1,
+        "explanation": "EV = Market Cap + Total Debt - Cash, making it capital-structure neutral when comparing companies with different leverage."
+      },
+      {
+        "id": "fa-6",
+        "skillId": "fin_valuation",
+        "skillName": "Valuation & DCF",
+        "question": "In a DCF model, raising WACC (discount rate) while holding cash flows constant will:",
+        "options": [
+          "Increase present value",
+          "Decrease present value",
+          "Leave terminal value unchanged",
+          "Double EBITDA"
+        ],
+        "correctIndex": 1,
+        "explanation": "Higher discount rates mean future cash flows are riskier and worth less today, lowering Net Present Value."
+      },
+      {
+        "id": "fa-7",
+        "skillId": "fin_ratios",
+        "skillName": "Ratios & Unit Economics",
+        "question": "Which ratio best checks whether a firm can pay short-term bills without selling slow inventory?",
+        "options": [
+          "Debt-to-Equity",
+          "Quick Ratio (Acid-Test)",
+          "P/E Ratio",
+          "Gross Margin"
+        ],
+        "correctIndex": 1,
+        "explanation": "Quick Ratio excludes inventory from current assets to test immediate liquidity."
+      },
+      {
+        "id": "fa-8",
+        "skillId": "fin_ratios",
+        "skillName": "Ratios & Unit Economics",
+        "question": "A D2C brand has CAC = ₹1,200 and LTV = ₹1,800 (LTV:CAC = 1.5x). What is the clearest risk?",
+        "options": [
+          "It is spending too little on marketing",
+          "Margin after operations/returns may not cover acquisition costs",
+          "Gross margin is guaranteed above 80%",
+          "Churn is too low"
+        ],
+        "correctIndex": 1,
+        "explanation": "An LTV:CAC ratio below ~3x leaves very thin room for overhead, discounts, and payback risk."
+      },
+      {
+        "id": "fa-9",
+        "skillId": "fin_story",
+        "skillName": "Executive Memo & Pitching",
+        "question": "In the Pyramid Principle for CFO memos, what belongs in the very first slide/paragraph?",
+        "options": [
+          "Raw Excel formulas",
+          "The main recommendation / bottom-line conclusion first",
+          "Every data source tried",
+          "Personal biography"
+        ],
+        "correctIndex": 1,
+        "explanation": "Executives decide quickly—lead with the answer and follow with 3 structured supporting drivers and numbers."
+      },
+      {
+        "id": "fa-10",
+        "skillId": "fin_story",
+        "skillName": "Executive Memo & Pitching",
+        "question": "When actual Q2 revenue beat budget by 12%, what should variance commentary explain?",
+        "options": [
+          "Only the final percentage",
+          "Key drivers split by price vs. volume vs. one-time deals",
+          "Spreadsheet font choices",
+          "Competitor logos"
+        ],
+        "correctIndex": 1,
+        "explanation": "Good FP&A commentary isolates repeatable operational drivers from one-off spikes so leadership can plan Q3 accurately."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "fa-p1",
+        "title": "3-Statement Interactive Model (Public Company)",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "fin_statements",
+          "fin_excel"
+        ],
+        "stack": [
+          "Excel / Sheets",
+          "Annual Report"
+        ],
+        "description": "Pull 3 years of historical financials for a listed company (e.g. TCS or Infosys) and build a linked 5-year forecast.",
+        "deliverables": [
+          "Historical IS/BS/CF tabs",
+          "Blue assumption drivers block",
+          "Balance Sheet check = 0 across all years"
+        ],
+        "referenceRepoUrl": "https://corporatefinanceinstitute.com/resources/financial-modeling/",
+        "referenceRepoLabel": "CFI Modeling Templates Guide",
+        "status": "not_started"
+      },
+      {
+        "id": "fa-p2",
+        "title": "DCF Valuation & Sensitivity Table",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "fin_valuation",
+          "fin_ratios"
+        ],
+        "stack": [
+          "Excel",
+          "WACC",
+          "Comps"
+        ],
+        "description": "Value one listed company using DCF + peer EV/EBITDA multiples with a 5×5 WACC vs. terminal growth heatmap.",
+        "deliverables": [
+          "Unlevered FCF schedule",
+          "Two-way sensitivity table",
+          "1-page bull/base/bear summary"
+        ],
+        "referenceRepoUrl": "https://pages.stern.nyu.edu/~adamodar/",
+        "referenceRepoLabel": "Damodaran Public Valuation Datasets",
+        "status": "not_started"
+      },
+      {
+        "id": "fa-p3",
+        "title": "Equity Research Initiation Memo",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "fin_story",
+          "fin_valuation",
+          "fin_ratios"
+        ],
+        "stack": [
+          "Pitch Deck",
+          "Financial Model"
+        ],
+        "description": "Publish a concise 5-slide Buy/Hold/Watch equity memo backed by your linked spreadsheet model and key risks.",
+        "deliverables": [
+          "Executive thesis slide",
+          "Unit economics & margin bridge",
+          "Key downside risks + catalysts"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/financial-modeling",
+        "referenceRepoLabel": "GitHub Financial Modeling Examples",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "CFI Financial Analyst Interview Questions",
+        "url": "https://corporatefinanceinstitute.com/resources/career/finance-interview-questions/",
+        "type": "Guide"
+      },
+      {
+        "title": "Investopedia 3-Statement Walkthrough",
+        "url": "https://www.investopedia.com/terms/f/financial-statements.asp",
+        "type": "Cheat Sheet"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Financial Analyst Intern (FP&A)",
+        "companyType": "Fintech / Corporate",
+        "location": "India / Hybrid",
+        "skills": [
+          "Excel",
+          "Accounting",
+          "Modeling"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=financial%20analyst"
+      },
+      {
+        "title": "Junior Equity Research / Valuation Analyst",
+        "companyType": "Consulting & Research",
+        "location": "India / Remote",
+        "skills": [
+          "DCF",
+          "Financial Statements",
+          "Valuation"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Financial%20Analyst%20Intern&location=India"
+      },
+      {
+        "title": "Finance & Strategy Associate",
+        "companyType": "High-Growth Startups",
+        "location": "Global / Remote",
+        "skills": [
+          "Unit Economics",
+          "Forecasting",
+          "SQL"
+        ],
+        "applyUrl": "https://wellfound.com/role/financial-analyst"
+      }
+    ]
+  },
+  {
+    "id": "pharma_clinical",
+    "field": "Medical & Healthcare",
+    "title": "Clinical Research & Pharma Ops",
+    "tagline": "Run ethical trials, monitor drug safety, and ensure regulatory readiness for real patient outcomes.",
+    "description": "Built for B.Pharma, M.Pharma, Life Sciences, Biotechnology, and MBBS students targeting CROs, pharma R&D, pharmacovigilance, and clinical operations.",
+    "avgDemand": "Strong hiring across CROs, pharma R&D & global pharmacovigilance hubs",
+    "skills": [
+      {
+        "id": "ph_trials",
+        "name": "Clinical Trial Phases (I–IV)",
+        "weight": 25,
+        "description": "Randomization, blinding, endpoints, inclusion/exclusion criteria, and protocol design",
+        "recommendedSources": [
+          {
+            "title": "ClinicalTrials.gov Basics",
+            "url": "https://clinicaltrials.gov/study-basics/learn-about-studies",
+            "tag": "Docs"
+          },
+          {
+            "title": "NIH Clinical Research Training",
+            "url": "https://www.nidcr.nih.gov/research/clinical-research",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "ph_gcp",
+        "name": "ICH-GCP & Ethics",
+        "weight": 25,
+        "description": "Informed consent, Institutional Review Boards (IRB/IEC), data integrity (ALCOA+), and audits",
+        "recommendedSources": [
+          {
+            "title": "ICH Efficacy Guidelines (E6 GCP)",
+            "url": "https://www.ich.org/page/efficacy-guidelines",
+            "tag": "Docs"
+          },
+          {
+            "title": "WHO Good Clinical Practice",
+            "url": "https://www.who.int/groups/good-clinical-practice",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "ph_pv",
+        "name": "Pharmacovigilance & Safety",
+        "weight": 20,
+        "description": "AE vs. SAE triage, MedDRA coding basics, causality assessment, and ICSRs",
+        "recommendedSources": [
+          {
+            "title": "WHO Pharmacovigilance Overview",
+            "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance",
+            "tag": "Docs"
+          },
+          {
+            "title": "FDA MedWatch Safety Reporting",
+            "url": "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "ph_stats",
+        "name": "Biostatistics & Diagnostics",
+        "weight": 15,
+        "description": "Sensitivity, specificity, p-values, confidence intervals, and reading clinical papers",
+        "recommendedSources": [
+          {
+            "title": "NCBI Basic Biostatistics Primer",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK298973/",
+            "tag": "Book"
+          },
+          {
+            "title": "CDC Principles of Epidemiology",
+            "url": "https://www.cdc.gov/training/publichealth101/epidemiology.html",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "ph_reg",
+        "name": "Regulatory & Documentation",
+        "weight": 15,
+        "description": "CDSCO, FDA IND/NDA pathways, Case Report Forms (CRF), and Standard Operating Procedures",
+        "recommendedSources": [
+          {
+            "title": "FDA Drug Development Process",
+            "url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process",
+            "tag": "Docs"
+          },
+          {
+            "title": "CDSCO Official Portal",
+            "url": "https://cdsco.gov.in/opencms/opencms/en/Home/",
+            "tag": "Docs"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "Mini-Lab: Clinical Screening Threshold (Sensitivity vs. Specificity)",
+      "prompt": "Adjust the diagnostic threshold slider to observe the trade-off between missed patients (False Negatives) and false alarms (False Positives).",
+      "hint": "Early cancer or infectious disease screening typically prioritizes high Sensitivity (Recall) so sick patients aren't missed."
+    },
+    "questionBank": [
+      {
+        "id": "pc-1",
+        "skillId": "ph_trials",
+        "skillName": "Clinical Trial Phases (I–IV)",
+        "question": "Which clinical trial phase primarily evaluates safety, tolerability, and dosing in a small group (20–80 participants)?",
+        "options": [
+          "Phase I",
+          "Phase II",
+          "Phase III",
+          "Phase IV"
+        ],
+        "correctIndex": 0,
+        "explanation": "Phase I tests first-in-human safety and dosage ranges before larger efficacy trials begin."
+      },
+      {
+        "id": "pc-2",
+        "skillId": "ph_trials",
+        "skillName": "Clinical Trial Phases (I–IV)",
+        "question": "Why are pivotal Phase III trials typically *double-blind* and randomized?",
+        "options": [
+          "To reduce drug manufacturing cost",
+          "To minimize selection bias and placebo/observer bias",
+          "To skip ethics board approval",
+          "To guarantee 100% cure rate"
+        ],
+        "correctIndex": 1,
+        "explanation": "Randomization balances unknown confounders and double-blinding prevents both patients and evaluators from skewing outcomes."
+      },
+      {
+        "id": "pc-3",
+        "skillId": "ph_gcp",
+        "skillName": "ICH-GCP & Ethics",
+        "question": "In ALCOA+ clinical data integrity principles, what does the `A` stand for?",
+        "options": [
+          "Automated",
+          "Attributable (who recorded it and when)",
+          "Anonymous only",
+          "Approved by marketing"
+        ],
+        "correctIndex": 1,
+        "explanation": "ALCOA+ requires data to be Attributable, Legible, Contemporaneous, Original, and Accurate (plus Complete, Consistent, Enduring, Available)."
+      },
+      {
+        "id": "pc-4",
+        "skillId": "ph_gcp",
+        "skillName": "ICH-GCP & Ethics",
+        "question": "Before *any* trial procedure starts on a participant, what must be completed first?",
+        "options": [
+          "Final FDA approval",
+          "Signed & dated Informed Consent (after IRB approval)",
+          "Phase IV surveillance",
+          "Journal publication"
+        ],
+        "correctIndex": 1,
+        "explanation": "ICH-GCP mandates freely given, documented Informed Consent obtained before any study-specific procedures occur."
+      },
+      {
+        "id": "pc-5",
+        "skillId": "ph_pv",
+        "skillName": "Pharmacovigilance & Safety",
+        "question": "A patient in a study is hospitalized due to severe dizziness. How is this classified?",
+        "options": [
+          "Normal dropout",
+          "Serious Adverse Event (SAE)",
+          "Protocol typo",
+          "Phase I bonus"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hospitalization (or prolongation of hospitalization) automatically meets the regulatory criterion for a Serious Adverse Event (SAE)."
+      },
+      {
+        "id": "pc-6",
+        "skillId": "ph_pv",
+        "skillName": "Pharmacovigilance & Safety",
+        "question": "Which standardized medical dictionary is used globally to code Adverse Events in pharmacovigilance?",
+        "options": [
+          "Markdown",
+          "MedDRA",
+          "HTML5",
+          "IEEE-754"
+        ],
+        "correctIndex": 1,
+        "explanation": "MedDRA (Medical Dictionary for Regulatory Activities) harmonizes safety reporting terms worldwide."
+      },
+      {
+        "id": "pc-7",
+        "skillId": "ph_stats",
+        "skillName": "Biostatistics & Diagnostics",
+        "question": "A screening test has 95% Sensitivity and 60% Specificity. What does 95% Sensitivity mean?",
+        "options": [
+          "95% of healthy people test negative",
+          "95% of truly sick patients are correctly caught by the test",
+          "Only 5% of all tests are positive",
+          "Drug is 95% cheaper"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sensitivity = TP / (TP + FN) — the share of actual disease-positive cases correctly flagged."
+      },
+      {
+        "id": "pc-8",
+        "skillId": "ph_stats",
+        "skillName": "Biostatistics & Diagnostics",
+        "question": "What does a p-value of 0.03 in a randomized trial (alpha = 0.05) tell you?",
+        "options": [
+          "The drug has a 97% cure rate",
+          "If there were truly no effect, observing data this extreme has ~3% probability",
+          "Zero chance of side effects",
+          "Trial size was definitely large enough"
+        ],
+        "correctIndex": 1,
+        "explanation": "A p-value quantifies compatibility with the null hypothesis — it does not measure clinical magnitude or guarantee zero bias."
+      },
+      {
+        "id": "pc-9",
+        "skillId": "ph_reg",
+        "skillName": "Regulatory & Documentation",
+        "question": "What is the primary purpose of a Case Report Form (CRF)?",
+        "options": [
+          "Design marketing posters",
+          "Record standardized, protocol-required participant data accurately",
+          "Replace pharmacy invoices",
+          "Publish stock tips"
+        ],
+        "correctIndex": 1,
+        "explanation": "CRFs capture clean, auditable subject-level data from each site for statistical analysis and regulatory review."
+      },
+      {
+        "id": "pc-10",
+        "skillId": "ph_reg",
+        "skillName": "Regulatory & Documentation",
+        "question": "In India, which national authority oversees new drug clinical trial approvals?",
+        "options": [
+          "SEBI",
+          "CDSCO (DCGI)",
+          "TRAI",
+          "FSSAI only"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Central Drugs Standard Control Organization (CDSCO), headed by the DCGI, regulates clinical trials and drug approvals in India."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "pc-p1",
+        "title": "Annotated Phase III Protocol Review",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "ph_trials",
+          "ph_gcp"
+        ],
+        "stack": [
+          "ClinicalTrials.gov",
+          "ICH-GCP"
+        ],
+        "description": "Pick one completed public trial on ClinicalTrials.gov and audit its endpoints, blinding, and eligibility design.",
+        "deliverables": [
+          "Summary of Phase/Population/Endpoints",
+          "3 potential bias or dropout risks",
+          "Informed consent checklist"
+        ],
+        "referenceRepoUrl": "https://clinicaltrials.gov/",
+        "referenceRepoLabel": "ClinicalTrials.gov Public Database",
+        "status": "not_started"
+      },
+      {
+        "id": "pc-p2",
+        "title": "Mock ICSR & SAE Narrative Case Pack",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "ph_pv",
+          "ph_reg"
+        ],
+        "stack": [
+          "Pharmacovigilance",
+          "MedDRA Basics"
+        ],
+        "description": "Draft 3 de-identified mock Individual Case Safety Reports distinguishing AEs vs. SAEs with timelines and follow-up queries.",
+        "deliverables": [
+          "3 concise safety narratives",
+          "Seriousness + causality table",
+          "24h/15-day reporting timeline sheet"
+        ],
+        "referenceRepoUrl": "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program",
+        "referenceRepoLabel": "FDA MedWatch Safety Forms",
+        "status": "not_started"
+      },
+      {
+        "id": "pc-p3",
+        "title": "Biostatistics Diagnostic Evaluation Report",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "ph_stats",
+          "ph_trials",
+          "ph_reg"
+        ],
+        "stack": [
+          "Excel / R / Python",
+          "Research Paper"
+        ],
+        "description": "Critique a published open-access screening paper: calculate Sensitivity/Specificity/PPV/NPV and write a 1-page regulator brief.",
+        "deliverables": [
+          "2×2 confusion matrix calculations",
+          "Prevalence sensitivity check",
+          "Executive clinical recommendation"
+        ],
+        "referenceRepoUrl": "https://pubmed.ncbi.nlm.nih.gov/",
+        "referenceRepoLabel": "PubMed Open-Access Trials",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "NIH Clinical Research Ethics Modules",
+        "url": "https://www.nidcr.nih.gov/research/clinical-research",
+        "type": "Guide"
+      },
+      {
+        "title": "ICH E6 Good Clinical Practice Reference",
+        "url": "https://www.ich.org/page/efficacy-guidelines",
+        "type": "Cheat Sheet"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Clinical Research Associate (CRA) Trainee / Intern",
+        "companyType": "CRO & Pharma R&D",
+        "location": "India / Hybrid",
+        "skills": [
+          "ICH-GCP",
+          "Trials",
+          "CRF"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=clinical%20research"
+      },
+      {
+        "title": "Junior Pharmacovigilance / Drug Safety Associate",
+        "companyType": "Global Pharma",
+        "location": "India / Remote",
+        "skills": [
+          "Pharmacovigilance",
+          "MedDRA",
+          "ICSR"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Pharmacovigilance%20Fresher&location=India"
+      },
+      {
+        "title": "Regulatory Affairs / Clinical Data Trainee",
+        "companyType": "Biotech & MedTech",
+        "location": "India / Global",
+        "skills": [
+          "CDSCO",
+          "Documentation",
+          "Biostatistics"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Clinical%20Research%20Associate%20Intern&location=India"
+      }
+    ]
+  },
+  {
+    "id": "digital_marketing",
+    "field": "Business & Finance",
+    "title": "Digital Marketing & Growth",
+    "tagline": "Turn audience attention into measurable signups, retention, and profitable acquisition channels.",
+    "description": "Ideal for BBA, MBA, B.Com, Arts, and Engineering students entering SEO, performance marketing, content strategy, and growth analytics.",
+    "avgDemand": "High hiring across D2C brands, SaaS startups & performance agencies",
+    "skills": [
+      {
+        "id": "dm_seo",
+        "name": "SEO & Search Intent",
+        "weight": 20,
+        "description": "Keyword research, technical crawl basics, on-page structure, and search-intent mapping",
+        "recommendedSources": [
+          {
+            "title": "Google SEO Starter Guide",
+            "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+            "tag": "Docs"
+          },
+          {
+            "title": "Ahrefs Beginner SEO Academy",
+            "url": "https://ahrefs.com/seo",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "dm_paid",
+        "name": "Paid Ads & ROAS",
+        "weight": 20,
+        "description": "Meta/Google Ads structure, CTR, CPC, CPA, ROAS, and creative A/B testing",
+        "recommendedSources": [
+          {
+            "title": "Google Skillshop Ads Certification",
+            "url": "https://skillshop.withgoogle.com/",
+            "tag": "Course"
+          },
+          {
+            "title": "Meta Blueprint Free Courses",
+            "url": "https://www.facebookblueprint.com/",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "dm_funnel",
+        "name": "Funnel & Unit Economics",
+        "weight": 25,
+        "description": "CAC, LTV, conversion rate optimization (CRO), churn, and payback period math",
+        "recommendedSources": [
+          {
+            "title": "a16z Growth & Startup Metrics",
+            "url": "https://a16z.com/16-startup-metrics/",
+            "tag": "Guide"
+          },
+          {
+            "title": "Reforge Growth Guides",
+            "url": "https://www.reforge.com/blog",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "dm_analytics",
+        "name": "GA4 & Attribution",
+        "weight": 20,
+        "description": "UTM tagging, event funnels, cohort retention, and separating vanity metrics from revenue",
+        "recommendedSources": [
+          {
+            "title": "Google Analytics 4 Docs",
+            "url": "https://support.google.com/analytics/answer/10089681",
+            "tag": "Docs"
+          },
+          {
+            "title": "Amplitude Product Analytics",
+            "url": "https://amplitude.com/blog/north-star-metric",
+            "tag": "Guide"
+          }
+        ]
+      },
+      {
+        "id": "dm_copy",
+        "name": "Copywriting & Landing Pages",
+        "weight": 15,
+        "description": "Value propositions, hooks, social proof, and reducing friction above the fold",
+        "recommendedSources": [
+          {
+            "title": "Marketing Examples (Harry Dry)",
+            "url": "https://marketingexamples.com/",
+            "tag": "Practice"
+          },
+          {
+            "title": "Copyhackers Copywriting Guides",
+            "url": "https://copyhackers.com/blog/",
+            "tag": "Guide"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "Mini-Lab: Growth Funnel & LTV:CAC Optimizer",
+      "prompt": "Adjust ad acquisition cost, retention churn, and monthly price to turn an unprofitable growth campaign sustainable.",
+      "hint": "Small drops in monthly churn dramatically lift LTV—often beating higher ad spend."
+    },
+    "questionBank": [
+      {
+        "id": "dm-1",
+        "skillId": "dm_seo",
+        "skillName": "SEO & Search Intent",
+        "question": "Which keyword shows the strongest *transactional* (ready-to-buy) search intent?",
+        "options": [
+          "what is project management",
+          "best kanban software pricing for startups",
+          "history of gantt charts",
+          "project manager salary"
+        ],
+        "correctIndex": 1,
+        "explanation": "Keywords containing modifiers like `pricing`, `compare`, or `buy` signal high commercial intent near conversion."
+      },
+      {
+        "id": "dm-2",
+        "skillId": "dm_seo",
+        "skillName": "SEO & Search Intent",
+        "question": "Why does a page with great content still fail to rank if it uses `noindex` in its meta robots tag?",
+        "options": [
+          "Font is too small",
+          "It explicitly instructs Google not to include the page in search results",
+          "It boosts page speed too much",
+          "It breaks image alt tags"
+        ],
+        "correctIndex": 1,
+        "explanation": "A `noindex` directive tells search crawlers to drop the page from the search index entirely."
+      },
+      {
+        "id": "dm-3",
+        "skillId": "dm_paid",
+        "skillName": "Paid Ads & ROAS",
+        "question": "You spend ₹10,000 on ads and generate ₹35,000 in attributed revenue. What is your ROAS?",
+        "options": [
+          "0.28x",
+          "3.5x",
+          "25x",
+          "35%"
+        ],
+        "correctIndex": 1,
+        "explanation": "ROAS = Revenue / Ad Spend = ₹35,000 / ₹10,000 = 3.5x."
+      },
+      {
+        "id": "dm-4",
+        "skillId": "dm_paid",
+        "skillName": "Paid Ads & ROAS",
+        "question": "An ad gets a 4% CTR (great clicks) but a 0.2% conversion rate on the landing page. What should you inspect FIRST?",
+        "options": [
+          "Increase ad budget immediately",
+          "Message match, load speed, and offer clarity on the landing page",
+          "Delete your analytics account",
+          "Change logo color to neon"
+        ],
+        "correctIndex": 1,
+        "explanation": "High CTR proves the ad hook works; low conversion points to a mismatch or friction on the landing page."
+      },
+      {
+        "id": "dm-5",
+        "skillId": "dm_funnel",
+        "skillName": "Funnel & Unit Economics",
+        "question": "If gross margin is 80%, ARPU is ₹500/month, and monthly churn is 5%, what is approximate LTV?",
+        "options": [
+          "₹500",
+          "₹8,000",
+          "₹25,000",
+          "₹400"
+        ],
+        "correctIndex": 1,
+        "explanation": "LTV ≈ (ARPU × Gross Margin) / Churn = (500 × 0.8) / 0.05 = 400 / 0.05 = ₹8,000."
+      },
+      {
+        "id": "dm-6",
+        "skillId": "dm_funnel",
+        "skillName": "Funnel & Unit Economics",
+        "question": "What happens to CAC payback period when landing page conversion doubles from 2% to 4% (same CPC)?",
+        "options": [
+          "Doubles",
+          "Cuts roughly in half",
+          "Stays unchanged",
+          "Turns negative"
+        ],
+        "correctIndex": 1,
+        "explanation": "Doubling conversion cuts Cost Per Acquisition (CAC) in half, so payback time drops by ~50%."
+      },
+      {
+        "id": "dm-7",
+        "skillId": "dm_analytics",
+        "skillName": "GA4 & Attribution",
+        "question": "Why should every social or email campaign URL include `utm_source` and `utm_campaign` tags?",
+        "options": [
+          "Improves SEO rank directly",
+          "Lets GA4 attribute visits and conversions cleanly to each channel",
+          "Compresses images",
+          "Blocks bot traffic"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without UTM parameters, social/email/influencer clicks often dump into `Direct` or generic referral buckets."
+      },
+      {
+        "id": "dm-8",
+        "skillId": "dm_analytics",
+        "skillName": "GA4 & Attribution",
+        "question": "Which metric is a classic *vanity metric* for a SaaS subscription app?",
+        "options": [
+          "Day-30 paid retention",
+          "Total raw ad impressions without clicks or signups",
+          "Net revenue retention",
+          "Trial-to-paid conversion"
+        ],
+        "correctIndex": 1,
+        "explanation": "Impressions look impressive in reports but don't prove intent, activation, or revenue."
+      },
+      {
+        "id": "dm-9",
+        "skillId": "dm_copy",
+        "skillName": "Copywriting & Landing Pages",
+        "question": "Which hero headline usually converts better for a cold visitor?",
+        "options": [
+          "Welcome to Our Next-Gen Synergistic Platform",
+          "Send error-free GST invoices in 60 seconds",
+          "We Believe in Innovation Since 2023",
+          "Click Here Now"
+        ],
+        "correctIndex": 1,
+        "explanation": "Concrete, outcome-focused headlines instantly clarify what the product does and who benefits."
+      },
+      {
+        "id": "dm-10",
+        "skillId": "dm_copy",
+        "skillName": "Copywriting & Landing Pages",
+        "question": "Where should concise social proof (e.g. 'Used by 2,000 teams') sit on a landing page?",
+        "options": [
+          "Hidden in the legal footer",
+          "Near the hero CTA and pricing section to reduce hesitation",
+          "Only inside a PDF download",
+          "Never show testimonials"
+        ],
+        "correctIndex": 1,
+        "explanation": "Placing proof next to key decision buttons addresses trust objections right before users click."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "dm-p1",
+        "title": "SEO Content Cluster & Technical Audit",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "dm_seo",
+          "dm_copy"
+        ],
+        "stack": [
+          "Google Search Console",
+          "Ahrefs Free Tools"
+        ],
+        "description": "Audit one real startup website and propose 10 high-intent keyword pages with rewritten H1/meta descriptions.",
+        "deliverables": [
+          "Intent-mapped keyword sheet",
+          "Before/after hero headline teardown",
+          "3 technical SEO fixes"
+        ],
+        "referenceRepoUrl": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "referenceRepoLabel": "Google SEO Audit Reference",
+        "status": "not_started"
+      },
+      {
+        "id": "dm-p2",
+        "title": "Mock Paid Acquisition & UTM Measurement Plan",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "dm_paid",
+          "dm_analytics"
+        ],
+        "stack": [
+          "Meta/Google Ads",
+          "GA4",
+          "UTM Builder"
+        ],
+        "description": "Design a ₹50,000 test campaign across 2 channels with ad creative variants, UTM taxonomy, and kill/scale rules.",
+        "deliverables": [
+          "3 ad hook variants per audience",
+          "Clean UTM naming spreadsheet",
+          "CPA & ROAS decision dashboard"
+        ],
+        "referenceRepoUrl": "https://skillshop.withgoogle.com/",
+        "referenceRepoLabel": "Google Ads Strategy Hub",
+        "status": "not_started"
+      },
+      {
+        "id": "dm-p3",
+        "title": "Full-Funnel Growth Case Study Deck",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "dm_funnel",
+          "dm_copy",
+          "dm_analytics"
+        ],
+        "stack": [
+          "Sheets",
+          "Canva / Figma",
+          "CRO"
+        ],
+        "description": "Pick an Indian D2C or SaaS app, map its acquisition-to-retention leaks, and pitch 3 prioritized experiments with projected ROI.",
+        "deliverables": [
+          "Funnel conversion model",
+          "Landing page redesign mockup",
+          "ICE-scored experiment backlog"
+        ],
+        "referenceRepoUrl": "https://marketingexamples.com/",
+        "referenceRepoLabel": "Real Growth Teardowns",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Marketing Examples Growth Library",
+        "url": "https://marketingexamples.com/",
+        "type": "Guide"
+      },
+      {
+        "title": "Google Analytics 4 Measurement Guide",
+        "url": "https://support.google.com/analytics/answer/10089681",
+        "type": "Cheat Sheet"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Digital Marketing & Growth Intern",
+        "companyType": "D2C & SaaS Startups",
+        "location": "India / Remote",
+        "skills": [
+          "SEO",
+          "Meta Ads",
+          "GA4"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=digital%20marketing"
+      },
+      {
+        "title": "Junior Performance Marketing Analyst",
+        "companyType": "Agencies & Consumer Tech",
+        "location": "India / Hybrid",
+        "skills": [
+          "ROAS",
+          "Google Ads",
+          "CRO"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Performance%20Marketing%20Intern&location=India"
+      },
+      {
+        "title": "Growth & Content Associate",
+        "companyType": "Early-Stage Startups",
+        "location": "Global / Remote",
+        "skills": [
+          "Copywriting",
+          "Funnels",
+          "Analytics"
+        ],
+        "applyUrl": "https://wellfound.com/role/marketing"
+      }
+    ]
+  },
+  {
+    "id": "embedded_mech",
+    "field": "Engineering & Tech",
+    "title": "Embedded Systems & CAD Engineer",
+    "tagline": "Design firmware, sensors, PCBs, and precision mechanical assemblies that run in the physical world.",
+    "description": "Built for ECE, EEE, Mechatronics, and Mechanical Engineering students aiming for robotics, EV, IoT, aerospace, and semiconductor teams.",
+    "avgDemand": "Rising hiring across EVs, robotics, IoT & hardware startups",
+    "skills": [
+      {
+        "id": "em_c",
+        "name": "Embedded C & Memory",
+        "weight": 25,
+        "description": "Pointers, bitwise operations, volatile registers, interrupts (ISRs), and stack/heap safety",
+        "recommendedSources": [
+          {
+            "title": "Embedded C Programming (Barr Group)",
+            "url": "https://barrgroup.com/embedded-systems/books/embedded-c-coding-standard",
+            "tag": "Book"
+          },
+          {
+            "title": "Beej’s Guide to C Programming",
+            "url": "https://beej.us/guide/bgc/",
+            "tag": "Book"
+          }
+        ]
+      },
+      {
+        "id": "em_mcu",
+        "name": "Microcontrollers & Protocols",
+        "weight": 25,
+        "description": "STM32/ESP32 timers, PWM, ADC, UART, I2C, and SPI hardware communication",
+        "recommendedSources": [
+          {
+            "title": "SparkFun Serial Protocols Guide",
+            "url": "https://learn.sparkfun.com/tutorials/serial-communication",
+            "tag": "Guide"
+          },
+          {
+            "title": "STMicroelectronics Wiki",
+            "url": "https://wiki.st.com/stm32mcu/wiki/Main_Page",
+            "tag": "Docs"
+          }
+        ]
+      },
+      {
+        "id": "em_cad",
+        "name": "CAD & Mechanical Design",
+        "weight": 20,
+        "description": "Parametric 3D modeling, tolerances (GD&T), DFM/DFA, and enclosure assembly",
+        "recommendedSources": [
+          {
+            "title": "FreeCAD Official Tutorials",
+            "url": "https://wiki.freecad.org/Tutorials",
+            "tag": "Docs"
+          },
+          {
+            "title": "Onshape Learning Center",
+            "url": "https://learn.onshape.com/",
+            "tag": "Course"
+          }
+        ]
+      },
+      {
+        "id": "em_pcb",
+        "name": "Electronics & PCB Basics",
+        "weight": 15,
+        "description": "Schematic capture, KiCad layout, decoupling caps, power rails, and Ohm's law debugging",
+        "recommendedSources": [
+          {
+            "title": "KiCad Official Documentation",
+            "url": "https://docs.kicad.org/",
+            "tag": "Docs"
+          },
+          {
+            "title": "All About Circuits Textbook",
+            "url": "https://www.allaboutcircuits.com/textbook/",
+            "tag": "Book"
+          }
+        ]
+      },
+      {
+        "id": "em_debug",
+        "name": "Testing & Bench Debugging",
+        "weight": 15,
+        "description": "Multimeters, logic analyzers, oscilloscopes, serial logs, and failure-mode analysis",
+        "recommendedSources": [
+          {
+            "title": "Saleae Logic Analyzer Guide",
+            "url": "https://support.saleae.com/",
+            "tag": "Docs"
+          },
+          {
+            "title": "EEVblog Beginner Tutorials",
+            "url": "https://www.eevblog.com/",
+            "tag": "Guide"
+          }
+        ]
+      }
+    ],
+    "testDrive": {
+      "type": "scenario",
+      "title": "10-Min Test Drive: Fix the Silent Sensor Bug",
+      "prompt": "Your STM32 firmware works in `-O0` debug builds, but freezes on the main loop waiting for an ISR flag once you turn on `-O2` compiler optimization.",
+      "hint": "Think about what the compiler assumes when a variable isn't visibly changed inside the while loop.",
+      "scenarioCode": "uint8_t data_ready = 0;\n\nvoid EXTI0_IRQHandler(void) {\n  data_ready = 1;\n}\n\nint main(void) {\n  while (!data_ready) { /* wait */ }\n  read_sensor();\n}",
+      "scenarioOptions": [
+        "Mark `data_ready` as `volatile` so the compiler always re-reads it from memory",
+        "Replace `while` with a `for` loop",
+        "Change `uint8_t` to `float`",
+        "Disable all interrupts globally"
+      ],
+      "scenarioCorrectIndex": 0,
+      "scenarioExplanation": "Without `volatile`, `-O2` optimizes `while (!data_ready)` into an infinite loop because `main` never modifies `data_ready`. `volatile` prevents caching the flag in a CPU register."
+    },
+    "questionBank": [
+      {
+        "id": "em-1",
+        "skillId": "em_c",
+        "skillName": "Embedded C & Memory",
+        "question": "Why should Interrupt Service Routines (ISRs) avoid `printf` and `malloc`?",
+        "options": [
+          "They use too few bytes",
+          "They are slow/non-reentrant and can block or corrupt shared memory",
+          "They disable GPIO pins permanently",
+          "C forbids functions inside ISRs"
+        ],
+        "correctIndex": 1,
+        "explanation": "ISRs must finish in microseconds; `malloc` and `printf` aren't re-entrant and can deadlock or blow latency budgets."
+      },
+      {
+        "id": "em-2",
+        "skillId": "em_c",
+        "skillName": "Embedded C & Memory",
+        "question": "Which bitwise expression *sets* bit 3 of register `REG` without changing other bits?",
+        "options": [
+          "`REG = 1 << 3;`",
+          "`REG |= (1U << 3);`",
+          "`REG &= (1U << 3);`",
+          "`REG ^= 0;`"
+        ],
+        "correctIndex": 1,
+        "explanation": "OR-assigning with `(1U << 3)` leaves all other bits intact while forcing bit 3 to 1."
+      },
+      {
+        "id": "em-3",
+        "skillId": "em_mcu",
+        "skillName": "Microcontrollers & Protocols",
+        "question": "Which serial protocol uses *only 2 wires* (SDA, SCL) and addresses multiple sensors on the same bus?",
+        "options": [
+          "SPI",
+          "I2C",
+          "Parallel 8-bit",
+          "Ethernet"
+        ],
+        "correctIndex": 1,
+        "explanation": "I2C shares clock (SCL) and data (SDA) lines across addressed peripherals (requiring pull-up resistors)."
+      },
+      {
+        "id": "em-4",
+        "skillId": "em_mcu",
+        "skillName": "Microcontrollers & Protocols",
+        "question": "Why is SPI usually preferred over I2C for high-speed displays or SD cards?",
+        "options": [
+          "Uses fewer pins",
+          "Full-duplex push-pull signaling supports much higher clock speeds",
+          "Works without a clock line",
+          "Requires pull-up resistors only"
+        ],
+        "correctIndex": 1,
+        "explanation": "SPI avoids open-drain RC rise-time limits and transfers full-duplex data at tens of MHz."
+      },
+      {
+        "id": "em-5",
+        "skillId": "em_cad",
+        "skillName": "CAD & Mechanical Design",
+        "question": "What does Design for Manufacturing (DFM) aim to catch *before* sending a CAD part to CNC or injection molding?",
+        "options": [
+          "Logo font choices",
+          "Impossible overhangs, missing draft angles, or overly tight costly tolerances",
+          "Website SEO tags",
+          "Battery firmware bugs"
+        ],
+        "correctIndex": 1,
+        "explanation": "DFM keeps geometry producible and affordable by aligning tolerances, wall thickness, and tool access with real processes."
+      },
+      {
+        "id": "em-6",
+        "skillId": "em_cad",
+        "skillName": "CAD & Mechanical Design",
+        "question": "In parametric CAD, what is the biggest advantage of fully constraining sketches?",
+        "options": [
+          "Larger file sizes",
+          "Predictable updates when key dimensions change later",
+          "Hides part dimensions",
+          "Disables 3D printing export"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fully constrained sketches prevent geometry from distorting unexpectedly when revising tolerances or mounting holes."
+      },
+      {
+        "id": "em-7",
+        "skillId": "em_pcb",
+        "skillName": "Electronics & PCB Basics",
+        "question": "Why do you place a 0.1µF ceramic decoupling capacitor close to every microcontroller VCC pin?",
+        "options": [
+          "To blink an LED",
+          "To absorb fast current spikes and stabilize local supply voltage",
+          "To increase resistance",
+          "To act as a fuse"
+        ],
+        "correctIndex": 1,
+        "explanation": "Decoupling caps supply instantaneous switching currents locally, reducing noise and random brown-out resets."
+      },
+      {
+        "id": "em-8",
+        "skillId": "em_pcb",
+        "skillName": "Electronics & PCB Basics",
+        "question": "Why does an I2C bus fail to communicate if external pull-up resistors are forgotten?",
+        "options": [
+          "Open-drain outputs can pull LOW but cannot drive HIGH",
+          "I2C requires 220V AC",
+          "It blows up the MCU",
+          "Clock runs backward"
+        ],
+        "correctIndex": 0,
+        "explanation": "I2C uses open-drain drivers, so pull-up resistors are required to bring SDA and SCL back to logic HIGH."
+      },
+      {
+        "id": "em-9",
+        "skillId": "em_debug",
+        "skillName": "Testing & Bench Debugging",
+        "question": "Which tool is best to inspect exact I2C/SPI byte packets and timing glitches between an MCU and sensor?",
+        "options": [
+          "Text editor",
+          "Logic analyzer (or mixed-signal oscilloscope)",
+          "Soldering iron",
+          "Wire stripper"
+        ],
+        "correctIndex": 1,
+        "explanation": "Logic analyzers decode digital protocols frame-by-frame so you spot NACKs, wrong addresses, or bad clock edges immediately."
+      },
+      {
+        "id": "em-10",
+        "skillId": "em_debug",
+        "skillName": "Testing & Bench Debugging",
+        "question": "Before powering up a freshly soldered custom PCB for the first time, what should you check with a multimeter?",
+        "options": [
+          "Color of solder mask",
+          "Continuity/resistance between VCC and GND to catch dead shorts",
+          "Bluetooth pairing speed",
+          "Font size of silkscreen"
+        ],
+        "correctIndex": 1,
+        "explanation": "A 5-second short check prevents frying regulators, MCUs, or USB ports on first power-up."
+      }
+    ],
+    "defaultProjects": [
+      {
+        "id": "em-p1",
+        "title": "ESP32 Sensor Telemetry & Fault Monitor",
+        "level": "Beginner",
+        "skillsTargeted": [
+          "em_c",
+          "em_mcu"
+        ],
+        "stack": [
+          "Embedded C",
+          "ESP32",
+          "I2C"
+        ],
+        "description": "Read temperature/IMU data over I2C with non-blocking timers, CRC/disconnect handling, and clean UART logging.",
+        "deliverables": [
+          "Ring-buffer or non-blocking loop",
+          "Graceful sensor-disconnect handling",
+          "Wiring diagram + demo video"
+        ],
+        "referenceRepoUrl": "https://github.com/espressif/esp-idf",
+        "referenceRepoLabel": "ESP-IDF Official Firmware Examples",
+        "status": "not_started"
+      },
+      {
+        "id": "em-p2",
+        "title": "2-Layer KiCad Sensor Breakout PCB",
+        "level": "Intermediate",
+        "skillsTargeted": [
+          "em_pcb",
+          "em_debug"
+        ],
+        "stack": [
+          "KiCad",
+          "ERC/DRC",
+          "Schematic"
+        ],
+        "description": "Design a clean schematic and 2-layer PCB with voltage regulation, decoupling caps, ESD protection, and labeled test points.",
+        "deliverables": [
+          "Zero ERC/DRC errors",
+          "Ground plane + decoupling placement",
+          "Exported Gerbers + BOM CSV"
+        ],
+        "referenceRepoUrl": "https://docs.kicad.org/",
+        "referenceRepoLabel": "KiCad Official Tutorials",
+        "status": "not_started"
+      },
+      {
+        "id": "em-p3",
+        "title": "3D-Printable Snap-Fit IoT Enclosure",
+        "level": "Capstone",
+        "skillsTargeted": [
+          "em_cad",
+          "em_pcb",
+          "em_debug"
+        ],
+        "stack": [
+          "Onshape / FreeCAD",
+          "STL / STEP",
+          "DFM"
+        ],
+        "description": "Model a parametric enclosure around your PCB with mounting standoffs, ventilation, USB clearance, and assembly drawing.",
+        "deliverables": [
+          "Parametric STEP/STL files",
+          "Exploded assembly render",
+          "Tolerance & print-settings note"
+        ],
+        "referenceRepoUrl": "https://github.com/topics/kicad",
+        "referenceRepoLabel": "Open-Source Hardware Repos",
+        "status": "not_started"
+      }
+    ],
+    "interviewResources": [
+      {
+        "title": "Barr Group Embedded C Coding Standard",
+        "url": "https://barrgroup.com/embedded-systems/books/embedded-c-coding-standard",
+        "type": "Guide"
+      },
+      {
+        "title": "SparkFun Serial Protocols Cheat Sheet",
+        "url": "https://learn.sparkfun.com/tutorials/serial-communication",
+        "type": "Cheat Sheet"
+      }
+    ],
+    "jobOpenings": [
+      {
+        "title": "Embedded Systems / Firmware Intern",
+        "companyType": "Robotics, EV & IoT",
+        "location": "India / Hybrid",
+        "skills": [
+          "Embedded C",
+          "STM32",
+          "I2C/SPI"
+        ],
+        "applyUrl": "https://unstop.com/internships?search=embedded%20systems"
+      },
+      {
+        "title": "Junior Hardware / Mechanical CAD Engineer",
+        "companyType": "Hardware & Automotive",
+        "location": "India / On-site",
+        "skills": [
+          "CAD",
+          "KiCad",
+          "DFM"
+        ],
+        "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Embedded%20Systems%20Intern&location=India"
+      },
+      {
+        "title": "IoT & Firmware Engineer (Entry Level)",
+        "companyType": "DeepTech Startups",
+        "location": "Global / Remote",
+        "skills": [
+          "C",
+          "ESP32",
+          "Debugging"
+        ],
+        "applyUrl": "https://wellfound.com/role/embedded-engineer"
+      }
+    ]
   }
 ]
