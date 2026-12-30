@@ -13,11 +13,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://career-compass-puce-eta.vercel.app'),
   title: 'Compass by Unsaid — AI Career Development Companion',
   description:
-    'Try a role, find your honest skill gaps, and prove your readiness with a personalised AI roadmap.',
+    'Try a role, verify honest skill gaps, follow an adaptive AI roadmap, and prove readiness with real GitHub projects.',
   icons: {
     icon: '/compass-logo.svg',
+  },
+  openGraph: {
+    title: 'Compass — AI Career Development Companion',
+    description:
+      'Test-drive careers, verify honest skill gaps, follow adaptive AI roadmaps, and build project-backed readiness.',
+    type: 'website',
+    url: 'https://career-compass-puce-eta.vercel.app',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Compass — AI Career Development Companion',
+    description:
+      'Honest skill-gap diagnostics, adaptive AI roadmaps, and GitHub proof-of-work.',
   },
 };
 
