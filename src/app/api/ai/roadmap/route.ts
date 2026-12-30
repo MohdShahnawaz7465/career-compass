@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateObject } from 'ai';
 import { z } from 'zod';
 import { getGeminiModel } from '@/lib/ai';
+import { aiRateLimiter, getClientKey, sanitizeForPrompt } from '@/lib/security';
+import { RoadmapRequestSchema } from '@/lib/validation';
 import rolesData from '@/data/roles.json';
 import type { RoadmapWeek, RoleDefinition, RoleId } from '@/types/career';
 
@@ -69,68 +71,57 @@ function buildFallbackRoadmap(
 }
 
 export async function POST(req: NextRequest) {
+  const rate = aiRateLimiter.check(`ai:${getClientKey(req.headers)}`);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please wait a moment and try again.' },
+      { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+    );
+  }
+
+  let rawBody: unknown;
   try {
-    const body = await req.json();
-    const {
-      mode = 'generate',
-      roleId = 'fullstack',
-      weeklyHours = 10,
-      targetWeeks = 12,
-      gaps = [],
-      existingWeeks = [],
-    } = body as {
-      mode?: 'generate' | 'replan';
-      roleId: RoleId;
-      weeklyHours: number;
-      targetWeeks: number;
-      gaps: string[];
-      existingWeeks?: RoadmapWeek[];
-    };
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+  }
 
-    const role = ROLES.find((r) => r.id === roleId) || ROLES[0];
-    const model = getGeminiModel();
+  const parsed = RoadmapRequestSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Invalid roadmap request payload.' }, { status: 400 });
+  }
 
-    // Calculate adjusted total weeks when replanning
-    const adjustedWeeks =
+  const { mode, roleId, weeklyHours, targetWeeks, gaps, existingWeeks } = parsed.data;
+  const cleanGaps = gaps.map((g) => sanitizeForPrompt(g, 80)).filter(Boolean);
+  const role = ROLES.find((r) => r.id === roleId) || ROLES[0];
+  const validSkillIds = new Set(role.skills.map((s) => s.id));
+  const adjustedWeeks = mode === 'replan' ? Math.max(4, Math.min(24, Math.round(targetWeeks))) : targetWeeks;
+  const model = getGeminiModel();
+
+  if (!model) {
+    const fb = buildFallbackRoadmap(role.id, weeklyHours, adjustedWeeks, cleanGaps, existingWeeks);
+    return NextResponse.json({ ...fb, isFallback: true });
+  }
+
+  try {
+    const prompt =
       mode === 'replan'
-        ? Math.max(4, Math.min(24, Math.round(targetWeeks)))
-        : targetWeeks;
-
-    if (!model) {
-      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps, existingWeeks);
-      return NextResponse.json({ ...fb, isFallback: true });
-    }
-
-    try {
-      const prompt =
-        mode === 'replan'
-          ? `You are a practical career mentor. The student changed their weekly availability to ${weeklyHours} hrs/week (total timeline: ${adjustedWeeks} weeks) for ${role.title}.
+        ? `You are a practical career mentor. The student changed their weekly availability to ${weeklyHours} hrs/week (total timeline: ${adjustedWeeks} weeks) for ${role.title}.
 Preserve completed tasks where possible from: ${JSON.stringify(existingWeeks.slice(0, 4))}.
-Priority skill gaps: ${gaps.join(', ') || 'Core skills'}.
-Allowed skillIds: ${role.skills.map((s) => s.id).join(', ')}.
+Priority skill gaps: ${cleanGaps.join(', ') || 'Core skills'}.
+Allowed skillIds: ${[...validSkillIds].join(', ')}.
 Create 4 to 6 milestone phases covering ${adjustedWeeks} weeks. Keep task titles short and actionable.`
-          : `You are a practical career mentor. Create a personalised learning roadmap for a student targeting ${role.title}.
+        : `You are a practical career mentor. Create a personalised learning roadmap for a student targeting ${role.title}.
 Available time: ${weeklyHours} hrs/week for ${adjustedWeeks} weeks.
-Identified skill gaps: ${gaps.join(', ') || role.skills.map((s) => s.name).join(', ')}.
-Allowed skillIds: ${role.skills.map((s) => s.id).join(', ')}.
+Identified skill gaps: ${cleanGaps.join(', ') || role.skills.map((s) => s.name).join(', ')}.
+Allowed skillIds: ${[...validSkillIds].join(', ')}.
 Create 4 to 6 structured milestone phases (each with 3 concrete tasks, isDone: false). Keep mentor tone concise and human.`;
 
-      const { object } = await generateObject({
-        model,
-        schema: RoadmapSchema,
-        prompt,
-      });
-
-      return NextResponse.json({
-        weeks: object.weeks,
-        note: object.note,
-        isFallback: false,
-      });
-    } catch {
-      const fb = buildFallbackRoadmap(roleId, weeklyHours, adjustedWeeks, gaps, existingWeeks);
-      return NextResponse.json({ ...fb, isFallback: true });
-    }
-  } catch {
-    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    const { object } = await generateObject({ model, schema: RoadmapSchema, prompt });
+    return NextResponse.json({ weeks: object.weeks, note: object.note, isFallback: false });
+  } catch (err) {
+    console.warn('[ai/roadmap] Falling back to structured plan:', err);
+    const fb = buildFallbackRoadmap(role.id, weeklyHours, adjustedWeeks, cleanGaps, existingWeeks);
+    return NextResponse.json({ ...fb, isFallback: true });
   }
 }
