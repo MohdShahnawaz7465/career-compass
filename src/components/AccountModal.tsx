@@ -60,6 +60,7 @@ export default function AccountModal({
     projects: store.projects,
     interviewHistory: store.interviewHistory,
     studyLogs: store.studyLogs,
+    savedJobs: store.savedJobs,
   });
 
   const handleSignIn = async () => {
@@ -198,11 +199,11 @@ export default function AccountModal({
         if (ev.target === ev.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border border-stone-200 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5">
-        <div className="flex items-center justify-between">
+      <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-5 overflow-hidden">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <User className="w-5 h-5 text-amber-600" />
-            <h3 id="account-modal-title" className="font-bold text-base text-stone-900">
+            <User className="w-5 h-5 text-amber-600 shrink-0" />
+            <h3 id="account-modal-title" className="font-bold text-base text-stone-900 dark:text-stone-100">
               Student Account &amp; Cloud Sync
             </h3>
           </div>
@@ -210,36 +211,36 @@ export default function AccountModal({
             type="button"
             onClick={onClose}
             aria-label="Close account modal"
-            className="p-1 rounded-lg hover:bg-stone-100 text-stone-500 cursor-pointer"
+            className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-stone-800 space-y-1">
-          <div className="flex items-center justify-between">
-            <span>
+        <div className="px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-stone-800 dark:text-stone-200 space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="break-all">
               Active session:{' '}
-              <strong className="text-stone-900">{activeEmail || 'Guest Session'}</strong>
+              <strong className="text-stone-900 dark:text-stone-50">{activeEmail || 'Guest Session'}</strong>
             </span>
             {activeEmail && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full shrink-0">
                 <Lock className="w-2.5 h-2.5" /> PIN Protected
               </span>
             )}
           </div>
-          <p className="text-[11px] text-stone-600">
-            Your progress is protected by a personal 4–12 character PIN (salted scrypt hashed server-side and never stored in localStorage).
+          <p className="text-[11px] text-stone-600 dark:text-stone-400">
+            Keep your progress across laptops with a personal 4–12 character PIN. Your PIN is encrypted on the server and cleared when you close this tab.
           </p>
         </div>
 
         {activeEmail && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <button
               type="button"
               onClick={handleCloudSaveNow}
               disabled={loading}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
             >
               <CloudCheck className="w-4 h-4" />
               {loading ? 'Syncing...' : 'Sync Progress to Cloud'}
@@ -248,7 +249,7 @@ export default function AccountModal({
               type="button"
               onClick={handleSignOut}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-stone-700 cursor-pointer"
+              className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-xs font-semibold text-stone-700 dark:text-stone-200 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Sign Out
@@ -256,18 +257,18 @@ export default function AccountModal({
           </div>
         )}
 
-        <div className="space-y-2.5 pt-1 border-t border-stone-100">
-          <label htmlFor="account-email" className="block text-xs font-semibold text-stone-700">
+        <div className="space-y-2.5 pt-2 border-t border-stone-100 dark:border-stone-800">
+          <label htmlFor="account-email" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
             {activeEmail ? 'Switch Student Account' : 'Sign In / Create PIN-Protected Account'}
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               id="account-email"
               type="email"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               placeholder="e.g. aarav@college.edu"
-              className="flex-1 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"
+              className="flex-1 min-w-0 w-full min-h-[42px] px-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <input
               id="account-pin"
@@ -275,16 +276,16 @@ export default function AccountModal({
               aria-label="Account PIN"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
-              placeholder="4+ char PIN"
+              placeholder="4–12 char PIN"
               maxLength={12}
-              className="w-28 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"
+              className="w-full sm:w-32 shrink-0 min-h-[42px] px-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
           </div>
           <button
             type="button"
             onClick={handleSignIn}
             disabled={loading || !emailInput.trim() || pinInput.trim().length < 4}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 disabled:opacity-40 cursor-pointer"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-semibold hover:bg-stone-800 dark:hover:bg-amber-400 disabled:bg-stone-200 dark:disabled:bg-stone-800 disabled:text-stone-400 dark:disabled:text-stone-500 disabled:cursor-not-allowed cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
             {loading ? 'Verifying...' : 'Sign In / Save Account'}
@@ -296,8 +297,8 @@ export default function AccountModal({
             role={isError ? 'alert' : 'status'}
             className={`text-xs font-medium rounded-xl px-3 py-2 border ${
               isError
-                ? 'text-rose-800 bg-rose-50 border-rose-200'
-                : 'text-emerald-800 bg-emerald-50 border-emerald-200'
+                ? 'text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800'
+                : 'text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800'
             }`}
           >
             {statusMsg}
