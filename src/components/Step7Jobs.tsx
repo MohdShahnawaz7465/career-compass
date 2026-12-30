@@ -3,7 +3,7 @@
 import { Briefcase, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 
-export default function Step6Jobs() {
+export default function Step7Jobs() {
   const { profile, skills, getReadinessScore, setStep } = useCareerStore();
   const role = getRoleById(profile.targetRoleId);
 
