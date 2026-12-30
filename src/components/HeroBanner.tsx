@@ -25,7 +25,7 @@ export default function HeroBanner({
             Stop guessing what to learn. <span className="text-amber-700 dark:text-amber-400">Prove</span> you&apos;re job-ready.
           </h1>
           <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-            Explore 9 career tracks across Tech, Healthcare, Business, and Design. Claiming a skill only gives 20% credit — quizzes verify 60%, and shipped projects unlock 100%.
+            Explore 13 career tracks across Tech, Hardware, Healthcare, Business, Marketing, and Design. Claiming a skill only gives 20% credit — quizzes verify 60%, and shipped projects unlock 100%.
           </p>
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
