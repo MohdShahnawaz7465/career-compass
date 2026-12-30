@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { User, X, LogIn, LogOut, CloudCheck, Lock } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 
 const PROFILE_PREFIX = 'unsaid-student-profile:';
+const SESSION_PIN_KEY = 'unsaid-session-pin';
 
 export default function AccountModal({
   open,
@@ -20,12 +21,29 @@ export default function AccountModal({
   const [statusMsg, setStatusMsg] = useState('');
   const [isError, setIsError] = useState(false);
 
+  // Purge any legacy plaintext PIN left in localStorage by older versions
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('unsaid-active-pin');
+    }
+  }, []);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const activeEmail =
     typeof window !== 'undefined' ? localStorage.getItem('unsaid-active-email') : null;
   const activePin =
-    typeof window !== 'undefined' ? localStorage.getItem('unsaid-active-pin') : null;
+    typeof window !== 'undefined' ? sessionStorage.getItem(SESSION_PIN_KEY) : null;
 
   const getSerializableState = () => ({
     currentStep: store.currentStep,
@@ -47,9 +65,9 @@ export default function AccountModal({
   const handleSignIn = async () => {
     const cleanEmail = emailInput.trim().toLowerCase();
     const cleanPin = pinInput.trim();
-    if (!cleanEmail || cleanPin.length < 4) {
+    if (!cleanEmail || cleanPin.length < 4 || cleanPin.length > 12) {
       setIsError(true);
-      setStatusMsg('Enter a valid email and at least a 4-digit PIN.');
+      setStatusMsg('Enter a valid email and a 4–12 character PIN.');
       return;
     }
 
@@ -64,19 +82,21 @@ export default function AccountModal({
         await fetch('/api/profile', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: activeEmail, pin: activePin, state: currentSnapshot }),
+          body: JSON.stringify({ action: 'save', email: activeEmail, pin: activePin, state: currentSnapshot }),
         }).catch(() => {});
       }
 
       let restored = false;
       try {
-        const res = await fetch(
-          `/api/profile?email=${encodeURIComponent(cleanEmail)}&pin=${encodeURIComponent(cleanPin)}`
-        );
+        const res = await fetch('/api/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'load', email: cleanEmail, pin: cleanPin }),
+        });
         const data = await res.json();
-        if (res.status === 401) {
+        if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 429) {
           setIsError(true);
-          setStatusMsg(data.error || 'Incorrect PIN for this email.');
+          setStatusMsg(data.error || 'Could not verify your account PIN.');
           return;
         }
         if (data.state) {
@@ -86,27 +106,28 @@ export default function AccountModal({
           restored = true;
         }
       } catch {
-        // Fallback to localStorage below
+        // Fallback to localStorage below when offline
       }
 
       if (!restored) {
         const localRaw = localStorage.getItem(`${PROFILE_PREFIX}${cleanEmail}`);
         if (localRaw) {
           useCareerStore.setState(JSON.parse(localRaw));
-          setStatusMsg(`Welcome back, ${cleanEmail}! Progress loaded.`);
+          setStatusMsg(`Welcome back, ${cleanEmail}! Progress loaded from this browser.`);
         } else {
           localStorage.setItem(`${PROFILE_PREFIX}${cleanEmail}`, JSON.stringify(currentSnapshot));
           await fetch('/api/profile', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: cleanEmail, pin: cleanPin, state: currentSnapshot }),
+            body: JSON.stringify({ action: 'save', email: cleanEmail, pin: cleanPin, state: currentSnapshot }),
           }).catch(() => {});
           setStatusMsg(`PIN-protected account created & saved for ${cleanEmail}!`);
         }
       }
 
       localStorage.setItem('unsaid-active-email', cleanEmail);
-      localStorage.setItem('unsaid-active-pin', cleanPin);
+      // Keep PIN only in tab-scoped sessionStorage (never persisted in localStorage)
+      sessionStorage.setItem(SESSION_PIN_KEY, cleanPin);
       setEmailInput('');
       setPinInput('');
     } finally {
@@ -117,7 +138,7 @@ export default function AccountModal({
   const handleCloudSaveNow = async () => {
     if (!activeEmail || !activePin) {
       setIsError(true);
-      setStatusMsg('Please sign in with your Email + PIN first.');
+      setStatusMsg('Enter your Email + PIN again to unlock cloud sync for this tab.');
       return;
     }
     setLoading(true);
@@ -128,12 +149,12 @@ export default function AccountModal({
       const res = await fetch('/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: activeEmail, pin: activePin, state: snapshot }),
+        body: JSON.stringify({ action: 'save', email: activeEmail, pin: activePin, state: snapshot }),
       });
       const data = await res.json();
-      if (res.status === 401) {
+      if (!res.ok) {
         setIsError(true);
-        setStatusMsg(data.error || 'Incorrect PIN.');
+        setStatusMsg(data.error || `Cloud sync failed (HTTP ${res.status}).`);
         return;
       }
       setStatusMsg(
@@ -141,6 +162,9 @@ export default function AccountModal({
           ? `Synced to cloud for ${activeEmail}! Open on any laptop with your Email + PIN.`
           : `Saved locally for ${activeEmail}.`
       );
+    } catch {
+      setIsError(true);
+      setStatusMsg('Network unavailable — progress saved locally in this browser.');
     } finally {
       setLoading(false);
     }
@@ -153,29 +177,39 @@ export default function AccountModal({
       await fetch('/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: activeEmail, pin: activePin, state: snapshot }),
+        body: JSON.stringify({ action: 'save', email: activeEmail, pin: activePin, state: snapshot }),
       }).catch(() => {});
-      localStorage.removeItem('unsaid-active-email');
-      localStorage.removeItem('unsaid-active-pin');
     }
+    localStorage.removeItem('unsaid-active-email');
+    localStorage.removeItem('unsaid-active-pin');
+    sessionStorage.removeItem(SESSION_PIN_KEY);
     store.resetAll();
     setIsError(false);
     setStatusMsg('Signed out cleanly. Sign in anytime with your Email + PIN.');
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="account-modal-title"
+      onClick={(ev) => {
+        if (ev.target === ev.currentTarget) onClose();
+      }}
+    >
       <div className="bg-white border border-stone-200 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <User className="w-5 h-5 text-amber-600" />
-            <h3 className="font-bold text-base text-stone-900">
-              Student Account & Cloud Sync
+            <h3 id="account-modal-title" className="font-bold text-base text-stone-900">
+              Student Account &amp; Cloud Sync
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close account modal"
             className="p-1 rounded-lg hover:bg-stone-100 text-stone-500 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -195,7 +229,7 @@ export default function AccountModal({
             )}
           </div>
           <p className="text-[11px] text-stone-600">
-            Your progress is protected by a personal 4-digit PIN (SHA-256 hashed on server) so nobody else can view or edit your data.
+            Your progress is protected by a personal 4–12 character PIN (salted scrypt hashed server-side and never stored in localStorage).
           </p>
         </div>
 
@@ -223,11 +257,12 @@ export default function AccountModal({
         )}
 
         <div className="space-y-2.5 pt-1 border-t border-stone-100">
-          <label className="block text-xs font-semibold text-stone-700">
+          <label htmlFor="account-email" className="block text-xs font-semibold text-stone-700">
             {activeEmail ? 'Switch Student Account' : 'Sign In / Create PIN-Protected Account'}
           </label>
           <div className="flex gap-2">
             <input
+              id="account-email"
               type="email"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
@@ -235,10 +270,12 @@ export default function AccountModal({
               className="flex-1 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"
             />
             <input
+              id="account-pin"
               type="password"
+              aria-label="Account PIN"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
-              placeholder="4+ digit PIN"
+              placeholder="4+ char PIN"
               maxLength={12}
               className="w-28 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs"
             />
@@ -256,6 +293,7 @@ export default function AccountModal({
 
         {statusMsg && (
           <p
+            role={isError ? 'alert' : 'status'}
             className={`text-xs font-medium rounded-xl px-3 py-2 border ${
               isError
                 ? 'text-rose-800 bg-rose-50 border-rose-200'
