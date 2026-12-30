@@ -5,7 +5,7 @@ import { MessageSquare, Send, RotateCcw, ArrowRight } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import type { InterviewFeedback } from '@/types/career';
 
-export default function Step5Interview() {
+export default function Step6Interview() {
   const {
     profile,
     skills,
