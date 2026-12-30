@@ -27,6 +27,7 @@ export default function Step5Projects() {
   const role = getRoleById(profile.targetRoleId);
   const [proofUrls, setProofUrls] = useState<Record<string, string>>({});
   const [generatingProj, setGeneratingProj] = useState(false);
+  const [projectError, setProjectError] = useState('');
 
   if (!role) {
     return (
@@ -60,6 +61,7 @@ export default function Step5Projects() {
 
   const handleGenerateCustomProject = async () => {
     setGeneratingProj(true);
+    setProjectError('');
     try {
       const weak = skills.filter(
         (s) => s.proofLevel === 'none' || s.proofLevel === 'claimed'
@@ -75,9 +77,15 @@ export default function Step5Projects() {
         }),
       });
       const data = await res.json();
+      if (!res.ok) {
+        setProjectError(data.error || 'Could not generate a custom project right now.');
+        return;
+      }
       if (data.project) {
         addProject(data.project);
       }
+    } catch {
+      setProjectError('Network error while generating a custom project. Please try again.');
     } finally {
       setGeneratingProj(false);
     }
@@ -118,6 +126,14 @@ export default function Step5Projects() {
       </div>
 
       {/* Practical Portfolio Projects */}
+      {projectError && (
+        <div
+          role="alert"
+          className="px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"
+        >
+          {projectError}
+        </div>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {projects.map((proj) => (
           <div
