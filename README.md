@@ -9,6 +9,8 @@
 
 <br>
 
+[![CI](https://github.com/MohdShahnawaz7465/career-compass/actions/workflows/ci.yml/badge.svg)](https://github.com/MohdShahnawaz7465/career-compass/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?labelColor=1c1917&style=flat-square)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/MohdShahnawaz7465/career-compass?labelColor=1c1917&color=d97706&style=flat-square)](https://github.com/MohdShahnawaz7465/career-compass/commits)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-d97706?labelColor=1c1917&style=flat-square&logo=nextdotjs&logoColor=faf8f5)](package.json)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-d97706?labelColor=1c1917&style=flat-square&logo=typescript&logoColor=faf8f5)](tsconfig.json)
@@ -79,7 +81,7 @@ Compass strictly separates **effort** from **proof**. Your **Role Readiness Scor
 * **Design & Creative:** UI / UX & Product Designer
 
 ### Cloud Sync & Persistence
-Progress auto-saves in `localStorage` via Zustand. Signing in with an **Email + 4-digit PIN** (SHA-256 hashed server-side before read/write) syncs the full workspace to **Supabase** (`/api/profile`), preventing unauthorized access by email alone while letting students resume across devices.
+Progress auto-saves in `localStorage` via Zustand. Signing in with an **Email + 4–12 char PIN** sends credentials strictly via `POST /api/profile` (never in URL query strings), hashes the PIN server-side with **random-salted `scrypt`** (`timingSafeEqual` verification), never persists the plaintext PIN in `localStorage` (tab-scoped `sessionStorage` only), and syncs to an **RLS-protected** Supabase table using the server-only `SUPABASE_SERVICE_ROLE_KEY`.
 
 ---
 
@@ -118,21 +120,27 @@ src/
 ├── app/
 │   ├── api/
 │   │   ├── ai/            # audit, discover, explain, interview, parse-resume, projects, roadmap
-│   │   └── profile/       # Supabase cloud sync GET/POST endpoint
+│   │   └── profile/       # RLS-backed Supabase sync (POST load/save, salted scrypt PIN)
+│   ├── error.tsx          # App Router error boundary
 │   ├── globals.css        # Warm editorial theme (#FAF8F5) + React Flow styles
-│   ├── layout.tsx         # Root metadata & typography
-│   └── page.tsx           # 7-step navigation shell & auto-scroll
+│   ├── layout.tsx         # Root metadata, Open Graph/Twitter tags & typography
+│   ├── not-found.tsx      # 404 page
+│   └── page.tsx           # 7-step navigation shell & reset confirmation
 ├── components/
-│   ├── AccountModal.tsx   # Email Sign-In / Sign-Out & Supabase Cloud Sync
+│   ├── AccountModal.tsx   # Email + PIN cloud sync modal (ARIA, Escape close, sessionStorage)
 │   ├── RoadmapFlowchart.tsx
 │   ├── SkillPassportGraph.tsx
-│   └── Step1Onboarding.tsx ... Step6Jobs.tsx
+│   └── Step1Onboarding.tsx ... Step5Projects.tsx, Step6Interview.tsx, Step7Jobs.tsx
 ├── data/roles.json        # 9 career tracks, weighted skills, 10-Q banks, resources, repos, jobs
 ├── lib/
-│   ├── ai.ts              # Gemini model initializer
-│   └── scoring.ts         # Deterministic readiness formula, end-date shift, next-best-step
+│   ├── ai.ts              # Gemini model initializer (supports GEMINI_MODEL override)
+│   ├── scoring.ts         # Deterministic readiness formula, end-date shift, next-best-step
+│   ├── security.ts        # scrypt PIN hashing, timingSafeEqual, rate limiter, prompt sanitizer
+│   └── validation.ts      # Shared Zod input schemas & upload/state size limits
 ├── store/useCareerStore.ts
 └── types/career.ts
+tests/                     # Offline node:test suites (scoring, security, validation)
+.github/workflows/ci.yml   # ESLint + TypeScript + tests + Next.js build
 docs/assets/               # SVG logo & journey diagram used in this README
 ```
 
@@ -161,8 +169,9 @@ docs/assets/               # SVG logo & journey diagram used in this README
    ```
    ```env
    GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-3.6-flash
    SUPABASE_URL=your_supabase_project_url
-   SUPABASE_ANON_KEY=your_supabase_anon_key
+   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
    ```
 
 3. **Start the development server:**
@@ -171,21 +180,37 @@ docs/assets/               # SVG logo & journey diagram used in this README
    ```
    Open [http://localhost:3000](http://localhost:3000).
 
-<details>
-<summary>Optional: Supabase table SQL & troubleshooting</summary>
+4. **Run quality checks (offline):**
+   ```bash
+   npm run lint
+   npm run typecheck
+   npm test
+   npm run build
+   ```
 
-To enable cross-device cloud sync in Supabase, run this in your **Supabase SQL Editor**:
+<details>
+<summary>Optional: Supabase table SQL (with RLS enabled) & troubleshooting</summary>
+
+To enable cross-device cloud sync in Supabase, run this in your **Supabase SQL Editor** (Row Level Security stays **enabled**—only your server-side `SUPABASE_SERVICE_ROLE_KEY` accesses the table):
 
 ```sql
-create table student_profiles (
+create table if not exists public.student_profiles (
   email text primary key,
   state jsonb not null,
   updated_at timestamptz default now()
 );
-alter table student_profiles disable row level security;
+alter table public.student_profiles enable row level security;
+-- No anon/public policies: all reads/writes go through POST /api/profile on the server.
 ```
 
 * **Seeing `"Sample plan (Offline fallback)"`?** Make sure `GOOGLE_GENERATIVE_AI_API_KEY` is set in `.env.local` and restart `npm run dev`.
-* **Build check:** Run `npm run build` to verify TypeScript and Next.js production bundling.
+* **Never commit `SUPABASE_SERVICE_ROLE_KEY` or `.env.local`.**
 
 </details>
+
+---
+
+## Contributing, Security & License
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+- Released under the [MIT License](LICENSE).
