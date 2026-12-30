@@ -52,13 +52,13 @@ Students across engineering (`B.Tech`, `MCA`, `BCA`, `M.Tech`), management (`BBA
 
 | Step | Screen | What Happens |
 | :---: | :--- | :--- |
-| **1** | **Onboarding & Audit** | Select degree/course, interests, weekly hours, and up to **3 career goals** across **4 fields** (or pick *"Not sure yet"*). Upload a **PDF resume** (`unpdf` extracts real text) or paste a **Job Description (JD)** for an instant match report. |
-| **2** | **Career Test Drive** | Before committing, try a 10-minute real-world task — a live **Sandpack React editor** for Full Stack or realistic debugging/decision scenarios for AI/ML, Data Science, Backend, Cybersecurity, DevOps, MedTech, Business, and UI/UX. |
-| **3** | **10-Min Skill Check** | A focused **10-question timed quiz** (5 weighted skills × 2 questions, 10:00 countdown). Generates a **You Have \| Identified Gaps \| To Develop** breakdown, a **Recharts Skill Radar**, and a **React Flow Skill Passport**. |
-| **4** | **Adaptive AI Roadmap** | Renders a colorful **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Before vs. After** Busy-Week Re-Planner (shifting end dates when hours drop), a **Day/Week Study Log**, curated **YouTube/Docs sources**, and **Teach It Back** (voice or text). |
-| **5** | **Practical Projects** | Tiered real-world projects with **reference GitHub repos**, plus **"+ Suggest Project for My Gaps"** AI generator. Submitting a **GitHub/live URL** upgrades targeted skills to **`Project-Backed (100%)`**. |
-| **6** | **AI Mock Interviewer** | Role-specific interview questions tailored to weak skills, graded `/10` with strengths, missing keywords, and a clean model answer. |
-| **7** | **Jobs & Openings** | Curated internship and entry-level job boards matched to the student's target role and verified skills. |
+| **1** | **Onboarding & Audit** | Choose degree/stream, interests, weekly hours, and up to **3 career goals** across **13 tracks** (or pick *"Not sure yet"*). Upload a **PDF/TXT/MD resume** (`unpdf` extracts real text, max 5 MB) or paste a **Job Description (JD)** for an instant match report. |
+| **2** | **Career Test Drive** | Try before you commit with **domain-native mini-labs**: live **Sandpack React editor** (Full Stack), **Unit Economics LTV:CAC sandbox** (Business/Finance/Marketing), **WCAG Contrast Lab** (UI/UX), **Clinical Screening Simulator** (Healthcare/Pharma), plus code/debugging scenarios (AI/ML, Data, Backend, Cybersecurity, DevOps, Embedded & CAD). |
+| **3** | **10-Min Skill Check** | Pre-quiz start gate + **10-question timed quiz** (`A–D` / `1–4` / Arrow shortcuts, safe inline code formatting, **Retake Quiz**). Produces **You Have \| Identified Gaps \| To Develop**, **Recharts Skill Radar**, **React Flow Skill Passport**, **Spaced-Repetition Review Queue**, and **exportable Skill Passport** (`.md`/PDF). |
+| **4** | **Adaptive AI Roadmap** | Renders a snake-flow **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Before vs. After** Busy-Week Re-Planner, editable **Day/Week Study Log** with a **Recharts weekly chart**, and **Teach It Back** (voice or text). |
+| **5** | **Practical Projects** | Tiered projects with **"What to Build" deliverables checklists**, `Not Started / In Progress` toggles, reference repos, proof URL editing, and **"+ Suggest Project for My Gaps"**. Submitting a valid URL unlocks **`Project-Backed (100%)`**. |
+| **6** | **AI Mock Interviewer** | **Easy / Medium / Hard** questions tailored to weak skills, **Speak Answer** voice input, expandable history accordions, **Spaced-Repetition Review Queue** for missing keywords, and **Curated Interview Guides & Cheat Sheets**. |
+| **7** | **Live Jobs & Tracker** | Fetches **live remote openings** via `GET /api/jobs` (Remotive / Arbeitnow, cached 15 min) alongside **curated job search links** (Unstop, LinkedIn, YC, Wellfound), local **Saved / Applied / Interviewing** filters, and a copyable **Cold Email / LinkedIn Intro**. |
 
 ---
 
@@ -74,11 +74,17 @@ Compass strictly separates **effort** from **proof**. Your **Role Readiness Scor
 | **Quiz-Verified** | `60%` | Score `2/2` on that skill's diagnostic questions or pass **Teach It Back** |
 | **Project-Backed** | `100%` | Submit a real **GitHub repo or live demo URL** on a project targeting that skill |
 
-### Multi-Field & Multi-Course Support (9 Tracks)
-* **Engineering & Tech:** Full Stack Developer, AI / ML Engineer, Data Scientist, Backend & Cloud Engineer, Cybersecurity Engineer, DevOps & Cloud Engineer
-* **Medical & Healthcare:** Healthcare & MedTech Analyst
-* **Business & Finance:** Product & Business Analyst
+### Multi-Field & Multi-Course Support (13 Tracks · 65 Weighted Skills)
+* **Engineering, Cloud & Hardware:** Full Stack Developer, AI / ML Engineer, Data Scientist, Backend & Cloud Engineer, Cybersecurity Engineer, DevOps & Cloud Engineer, Embedded Systems & CAD Engineer
+* **Medical & Healthcare:** Healthcare & MedTech Analyst, Clinical Research & Pharma Ops
+* **Business, Finance & Growth:** Product & Business Analyst, Financial Analyst & Consulting, Digital Marketing & Growth
 * **Design & Creative:** UI / UX & Product Designer
+
+### Polish, Accessibility & Retention
+* **Hero Banner, Dark Mode & Tagline Toggle:** Optional dark theme and English/Hinglish tagline persisted locally, completion checkmarks on the stepper, bottom `Previous / Next` pagination, toast notifications, and accessible confirmation modals.
+* **Shareable Skill Passport Export:** Copy as Markdown, download `.md`, or print/save a formatted PDF badge card (`@media print`).
+* **Spaced-Repetition Review Queue:** Missed quiz questions and mock-interview missing keywords automatically become SM-2-lite review flashcards (`Again` / `Good` / `Easy`).
+* **Study Analytics:** Inline edit/delete on daily study logs visualized in a Recharts weekly bar chart.
 
 ### Cloud Sync & Persistence
 Progress auto-saves in `localStorage` via Zustand. Signing in with an **Email + 4–12 char PIN** sends credentials strictly via `POST /api/profile` (never in URL query strings), hashes the PIN server-side with **random-salted `scrypt`** (`timingSafeEqual` verification), never persists the plaintext PIN in `localStorage` (tab-scoped `sessionStorage` only), and syncs to an **RLS-protected** Supabase table using the server-only `SUPABASE_SERVICE_ROLE_KEY`.
@@ -109,7 +115,8 @@ All AI calls use **Google Gemini (`gemini-3.6-flash`)** via the **Vercel AI SDK*
 | `POST /api/ai/roadmap` | Builds personalised week-by-week roadmaps (`generate`) and re-balances timelines when hours drop (`replan`) |
 | `POST /api/ai/explain` | Grades **Concept Check: Teach It Back** (`/10`), asks a follow-up question, and surfaces re-watch links if `< 6/10` |
 | `POST /api/ai/projects` | Generates a custom real-world project tailored specifically to the student's remaining weak skills |
-| `POST /api/ai/interview` | Generates role-specific interview questions and evaluates answers with missing keywords + model answers |
+| `POST /api/ai/interview` | Generates `easy` / `medium` / `hard` interview questions and evaluates answers with missing keywords + model answers |
+| `GET /api/jobs` | Fetches **live remote openings** from Remotive (primary) / Arbeitnow (fallback), 15-min TTL cache, rate limiting, and honest offline fallback |
 
 ---
 
@@ -120,26 +127,40 @@ src/
 ├── app/
 │   ├── api/
 │   │   ├── ai/            # audit, discover, explain, interview, parse-resume, projects, roadmap
+│   │   ├── jobs/          # Public live job feed proxy (Remotive/Arbeitnow, 15m TTL cache)
 │   │   └── profile/       # RLS-backed Supabase sync (POST load/save, salted scrypt PIN)
 │   ├── error.tsx          # App Router error boundary
-│   ├── globals.css        # Warm editorial theme (#FAF8F5) + React Flow styles
+│   ├── globals.css        # Light/dark editorial theme, Sandpack polish & @media print CSS
 │   ├── layout.tsx         # Root metadata, Open Graph/Twitter tags & typography
 │   ├── not-found.tsx      # 404 page
-│   └── page.tsx           # 7-step navigation shell & reset confirmation
+│   └── page.tsx           # 7-step shell, dark mode, tagline toggle, checkmarks & footer
 ├── components/
-│   ├── AccountModal.tsx   # Email + PIN cloud sync modal (ARIA, Escape close, sessionStorage)
-│   ├── RoadmapFlowchart.tsx
-│   ├── SkillPassportGraph.tsx
+│   ├── AccountModal.tsx         # Email + PIN cloud sync modal (mobile-safe, ARIA, Escape)
+│   ├── ConfirmDialog.tsx        # Accessible confirmation modal
+│   ├── HeroBanner.tsx           # 4-stage landing banner above onboarding
+│   ├── InlineText.tsx           # Safe inline `code` / *emphasis* renderer
+│   ├── InteractiveTestDrive.tsx # Unit Economics, WCAG Contrast & Clinical Screening labs
+│   ├── ReviewDeck.tsx           # SM-2-lite spaced-repetition flashcard deck
+│   ├── RoadmapFlowchart.tsx     # Dynamic snake-row/mobile React Flow roadmap
+│   ├── SkillPassportGraph.tsx   # React Flow live skill proof graph
+│   ├── SkillPassportModal.tsx   # Markdown / .md / Print-PDF Skill Passport exporter
+│   ├── StepFooterNav.tsx        # Previous / Next bottom step pagination
+│   ├── StudyChart.tsx           # Recharts weekly study hours bar chart
+│   ├── ToastProvider.tsx        # In-app notification toasts
 │   └── Step1Onboarding.tsx ... Step5Projects.tsx, Step6Interview.tsx, Step7Jobs.tsx
-├── data/roles.json        # 9 career tracks, weighted skills, 10-Q banks, resources, repos, jobs
+├── data/roles.json        # 13 tracks, 65 weighted skills (2 curated links each), 130 Qs
 ├── lib/
 │   ├── ai.ts              # Gemini model initializer (supports GEMINI_MODEL override)
+│   ├── domainLabs.ts      # Pure math for Unit Economics, WCAG contrast & screening matrix
+│   ├── inlineMarkdown.ts  # Safe inline markdown tokenizer
+│   ├── passportExport.ts  # Proof URL validators, passport Markdown & outreach pitch builders
+│   ├── reviewQueue.ts     # SM-2-lite spaced-repetition scheduler & card builder
 │   ├── scoring.ts         # Deterministic readiness formula, end-date shift, next-best-step
 │   ├── security.ts        # scrypt PIN hashing, timingSafeEqual, rate limiter, prompt sanitizer
 │   └── validation.ts      # Shared Zod input schemas & upload/state size limits
 ├── store/useCareerStore.ts
 └── types/career.ts
-tests/                     # Offline node:test suites (scoring, security, validation)
+tests/                     # Offline node:test suites (scoring, security, validation, markdown, passport, domainLabs, reviewQueue)
 .github/workflows/ci.yml   # ESLint + TypeScript + tests + Next.js build
 docs/assets/               # SVG logo & journey diagram used in this README
 ```
