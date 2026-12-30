@@ -7,8 +7,12 @@ export const ROLE_IDS = [
   'backend',
   'cybersecurity',
   'devops',
+  'embedded_mech',
   'medtech',
+  'pharma_clinical',
   'product_analyst',
+  'finance_analyst',
+  'digital_marketing',
   'uiux',
 ] as const;
 
