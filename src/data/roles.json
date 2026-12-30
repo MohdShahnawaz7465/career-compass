@@ -1634,6 +1634,11 @@
             "title": "Automate the Boring Stuff (Python)",
             "url": "https://automatetheboringstuff.com/",
             "tag": "Book"
+          },
+          {
+            "title": "Python Official Tutorial",
+            "url": "https://docs.python.org/3/tutorial/",
+            "tag": "Docs"
           }
         ]
       }
@@ -1914,6 +1919,11 @@
             "title": "Linux Journey",
             "url": "https://linuxjourney.com/",
             "tag": "Interactive"
+          },
+          {
+            "title": "GNU Bash Reference Manual",
+            "url": "https://www.gnu.org/software/bash/manual/",
+            "tag": "Docs"
           }
         ]
       },
@@ -1927,6 +1937,11 @@
             "title": "TechWorld with Nana Docker",
             "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
             "tag": "YouTube"
+          },
+          {
+            "title": "Docker Official Get Started",
+            "url": "https://docs.docker.com/get-started/",
+            "tag": "Docs"
           }
         ]
       },
@@ -1939,6 +1954,11 @@
           {
             "title": "GitHub Actions Docs",
             "url": "https://docs.github.com/en/actions",
+            "tag": "Docs"
+          },
+          {
+            "title": "GitLab CI/CD Docs",
+            "url": "https://docs.gitlab.com/ee/ci/",
             "tag": "Docs"
           }
         ]
@@ -1953,6 +1973,11 @@
             "title": "AWS Cloud Practitioner Essentials",
             "url": "https://explore.skillbuilder.aws/",
             "tag": "Course"
+          },
+          {
+            "title": "HashiCorp Terraform Tutorials",
+            "url": "https://developer.hashicorp.com/terraform/tutorials",
+            "tag": "Interactive"
           }
         ]
       },
@@ -1966,6 +1991,11 @@
             "title": "SRE Book (Google)",
             "url": "https://sre.google/sre-book/table-of-contents/",
             "tag": "Book"
+          },
+          {
+            "title": "Prometheus Documentation",
+            "url": "https://prometheus.io/docs/introduction/overview/",
+            "tag": "Docs"
           }
         ]
       }
@@ -2285,6 +2315,11 @@
             "title": "SQLBolt Interactive SQL",
             "url": "https://sqlbolt.com/",
             "tag": "Interactive"
+          },
+          {
+            "title": "Mode SQL Tutorial",
+            "url": "https://mode.com/sql-tutorial/",
+            "tag": "Interactive"
           }
         ]
       },
@@ -2298,6 +2333,11 @@
             "title": "AI for Medicine (DeepLearning.AI)",
             "url": "https://www.coursera.org/specializations/ai-for-medicine",
             "tag": "Course"
+          },
+          {
+            "title": "Scikit-learn Metrics Guide",
+            "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "tag": "Docs"
           }
         ]
       },
@@ -2310,6 +2350,11 @@
           {
             "title": "WHO Digital Health Guidelines",
             "url": "https://www.who.int/health-topics/digital-health",
+            "tag": "Docs"
+          },
+          {
+            "title": "HHS HIPAA Privacy Summary",
+            "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html",
             "tag": "Docs"
           }
         ]
@@ -2590,6 +2635,11 @@
             "title": "Corporate Finance Institute Free Excel",
             "url": "https://corporatefinanceinstitute.com/resources/excel/",
             "tag": "Docs"
+          },
+          {
+            "title": "Microsoft Excel Training",
+            "url": "https://support.microsoft.com/en-us/excel",
+            "tag": "Docs"
           }
         ]
       },
@@ -2602,6 +2652,11 @@
           {
             "title": "Lenny’s Podcast & Product Guides",
             "url": "https://www.lennysnewsletter.com/",
+            "tag": "Guide"
+          },
+          {
+            "title": "Amplitude Product Analytics Guide",
+            "url": "https://amplitude.com/blog/north-star-metric",
             "tag": "Guide"
           }
         ]
@@ -2616,6 +2671,11 @@
             "title": "Mode SQL for Business",
             "url": "https://mode.com/sql-tutorial/",
             "tag": "Interactive"
+          },
+          {
+            "title": "SQLZoo Interactive Practice",
+            "url": "https://sqlzoo.net/wiki/SQL_Tutorial",
+            "tag": "Interactive"
           }
         ]
       },
@@ -2629,6 +2689,11 @@
             "title": "PM Exercises & Case Studies",
             "url": "https://www.productmanagementexercises.com/",
             "tag": "Practice"
+          },
+          {
+            "title": "Exponent Product Practice",
+            "url": "https://www.tryexponent.com/questions",
+            "tag": "Practice"
           }
         ]
       },
@@ -2641,6 +2706,11 @@
           {
             "title": "Minto Pyramid Principle Summary",
             "url": "https://untools.co/minto-pyramid",
+            "tag": "Guide"
+          },
+          {
+            "title": "Storytelling With Data Blog",
+            "url": "https://www.storytellingwithdata.com/blog",
             "tag": "Guide"
           }
         ]
@@ -2919,6 +2989,11 @@
             "title": "Nielsen Norman Group UX Articles",
             "url": "https://www.nngroup.com/articles/",
             "tag": "Guide"
+          },
+          {
+            "title": "Laws of UX",
+            "url": "https://lawsofux.com/",
+            "tag": "Guide"
           }
         ]
       },
@@ -2932,6 +3007,11 @@
             "title": "Figma Official Learn Design",
             "url": "https://www.figma.com/resource-library/design-basics/",
             "tag": "Docs"
+          },
+          {
+            "title": "Figma YouTube Channel",
+            "url": "https://www.youtube.com/@Figma",
+            "tag": "YouTube"
           }
         ]
       },
@@ -2945,6 +3025,11 @@
             "title": "Figma Prototyping Guide",
             "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma",
             "tag": "Docs"
+          },
+          {
+            "title": "Interaction Design Foundation",
+            "url": "https://www.interaction-design.org/literature",
+            "tag": "Guide"
           }
         ]
       },
@@ -2958,6 +3043,11 @@
             "title": "WebAIM Contrast & Accessibility",
             "url": "https://webaim.org/resources/contrastchecker/",
             "tag": "Interactive"
+          },
+          {
+            "title": "MDN Web Accessibility Guide",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+            "tag": "Docs"
           }
         ]
       },
@@ -2970,6 +3060,11 @@
           {
             "title": "Material Design 3 Guidelines",
             "url": "https://m3.material.io/",
+            "tag": "Docs"
+          },
+          {
+            "title": "W3C Design Tokens & Systems",
+            "url": "https://www.w3.org/WAI/tutorials/",
             "tag": "Docs"
           }
         ]
