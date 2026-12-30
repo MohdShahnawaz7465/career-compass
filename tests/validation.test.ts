@@ -10,11 +10,15 @@ import {
   RoadmapRequestSchema,
 } from '../src/lib/validation.ts';
 
-test('ROLE_IDS contains all 9 supported tracks', () => {
-  assert.equal(ROLE_IDS.length, 9);
+test('ROLE_IDS contains all 13 balanced tracks', () => {
+  assert.equal(ROLE_IDS.length, 13);
   assert.ok(ROLE_IDS.includes('cybersecurity'));
   assert.ok(ROLE_IDS.includes('medtech'));
   assert.ok(ROLE_IDS.includes('uiux'));
+  assert.ok(ROLE_IDS.includes('finance_analyst'));
+  assert.ok(ROLE_IDS.includes('pharma_clinical'));
+  assert.ok(ROLE_IDS.includes('digital_marketing'));
+  assert.ok(ROLE_IDS.includes('embedded_mech'));
 });
 
 test('Zod request schemas enforce length caps and enum bounds', () => {
