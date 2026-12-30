@@ -21,6 +21,9 @@ export type SkillProofLevel =
   | 'quiz_verified'
   | 'project_backed';
 
+export type JobApplicationStatus = 'saved' | 'applied' | 'interviewing';
+export type InterviewDifficulty = 'easy' | 'medium' | 'hard';
+
 export interface StudentProfile {
   name: string;
   education: string;
@@ -178,6 +181,7 @@ export interface InterviewAttempt {
   roleId: RoleId;
   question: string;
   userAnswer: string;
+  difficulty?: InterviewDifficulty;
   feedback: InterviewFeedback;
   createdAt: string;
 }
