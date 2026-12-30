@@ -14,12 +14,12 @@ import { CheckSquare, Square, Sparkles } from 'lucide-react';
 import type { RoadmapWeek } from '@/types/career';
 
 const PHASE_PALETTE = [
-  { bg: '#EEF2FF', border: '#6366F1', badge: '#4338CA', badgeBg: '#E0E7FF' }, // Indigo
-  { bg: '#F5F3FF', border: '#8B5CF6', badge: '#6D28D9', badgeBg: '#EDE9FE' }, // Violet
-  { bg: '#FFFBEB', border: '#F59E0B', badge: '#B45309', badgeBg: '#FEF3C7' }, // Amber
-  { bg: '#ECFEFF', border: '#06B6D4', badge: '#0E7490', badgeBg: '#CFFAFE' }, // Cyan
-  { bg: '#FFF1F2', border: '#F43F5E', badge: '#BE123C', badgeBg: '#FFE4E6' }, // Rose
-  { bg: '#F0FDF4', border: '#22C55E', badge: '#15803D', badgeBg: '#DCFCE7' }, // Green
+  { bg: '#EEF2FF', border: '#6366F1', badge: '#4338CA', badgeBg: '#E0E7FF' },
+  { bg: '#F5F3FF', border: '#8B5CF6', badge: '#6D28D9', badgeBg: '#EDE9FE' },
+  { bg: '#FFFBEB', border: '#F59E0B', badge: '#B45309', badgeBg: '#FEF3C7' },
+  { bg: '#ECFEFF', border: '#06B6D4', badge: '#0E7490', badgeBg: '#CFFAFE' },
+  { bg: '#FFF1F2', border: '#F43F5E', badge: '#BE123C', badgeBg: '#FFE4E6' },
+  { bg: '#F0FDF4', border: '#22C55E', badge: '#15803D', badgeBg: '#DCFCE7' },
 ];
 
 export default function RoadmapFlowchart({
@@ -57,6 +57,20 @@ export default function RoadmapFlowchart({
       const colInRow = idx % 3;
       const col = isMobile ? 0 : row % 2 === 0 ? colInRow : 2 - colInRow;
 
+      // Dynamic handles match snake-flow direction so edges never cross backward
+      const isRowEnd = !isMobile && colInRow === 2;
+      const isRowStart = !isMobile && colInRow === 0 && row > 0;
+      const targetPos = isMobile || isRowStart
+        ? Position.Top
+        : row % 2 === 0
+          ? Position.Left
+          : Position.Right;
+      const sourcePos = isMobile || isRowEnd
+        ? Position.Bottom
+        : row % 2 === 0
+          ? Position.Right
+          : Position.Left;
+
       const bg = allDone ? '#D1FAE5' : palette.bg;
       const border = isSelected
         ? '#1C1917'
@@ -67,18 +81,10 @@ export default function RoadmapFlowchart({
       return {
         id: `week-${w.weekNumber}`,
         position: isMobile
-          ? { x: 20, y: idx * 125 + 10 }
-          : { x: col * 270 + 20, y: row * 145 + 20 },
-        sourcePosition: isMobile
-          ? Position.Bottom
-          : row % 2 === 0
-            ? Position.Right
-            : Position.Left,
-        targetPosition: isMobile
-          ? Position.Top
-          : row % 2 === 0
-            ? Position.Left
-            : Position.Right,
+          ? { x: 20, y: idx * 135 + 10 }
+          : { x: col * 270 + 20, y: row * 155 + 20 },
+        sourcePosition: sourcePos,
+        targetPosition: targetPos,
         data: {
           weekNumber: w.weekNumber,
           label: (
@@ -108,8 +114,8 @@ export default function RoadmapFlowchart({
                   {isSelected ? 'Selected ●' : 'Click to edit'}
                 </span>
               </div>
-              <Handle type="target" position={Position.Left} className="opacity-0" />
-              <Handle type="source" position={Position.Right} className="opacity-0" />
+              <Handle type="target" position={targetPos} className="opacity-0" />
+              <Handle type="source" position={sourcePos} className="opacity-0" />
             </div>
           ),
         },
@@ -143,7 +149,7 @@ export default function RoadmapFlowchart({
 
   return (
     <div className="space-y-3">
-      <div className="h-[380px] sm:h-[340px] w-full rounded-2xl border border-stone-200 bg-[#FAF8F5] overflow-hidden">
+      <div className="h-[380px] sm:h-[340px] w-full rounded-2xl border border-stone-200 dark:border-stone-700 bg-[#FAF8F5] dark:bg-stone-950 overflow-hidden">
         <ReactFlow
           key={`rf-${weeks.length}-${isMobile ? 'm' : 'd'}`}
           nodes={nodes}
@@ -157,39 +163,40 @@ export default function RoadmapFlowchart({
           }}
           proOptions={{ hideAttribution: true }}
         >
-          <Background gap={16} color="#E7E5E4" />
+          <Background gap={16} color="#D6D3D1" />
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>
 
-      {/* Interactive Inspector for Selected Flowchart Node */}
       {activeWeekObj && (
-        <div className="p-4 rounded-2xl border-2 border-stone-900 bg-white shadow-sm space-y-3">
+        <div className="p-4 rounded-2xl border-2 border-stone-900 dark:border-amber-500 bg-white dark:bg-stone-900 shadow-sm space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-600" />
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-900/50 px-2.5 py-0.5 rounded-full">
                 {activeWeekObj.timelineLabel}
               </span>
-              <h4 className="font-bold text-sm text-stone-900">
+              <h4 className="font-bold text-sm text-stone-900 dark:text-stone-100">
                 {activeWeekObj.learningFocus}
               </h4>
             </div>
-            <span className="text-xs text-stone-500">
+            <span className="text-xs text-stone-500 dark:text-stone-400">
               Click tasks below to update flowchart live
             </span>
           </div>
-          <p className="text-xs text-stone-600">{activeWeekObj.suggestedActivity}</p>
+          <p className="text-xs text-stone-600 dark:text-stone-400">
+            {activeWeekObj.suggestedActivity}
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {activeWeekObj.tasks.map((task) => (
               <button
                 key={task.id}
                 type="button"
                 onClick={() => onToggleTask?.(activeWeekObj.weekNumber, task.id)}
-                className={`flex items-start gap-2 p-2.5 rounded-xl border text-left text-xs transition cursor-pointer ${
+                className={`min-h-[42px] flex items-start gap-2 p-2.5 rounded-xl border text-left text-xs transition cursor-pointer ${
                   task.isDone
-                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                    : 'bg-stone-50 border-stone-200 hover:border-stone-400 text-stone-800'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+                    : 'bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:border-stone-400 text-stone-800 dark:text-stone-100'
                 }`}
               >
                 {task.isDone ? (
