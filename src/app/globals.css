@@ -1,9 +1,16 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #FAF8F5;
   --foreground: #1C1917;
+}
+
+.dark {
+  --background: #0C0A09;
+  --foreground: #F5F5F4;
 }
 
 @theme inline {
@@ -13,8 +20,47 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile stepper strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent stark dark preview background while Sandpack bundler initializes */
+.sandpack-clean iframe,
+.sandpack-clean .sp-preview-container,
+.sandpack-clean .sp-preview-iframe,
+.sandpack-clean .sp-preview {
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+
+/* Clean print stylesheet for Skill Passport PDF export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .passport-print-area {
+    border: 2px solid #1c1917 !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
+  }
 }
