@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import type { InterviewDifficulty, InterviewFeedback } from '@/types/career';
+import ReviewDeck from './ReviewDeck';
 import { useToast } from './ToastProvider';
 
 const DIFFICULTIES: { id: InterviewDifficulty; label: string }[] = [
@@ -426,6 +427,9 @@ export default function Step6Interview() {
           </div>
         )}
       </div>
+
+      {/* Spaced-Repetition Review Queue (quiz misses + interview missing keywords) */}
+      <ReviewDeck />
 
       {/* Previously unused role.interviewResources — now rendered cleanly! */}
       {role.interviewResources?.length > 0 && (
