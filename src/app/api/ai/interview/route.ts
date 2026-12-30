@@ -57,6 +57,22 @@ const FALLBACK_QUESTIONS: Record<RoleId, string[]> = {
     'Walk me through how you redesigned a confusing user flow from user research to final Figma prototype.',
     'How do you balance visual aesthetics with WCAG accessibility and developer handoff speed?',
   ],
+  finance_analyst: [
+    'Walk me through how a $100 depreciation expense flows through all three financial statements.',
+    'When building a DCF valuation, why does a small change in WACC or terminal growth rate move equity value so sharply?',
+  ],
+  pharma_clinical: [
+    'Compare Phase I, Phase II, and Phase III clinical trials in terms of sample size, safety, and efficacy goals.',
+    'What is the difference between an Adverse Event (AE) and a Serious Adverse Event (SAE) in pharmacovigilance?',
+  ],
+  digital_marketing: [
+    'A paid campaign has high CTR (4.2%) but almost zero conversions. How do you diagnose the leak step by step?',
+    'How do you decide whether to invest next quarter’s budget in SEO content versus paid search ads?',
+  ],
+  embedded_mech: [
+    'Why do you use the volatile keyword in embedded C when reading a hardware status register or ISR flag?',
+    'How do you decide between I2C, SPI, and UART when connecting sensors to a microcontroller?',
+  ],
 };
 
 export async function POST(req: NextRequest) {
