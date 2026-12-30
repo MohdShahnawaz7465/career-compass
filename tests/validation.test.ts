@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  AuditRequestSchema,
+  DiscoverRequestSchema,
+  ExplainRequestSchema,
+  InterviewRequestSchema,
+  ProfileActionSchema,
+  ROLE_IDS,
+  RoadmapRequestSchema,
+} from '../src/lib/validation.ts';
+
+test('ROLE_IDS contains all 9 supported tracks', () => {
+  assert.equal(ROLE_IDS.length, 9);
+  assert.ok(ROLE_IDS.includes('cybersecurity'));
+  assert.ok(ROLE_IDS.includes('medtech'));
+  assert.ok(ROLE_IDS.includes('uiux'));
+});
+
+test('Zod request schemas enforce length caps and enum bounds', () => {
+  assert.equal(AuditRequestSchema.safeParse({ resumeText: '' }).success, false);
+  assert.equal(AuditRequestSchema.safeParse({ resumeText: 'a'.repeat(12001) }).success, false);
+  assert.equal(AuditRequestSchema.safeParse({ resumeText: 'Built React & FastAPI apps' }).success, true);
+
+  assert.equal(DiscoverRequestSchema.safeParse({ mode: 'jd', jdText: 'SQL analyst role' }).success, true);
+  assert.equal(ExplainRequestSchema.safeParse({ skillName: 'SQL', explanation: 'Short valid note.' }).success, true);
+
+  assert.equal(InterviewRequestSchema.safeParse({ roleId: 'unknown_role' }).success, false);
+  assert.equal(InterviewRequestSchema.safeParse({ roleId: 'devops', action: 'question' }).success, true);
+
+  assert.equal(RoadmapRequestSchema.safeParse({ weeklyHours: 100 }).success, false);
+  assert.equal(RoadmapRequestSchema.safeParse({ weeklyHours: 10, targetWeeks: 12 }).success, true);
+
+  assert.equal(
+    ProfileActionSchema.safeParse({ action: 'load', email: 'student@college.edu', pin: '1234' }).success,
+    true
+  );
+  assert.equal(
+    ProfileActionSchema.safeParse({ action: 'load', email: 'bad-email', pin: '1234' }).success,
+    false
+  );
+  assert.equal(
+    ProfileActionSchema.safeParse({ action: 'load', email: 'student@college.edu', pin: '12' }).success,
+    false
+  );
+});
