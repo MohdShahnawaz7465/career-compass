@@ -27,6 +27,8 @@ test('Zod request schemas enforce length caps and enum bounds', () => {
 
   assert.equal(InterviewRequestSchema.safeParse({ roleId: 'unknown_role' }).success, false);
   assert.equal(InterviewRequestSchema.safeParse({ roleId: 'devops', action: 'question' }).success, true);
+  assert.equal(InterviewRequestSchema.safeParse({ roleId: 'devops', difficulty: 'hard' }).success, true);
+  assert.equal(InterviewRequestSchema.safeParse({ roleId: 'devops', difficulty: 'impossible' }).success, false);
 
   assert.equal(RoadmapRequestSchema.safeParse({ weeklyHours: 100 }).success, false);
   assert.equal(RoadmapRequestSchema.safeParse({ weeklyHours: 10, targetWeeks: 12 }).success, true);
