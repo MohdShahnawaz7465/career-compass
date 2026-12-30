@@ -6,6 +6,7 @@ import type {
   CareerRecommendation,
   InterviewAttempt,
   JDMatchResult,
+  JobApplicationStatus,
   ProjectTemplate,
   ReplanComparison,
   RoadmapWeek,
@@ -43,6 +44,7 @@ interface CareerState {
   projects: ProjectTemplate[];
   interviewHistory: InterviewAttempt[];
   studyLogs: StudyLogEntry[];
+  savedJobs: Record<string, JobApplicationStatus>;
 
   // Actions
   setStep: (step: AppStep) => void;
@@ -52,14 +54,21 @@ interface CareerState {
   setRecommendations: (recs: CareerRecommendation[], isFallback?: boolean) => void;
   setJDMatch: (match: JDMatchResult | null) => void;
   submitQuiz: (answers: Record<string, number>) => void;
+  retakeQuiz: () => void;
   setRoadmap: (weeks: RoadmapWeek[], isFallback?: boolean) => void;
   toggleTask: (weekNumber: number, taskId: string) => void;
   applyReplan: (newHours: number, newTargetWeeks: number, updatedWeeks: RoadmapWeek[], note: string, isFallback?: boolean) => void;
   markExplainBackPassed: (skillId: string) => void;
   addProject: (project: ProjectTemplate) => void;
+  setProjectStatus: (projectId: string, status: ProjectTemplate['status']) => void;
   completeProjectWithProof: (projectId: string, proofUrl: string) => void;
+  clearProjectProof: (projectId: string) => void;
+  deleteProject: (projectId: string) => void;
   addInterviewAttempt: (attempt: InterviewAttempt) => void;
   addStudyLog: (weekLabel: string, topic: string, hours: number) => void;
+  updateStudyLog: (id: string, partial: Partial<Pick<StudyLogEntry, 'weekLabel' | 'topic' | 'hours'>>) => void;
+  deleteStudyLog: (id: string) => void;
+  setJobStatus: (applyUrl: string, status: JobApplicationStatus | null) => void;
   resetAll: () => void;
 
   // Derived helpers
@@ -121,6 +130,7 @@ export const useCareerStore = create<CareerState>()(
       projects: [],
       interviewHistory: [],
       studyLogs: [],
+      savedJobs: {},
 
       setStep: (step) => set({ currentStep: step }),
 
@@ -163,6 +173,7 @@ export const useCareerStore = create<CareerState>()(
             'B.Tech CSE 2nd Year student. Built static college club website using HTML, CSS, and basic JavaScript. Familiar with Git basics and C++.',
           jdText: '',
           targetRoleId: null,
+          selectedRoleIds: [],
           goalUnsure: true,
         };
         set({
@@ -176,6 +187,7 @@ export const useCareerStore = create<CareerState>()(
           replanComparison: null,
           projects: [],
           interviewHistory: [],
+          savedJobs: {},
         });
       },
 
@@ -246,6 +258,12 @@ export const useCareerStore = create<CareerState>()(
         });
       },
 
+      retakeQuiz: () =>
+        set({
+          quizTaken: false,
+          quizAnswers: {},
+        }),
+
       setRoadmap: (weeks, isFallback = false) =>
         set({ roadmap: weeks, roadmapFallback: isFallback, replanComparison: null }),
 
@@ -310,6 +328,13 @@ export const useCareerStore = create<CareerState>()(
           projects: [project, ...state.projects],
         })),
 
+      setProjectStatus: (projectId, status) =>
+        set((state) => ({
+          projects: state.projects.map((p) =>
+            p.id === projectId ? { ...p, status } : p
+          ),
+        })),
+
       completeProjectWithProof: (projectId, proofUrl) =>
         set((state) => {
           const trimmed = proofUrl.trim();
@@ -340,6 +365,54 @@ export const useCareerStore = create<CareerState>()(
           };
         }),
 
+      clearProjectProof: (projectId) =>
+        set((state) => {
+          const updatedProjects = state.projects.map((p) =>
+            p.id === projectId
+              ? { ...p, status: 'in_progress' as const, proofUrl: undefined }
+              : p
+          );
+          const updatedSkills = state.skills.map((s) => {
+            const otherCompleted = updatedProjects.find(
+              (p) => p.status === 'completed' && p.proofUrl && p.skillsTargeted.includes(s.skillId)
+            );
+            if (otherCompleted) {
+              return { ...s, proofLevel: 'project_backed' as const, projectProofUrl: otherCompleted.proofUrl };
+            }
+            if (s.proofLevel !== 'project_backed') return s;
+            const fallbackProof =
+              s.quizCorrect >= 2 || s.explainBackPassed
+                ? ('quiz_verified' as const)
+                : s.quizCorrect === 1
+                  ? ('claimed' as const)
+                  : ('none' as const);
+            return { ...s, proofLevel: fallbackProof, projectProofUrl: undefined };
+          });
+          return { projects: updatedProjects, skills: updatedSkills };
+        }),
+
+      deleteProject: (projectId) =>
+        set((state) => {
+          const updatedProjects = state.projects.filter((p) => p.id !== projectId);
+          const updatedSkills = state.skills.map((s) => {
+            const otherCompleted = updatedProjects.find(
+              (p) => p.status === 'completed' && p.proofUrl && p.skillsTargeted.includes(s.skillId)
+            );
+            if (otherCompleted) {
+              return { ...s, proofLevel: 'project_backed' as const, projectProofUrl: otherCompleted.proofUrl };
+            }
+            if (s.proofLevel !== 'project_backed') return s;
+            const fallbackProof =
+              s.quizCorrect >= 2 || s.explainBackPassed
+                ? ('quiz_verified' as const)
+                : s.quizCorrect === 1
+                  ? ('claimed' as const)
+                  : ('none' as const);
+            return { ...s, proofLevel: fallbackProof, projectProofUrl: undefined };
+          });
+          return { projects: updatedProjects, skills: updatedSkills };
+        }),
+
       addInterviewAttempt: (attempt) =>
         set((state) => ({
           interviewHistory: [attempt, ...state.interviewHistory],
@@ -359,6 +432,29 @@ export const useCareerStore = create<CareerState>()(
           ],
         })),
 
+      updateStudyLog: (id, partial) =>
+        set((state) => ({
+          studyLogs: state.studyLogs.map((entry) =>
+            entry.id === id ? { ...entry, ...partial } : entry
+          ),
+        })),
+
+      deleteStudyLog: (id) =>
+        set((state) => ({
+          studyLogs: state.studyLogs.filter((entry) => entry.id !== id),
+        })),
+
+      setJobStatus: (applyUrl, status) =>
+        set((state) => {
+          const next = { ...state.savedJobs };
+          if (status === null) {
+            delete next[applyUrl];
+          } else {
+            next[applyUrl] = status;
+          }
+          return { savedJobs: next };
+        }),
+
       resetAll: () =>
         set({
           currentStep: 1,
@@ -375,6 +471,7 @@ export const useCareerStore = create<CareerState>()(
           projects: [],
           interviewHistory: [],
           studyLogs: [],
+          savedJobs: {},
         }),
 
       getReadinessScore: () => calculateReadinessScore(get().skills),
