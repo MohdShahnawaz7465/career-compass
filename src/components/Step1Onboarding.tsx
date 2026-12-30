@@ -34,8 +34,10 @@ const INTEREST_OPTIONS = [
   'Data & Analytics',
   'Healthcare & Biotech',
   'Business & Finance',
+  'Marketing & Growth',
   'UI/UX & Design',
   'Backend & Cloud',
+  'Hardware & Robotics',
   'Building Products',
 ];
 
