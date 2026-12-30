@@ -9,6 +9,7 @@ import type {
   JobApplicationStatus,
   ProjectTemplate,
   ReplanComparison,
+  ReviewCardState,
   RoadmapWeek,
   RoleDefinition,
   RoleId,
@@ -16,6 +17,7 @@ import type {
   StudentProfile,
   StudyLogEntry,
 } from '@/types/career';
+import { scheduleReviewCard, type ReviewRating } from '@/lib/reviewQueue';
 import {
   calculateProgressPercent,
   calculateReadinessScore,
@@ -45,6 +47,7 @@ interface CareerState {
   interviewHistory: InterviewAttempt[];
   studyLogs: StudyLogEntry[];
   savedJobs: Record<string, JobApplicationStatus>;
+  reviewProgress: Record<string, ReviewCardState>;
 
   // Actions
   setStep: (step: AppStep) => void;
@@ -69,6 +72,7 @@ interface CareerState {
   updateStudyLog: (id: string, partial: Partial<Pick<StudyLogEntry, 'weekLabel' | 'topic' | 'hours'>>) => void;
   deleteStudyLog: (id: string) => void;
   setJobStatus: (applyUrl: string, status: JobApplicationStatus | null) => void;
+  gradeReviewCard: (cardId: string, rating: ReviewRating) => void;
   resetAll: () => void;
 
   // Derived helpers
@@ -131,6 +135,7 @@ export const useCareerStore = create<CareerState>()(
       interviewHistory: [],
       studyLogs: [],
       savedJobs: {},
+      reviewProgress: {},
 
       setStep: (step) => set({ currentStep: step }),
 
@@ -455,6 +460,14 @@ export const useCareerStore = create<CareerState>()(
           return { savedJobs: next };
         }),
 
+      gradeReviewCard: (cardId, rating) =>
+        set((state) => ({
+          reviewProgress: {
+            ...state.reviewProgress,
+            [cardId]: scheduleReviewCard(state.reviewProgress[cardId], rating),
+          },
+        })),
+
       resetAll: () =>
         set({
           currentStep: 1,
@@ -472,6 +485,7 @@ export const useCareerStore = create<CareerState>()(
           interviewHistory: [],
           studyLogs: [],
           savedJobs: {},
+          reviewProgress: {},
         }),
 
       getReadinessScore: () => calculateReadinessScore(get().skills),
