@@ -26,7 +26,7 @@ function recordFailedAttempt(email: string) {
 
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, '');
-  const key = process.env.SUPABASE_ANON_KEY?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key || url.includes('your_supabase')) return null;
   return { url, key };
 }
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const lockedMins = checkRateLimit(email);
+    const lockedMins = checkRateLimit(cleanEmail);
   if (lockedMins > 0) {
     return NextResponse.json(
       { cloudEnabled: true, error: `Too many wrong PIN attempts. Try again in ${lockedMins} min.` },
