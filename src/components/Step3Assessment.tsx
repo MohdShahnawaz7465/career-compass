@@ -32,6 +32,7 @@ import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { PROOF_MULTIPLIER } from '@/lib/scoring';
 import SkillPassportGraph from './SkillPassportGraph';
 import SkillPassportModal from './SkillPassportModal';
+import ReviewDeck from './ReviewDeck';
 import InlineText from './InlineText';
 import { useToast } from './ToastProvider';
 
@@ -634,6 +635,9 @@ export default function Step3Assessment() {
               />
             </div>
           </div>
+
+          {/* Spaced-Repetition Review Deck for missed quiz questions */}
+          <ReviewDeck />
 
           {/* Answer Review Accordion */}
           <details className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 shadow-sm">
