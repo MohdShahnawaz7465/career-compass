@@ -61,6 +61,7 @@ export default function AccountModal({
     interviewHistory: store.interviewHistory,
     studyLogs: store.studyLogs,
     savedJobs: store.savedJobs,
+    reviewProgress: store.reviewProgress,
   });
 
   const handleSignIn = async () => {
