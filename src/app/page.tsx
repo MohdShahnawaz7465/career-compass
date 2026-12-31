@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Award, Check, Moon, RotateCcw, Sun, User } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 import type { AppStep } from '@/types/career';
@@ -276,6 +277,12 @@ function CompassShell() {
             >
               Tagline: {hinglish ? 'Hinglish' : 'English'}
             </button>
+            <Link
+              href="/privacy"
+              className="hover:text-stone-900 dark:hover:text-stone-100 underline"
+            >
+              Privacy
+            </Link>
             <a
               href="https://github.com/MohdShahnawaz7465/career-compass"
               target="_blank"
