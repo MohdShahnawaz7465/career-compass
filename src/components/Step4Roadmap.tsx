@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   CalendarClock,
   CheckSquare,
@@ -11,6 +12,7 @@ import {
   Compass,
   BookOpen,
   CalendarPlus,
+  CalendarArrowDown,
   AlertTriangle,
   Mic,
   MicOff,
@@ -22,10 +24,18 @@ import {
 import { motion } from 'motion/react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { formatProjectedEndDate, getNextBestStep } from '@/lib/scoring';
+import { buildRoadmapIcs } from '@/lib/icsExport';
+import { downloadTextFile } from '@/lib/passportExport';
 import type { ExplainBackResult } from '@/types/career';
-import RoadmapFlowchart from './RoadmapFlowchart';
 import StudyChart from './StudyChart';
 import { useToast } from './ToastProvider';
+
+const RoadmapFlowchart = dynamic(() => import('./RoadmapFlowchart'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[340px] rounded-2xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 animate-pulse" />
+  ),
+});
 
 export default function Step4Roadmap() {
   const {
@@ -384,6 +394,21 @@ export default function Step4Roadmap() {
                 Sample plan (Offline fallback)
               </span>
             )}
+            {roadmap.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const ics = buildRoadmapIcs({ roleTitle: role.title, weeks: roadmap });
+                  const slug = role.id.replace(/[^a-z0-9_-]/gi, '-');
+                  downloadTextFile(`compass-roadmap-${slug}.ics`, ics, 'text/calendar;charset=utf-8');
+                  notify('Downloaded .ics calendar — import into Google or Apple Calendar!', 'success');
+                }}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-xs font-semibold text-emerald-900 dark:text-emerald-200 cursor-pointer"
+              >
+                <CalendarArrowDown className="w-3.5 h-3.5" />
+                Export .ics
+              </button>
+            )}
             <button
               type="button"
               onClick={handleGenerateInitial}
@@ -456,6 +481,21 @@ export default function Step4Roadmap() {
             <p className="text-sm text-stone-600 dark:text-stone-400">
               No roadmap generated yet for {role.title}.
             </p>
+            {roadmap.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const ics = buildRoadmapIcs({ roleTitle: role.title, weeks: roadmap });
+                  const slug = role.id.replace(/[^a-z0-9_-]/gi, '-');
+                  downloadTextFile(`compass-roadmap-${slug}.ics`, ics, 'text/calendar;charset=utf-8');
+                  notify('Downloaded .ics calendar — import into Google or Apple Calendar!', 'success');
+                }}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-xs font-semibold text-emerald-900 dark:text-emerald-200 cursor-pointer"
+              >
+                <CalendarArrowDown className="w-3.5 h-3.5" />
+                Export .ics
+              </button>
+            )}
             <button
               type="button"
               onClick={handleGenerateInitial}
