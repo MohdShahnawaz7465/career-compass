@@ -51,7 +51,7 @@ export default function OpengraphImage() {
               borderRadius: '999px',
             }}
           >
-            v0.4.0 · 13 Career Tracks
+            v0.5.0 · 13 Career Tracks
           </div>
         </div>
 
