@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   RadarChart,
   PolarGrid,
@@ -30,11 +31,17 @@ import {
 import { motion } from 'motion/react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { PROOF_MULTIPLIER } from '@/lib/scoring';
-import SkillPassportGraph from './SkillPassportGraph';
 import SkillPassportModal from './SkillPassportModal';
 import ReviewDeck from './ReviewDeck';
 import InlineText from './InlineText';
 import { useToast } from './ToastProvider';
+
+const SkillPassportGraph = dynamic(() => import('./SkillPassportGraph'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[340px] rounded-2xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 animate-pulse" />
+  ),
+});
 
 export default function Step3Assessment() {
   const {
