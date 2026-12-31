@@ -1,12 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import { Sandpack } from '@codesandbox/sandpack-react';
+import dynamic from 'next/dynamic';
 import { Compass, Play, CheckCircle2, ArrowRight, Eye } from 'lucide-react';
 import { useCareerStore } from '@/store/useCareerStore';
 import rolesData from '@/data/roles.json';
 import type { RoleDefinition, RoleId } from '@/types/career';
 import InteractiveTestDrive, { hasInteractiveDomainLab } from './InteractiveTestDrive';
+
+const SandpackChallenge = dynamic(() => import('./SandpackChallenge'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[360px] rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-xs text-stone-500 animate-pulse">
+      Loading interactive React sandbox...
+    </div>
+  ),
+});
 
 const ROLES = rolesData as RoleDefinition[];
 
@@ -261,17 +270,7 @@ export default function Step2TestDrive() {
               Interactive React Code Challenge — edit <code className="font-mono text-amber-700 dark:text-amber-400">App.js</code> on the left to fix the bug. If the preview takes a moment to start, click the refresh icon inside the preview toolbar.
             </div>
             <div className="sandpack-clean relative z-0 rounded-xl overflow-hidden border border-stone-200 dark:border-stone-700 bg-white">
-              <Sandpack
-                template="react"
-                theme="light"
-                files={activeRole.testDrive.sandpackFiles}
-                options={{
-                  showNavigator: false,
-                  showLineNumbers: true,
-                  showRefreshButton: true,
-                  editorHeight: 360,
-                }}
-              />
+              <SandpackChallenge files={activeRole.testDrive.sandpackFiles} />
             </div>
           </div>
         ) : hasInteractiveDomainLab(activeRole.id) && !activeRole.testDrive.scenarioCode ? (
