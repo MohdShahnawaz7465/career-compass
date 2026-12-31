@@ -2,6 +2,19 @@
 
 All notable changes to Compass (`career-compass`) are documented in this file.
 
+## [0.4.0] - 2026-12-31
+
+### Added — Verification, Exports, SEO & Performance (Tier 1)
+- Added **`POST /api/github/verify`** (`src/app/api/github/verify/route.ts` + `src/lib/githubVerify.ts`) to live-verify submitted public GitHub project URLs against the GitHub REST API (checking repo existence, archived/empty status, README presence, stars, forks, and detected languages; optional `GITHUB_TOKEN` env var; rate-limited).
+- Wired Step 5 (`Step5Projects.tsx`) to call `/api/github/verify` on proof submission, rejecting missing/empty repos, surfacing verified repo metadata badges, and showing honest fallback warnings for non-GitHub URLs.
+- Added **RFC 5545 `.ics` roadmap calendar export** (`src/lib/icsExport.ts` + **Export `.ics`** button in `Step4Roadmap.tsx`) so students can import weekly roadmap phases directly into Google, Apple, or Outlook Calendar offline.
+- Added **PWA Web App Manifest** (`src/app/manifest.ts` → `/manifest.webmanifest`), **dynamic 1200×630 Open Graph image** (`src/app/opengraph-image.tsx` → `/opengraph-image`), and **Privacy & Data Policy page** (`src/app/privacy/page.tsx` → `/privacy`, linked from the app footer).
+- Added **`next/dynamic` (`ssr: false`) lazy loading** for heavy client modules: `SandpackChallenge.tsx` (in Step 2), `SkillPassportGraph` (in Steps 3 & 5), and `RoadmapFlowchart` (in Step 4).
+- Added offline `node:test` suites (`tests/githubVerify.test.ts`, `tests/icsExport.test.ts`).
+
+### Added — Visual Showcase
+- Captured real production screenshots into `docs/assets/` (`01-hero-desktop.png`, `02-dark-mode.png`, `03-domain-lab.png`, `04-skill-passport.png`, `05-mobile.png`) and embedded a **Screenshots** gallery table in `README.md`.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added — Multi-Domain Depth (Tier 3)
