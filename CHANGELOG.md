@@ -2,6 +2,17 @@
 
 All notable changes to Compass (`career-compass`) are documented in this file.
 
+## [0.5.0] - 2026-12-31
+
+### Added — Shareable Passport Link & JD Keyword Diff
+- Added **self-contained read-only Skill Passport URL** (`src/app/passport/page.tsx` + `src/lib/passportShare.ts`): encodes a student's verified skill tiers, readiness score, effort %, study hours, and `http(s)` proof links into a URL-safe base64url `?d=...` snapshot with strict validation and safe-scheme filtering.
+- Added **Copy Share Link** button inside `SkillPassportModal.tsx` alongside Copy Markdown, Download `.md`, and Print / Save PDF.
+- Added **JD missing-keyword diff visualization** (`src/lib/jdDiff.ts` + `Step1Onboarding.tsx`): renders a coverage progress bar, color-coded **Matched** vs. **Missing** skill chips, and top extra JD terms absent from the student's summary.
+- Added offline `node:test` suites (`tests/jdDiff.test.ts`, `tests/passportShare.test.ts`).
+
+### Fixed
+- Adjusted the Step 1 `Field / Stream` and `Degree / Year` row from `sm:grid-cols-2` to `sm:grid-cols-12` (`5` / `7` split) so typical degree titles display without truncation on desktop.
+
 ## [0.4.0] - 2026-12-31
 
 ### Added — Verification, Exports, SEO & Performance (Tier 1)
