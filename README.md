@@ -18,7 +18,7 @@
 [![Supabase](https://img.shields.io/badge/Supabase-Cloud%20Sync-10b981?labelColor=1c1917&style=flat-square&logo=supabase&logoColor=faf8f5)](#cloud-sync--persistence)
 [![React Flow](https://img.shields.io/badge/React%20Flow-Interactive%20Maps-10b981?labelColor=1c1917&style=flat-square)](#key-features)
 
-[Demo & Video](#demo--working-video) · [Problem & Solution](#project-overview--problem-solved) · [How It Works](#how-the-7-step-journey-works) · [AI & Scoring](#ai-tools-used--their-contribution) · [Run Locally](#how-to-run-locally)
+[Demo & Video](#demo--working-video) · [Screenshots](#screenshots) · [Problem & Solution](#project-overview--problem-solved) · [How It Works](#how-the-7-step-journey-works) · [AI & Scoring](#ai-tools-used--their-contribution) · [Run Locally](#how-to-run-locally)
 
 </div>
 
@@ -29,6 +29,26 @@
 > **Working Demo Video & Live Deployment**
 > - **Working Demo Video:** https://youtu.be/ZD1f9yL1vBE
 > - **Live Deployed App (Vercel):** https://career-compass-puce-eta.vercel.app/
+
+---
+
+## Screenshots
+
+| Desktop Hero (Light Mode) | Desktop Hero (Dark Mode) |
+| :---: | :---: |
+| ![Compass desktop hero in light mode](docs/assets/01-hero-desktop.png) | ![Compass desktop hero in dark mode](docs/assets/02-dark-mode.png) |
+
+| Interactive Unit Economics Mini-Lab (Step 2) | Shareable Skill Passport Modal |
+| :---: | :---: |
+| ![Unit Economics LTV:CAC sandbox in Step 2](docs/assets/03-domain-lab.png) | ![Shareable Skill Passport modal with export buttons](docs/assets/04-skill-passport.png) |
+
+<div align="center">
+
+| Mobile View (`390×844` — Zero Horizontal Overflow) |
+| :---: |
+| <img src="docs/assets/05-mobile.png" alt="Compass mobile view at 390x844" width="290"> |
+
+</div>
 
 ---
 
@@ -55,8 +75,8 @@ Students across engineering (`B.Tech`, `MCA`, `BCA`, `M.Tech`), management (`BBA
 | **1** | **Onboarding & Audit** | Choose degree/stream, interests, weekly hours, and up to **3 career goals** across **13 tracks** (or pick *"Not sure yet"*). Upload a **PDF/TXT/MD resume** (`unpdf` extracts real text, max 5 MB) or paste a **Job Description (JD)** for an instant match report. |
 | **2** | **Career Test Drive** | Try before you commit with **domain-native mini-labs**: live **Sandpack React editor** (Full Stack), **Unit Economics LTV:CAC sandbox** (Business/Finance/Marketing), **WCAG Contrast Lab** (UI/UX), **Clinical Screening Simulator** (Healthcare/Pharma), plus code/debugging scenarios (AI/ML, Data, Backend, Cybersecurity, DevOps, Embedded & CAD). |
 | **3** | **10-Min Skill Check** | Pre-quiz start gate + **10-question timed quiz** (`A–D` / `1–4` / Arrow shortcuts, safe inline code formatting, **Retake Quiz**). Produces **You Have \| Identified Gaps \| To Develop**, **Recharts Skill Radar**, **React Flow Skill Passport**, **Spaced-Repetition Review Queue**, and **exportable Skill Passport** (`.md`/PDF). |
-| **4** | **Adaptive AI Roadmap** | Renders a snake-flow **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Before vs. After** Busy-Week Re-Planner, editable **Day/Week Study Log** with a **Recharts weekly chart**, and **Teach It Back** (voice or text). |
-| **5** | **Practical Projects** | Tiered projects with **"What to Build" deliverables checklists**, `Not Started / In Progress` toggles, reference repos, proof URL editing, and **"+ Suggest Project for My Gaps"**. Submitting a valid URL unlocks **`Project-Backed (100%)`**. |
+| **4** | **Adaptive AI Roadmap** | Renders a lazy-loaded snake-flow **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Export `.ics`** calendar download (Google/Apple/Outlook), **Before vs. After** Busy-Week Re-Planner, editable **Day/Week Study Log** with a **Recharts weekly chart**, and **Teach It Back** (voice or text). |
+| **5** | **Practical Projects** | Tiered projects with **"What to Build" deliverables checklists**, `Not Started / In Progress` toggles, reference repos, proof URL editing, and **"+ Suggest Project for My Gaps"**. Public GitHub links are live-verified via **`POST /api/github/verify`** before unlocking **`Project-Backed (100%)`**. |
 | **6** | **AI Mock Interviewer** | **Easy / Medium / Hard** questions tailored to weak skills, **Speak Answer** voice input, expandable history accordions, **Spaced-Repetition Review Queue** for missing keywords, and **Curated Interview Guides & Cheat Sheets**. |
 | **7** | **Live Jobs & Tracker** | Fetches **live remote openings** via `GET /api/jobs` (Remotive / Arbeitnow, cached 15 min) alongside **curated job search links** (Unstop, LinkedIn, YC, Wellfound), local **Saved / Applied / Interviewing** filters, and a copyable **Cold Email / LinkedIn Intro**. |
 
@@ -82,7 +102,8 @@ Compass strictly separates **effort** from **proof**. Your **Role Readiness Scor
 
 ### Polish, Accessibility & Retention
 * **Hero Banner, Dark Mode & Tagline Toggle:** Optional dark theme and English/Hinglish tagline persisted locally, completion checkmarks on the stepper, bottom `Previous / Next` pagination, toast notifications, and accessible confirmation modals.
-* **Shareable Skill Passport Export:** Copy as Markdown, download `.md`, or print/save a formatted PDF badge card (`@media print`).
+* **Shareable Skill Passport & Calendar Export:** Copy the Skill Passport as Markdown, download `.md`, print/save a formatted PDF badge card (`@media print`), or export weekly roadmap phases as an RFC 5545 **`.ics` calendar file** offline.
+* **Performance, PWA & Transparency:** Heavy widgets (`Sandpack`, `React Flow`) lazy-load via `next/dynamic` (`ssr: false`). Ships with a PWA manifest (`/manifest.webmanifest`), dynamic `1200×630` Open Graph card (`/opengraph-image`), and dedicated [`/privacy`](src/app/privacy/page.tsx) policy page.
 * **Spaced-Repetition Review Queue:** Missed quiz questions and mock-interview missing keywords automatically become SM-2-lite review flashcards (`Again` / `Good` / `Easy`).
 * **Study Analytics:** Inline edit/delete on daily study logs visualized in a Recharts weekly bar chart.
 
@@ -117,6 +138,7 @@ All AI calls use **Google Gemini (`gemini-3.6-flash`)** via the **Vercel AI SDK*
 | `POST /api/ai/projects` | Generates a custom real-world project tailored specifically to the student's remaining weak skills |
 | `POST /api/ai/interview` | Generates `easy` / `medium` / `hard` interview questions and evaluates answers with missing keywords + model answers |
 | `GET /api/jobs` | Fetches **live remote openings** from Remotive (primary) / Arbeitnow (fallback), 15-min TTL cache, rate limiting, and honest offline fallback |
+| `POST /api/github/verify` | Live-verifies submitted public GitHub repo URLs via GitHub REST API (existence, archived/empty checks, README, stars, forks, languages; optional `GITHUB_TOKEN`) |
 
 ---
 
@@ -127,13 +149,17 @@ src/
 ├── app/
 │   ├── api/
 │   │   ├── ai/            # audit, discover, explain, interview, parse-resume, projects, roadmap
+│   │   ├── github/verify/ # Live GitHub REST repo verifier (README, size, stars, languages)
 │   │   ├── jobs/          # Public live job feed proxy (Remotive/Arbeitnow, 15m TTL cache)
 │   │   └── profile/       # RLS-backed Supabase sync (POST load/save, salted scrypt PIN)
 │   ├── error.tsx          # App Router error boundary
 │   ├── globals.css        # Light/dark editorial theme, Sandpack polish & @media print CSS
 │   ├── layout.tsx         # Root metadata, Open Graph/Twitter tags & typography
+│   ├── manifest.ts        # PWA web app manifest (/manifest.webmanifest)
 │   ├── not-found.tsx      # 404 page
-│   └── page.tsx           # 7-step shell, dark mode, tagline toggle, checkmarks & footer
+│   ├── opengraph-image.tsx# Dynamic 1200x630 social preview card (/opengraph-image)
+│   ├── page.tsx           # 7-step shell, dark mode, tagline toggle, checkmarks & footer
+│   └── privacy/page.tsx   # Privacy & Data Policy page (/privacy)
 ├── components/
 │   ├── AccountModal.tsx         # Email + PIN cloud sync modal (mobile-safe, ARIA, Escape)
 │   ├── ConfirmDialog.tsx        # Accessible confirmation modal
@@ -142,6 +168,7 @@ src/
 │   ├── InteractiveTestDrive.tsx # Unit Economics, WCAG Contrast & Clinical Screening labs
 │   ├── ReviewDeck.tsx           # SM-2-lite spaced-repetition flashcard deck
 │   ├── RoadmapFlowchart.tsx     # Dynamic snake-row/mobile React Flow roadmap
+│   ├── SandpackChallenge.tsx    # Lazy-loaded Sandpack live React editor wrapper
 │   ├── SkillPassportGraph.tsx   # React Flow live skill proof graph
 │   ├── SkillPassportModal.tsx   # Markdown / .md / Print-PDF Skill Passport exporter
 │   ├── StepFooterNav.tsx        # Previous / Next bottom step pagination
@@ -152,6 +179,8 @@ src/
 ├── lib/
 │   ├── ai.ts              # Gemini model initializer (supports GEMINI_MODEL override)
 │   ├── domainLabs.ts      # Pure math for Unit Economics, WCAG contrast & screening matrix
+│   ├── githubVerify.ts    # GitHub URL parser & repo quality evaluator
+│   ├── icsExport.ts       # RFC 5545 .ics roadmap calendar exporter
 │   ├── inlineMarkdown.ts  # Safe inline markdown tokenizer
 │   ├── passportExport.ts  # Proof URL validators, passport Markdown & outreach pitch builders
 │   ├── reviewQueue.ts     # SM-2-lite spaced-repetition scheduler & card builder
@@ -160,9 +189,9 @@ src/
 │   └── validation.ts      # Shared Zod input schemas & upload/state size limits
 ├── store/useCareerStore.ts
 └── types/career.ts
-tests/                     # Offline node:test suites (scoring, security, validation, markdown, passport, domainLabs, reviewQueue)
+tests/                     # Offline node:test suites (scoring, security, validation, markdown, passport, domainLabs, reviewQueue, githubVerify, icsExport)
 .github/workflows/ci.yml   # ESLint + TypeScript + tests + Next.js build
-docs/assets/               # SVG logo & journey diagram used in this README
+docs/assets/               # SVG logo, journey diagram & real UI screenshots (01–05*.png)
 ```
 
 ---
@@ -193,6 +222,7 @@ docs/assets/               # SVG logo & journey diagram used in this README
    GEMINI_MODEL=gemini-3.6-flash
    SUPABASE_URL=your_supabase_project_url
    SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+   GITHUB_TOKEN=optional_token_for_higher_github_verify_rate_limits
    ```
 
 3. **Start the development server:**
@@ -233,5 +263,5 @@ alter table public.student_profiles enable row level security;
 
 ## Contributing, Security & License
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [Privacy Policy](https://career-compass-puce-eta.vercel.app/privacy)
 - Released under the [MIT License](LICENSE).
