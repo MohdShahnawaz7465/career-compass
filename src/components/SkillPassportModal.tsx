@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Award, Copy, Download, Printer, X, CheckCircle2, FolderGit2, Clock } from 'lucide-react';
+import { Award, Copy, Download, Link2, Printer, X, CheckCircle2, FolderGit2, Clock } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { PROOF_MULTIPLIER } from '@/lib/scoring';
 import { buildPassportMarkdown, downloadTextFile } from '@/lib/passportExport';
+import { encodePassportPayload } from '@/lib/passportShare';
 import { useToast } from './ToastProvider';
 
 export default function SkillPassportModal({
@@ -64,6 +65,27 @@ export default function SkillPassportModal({
     const slug = roleTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     downloadTextFile(`skill-passport-${slug || 'compass'}.md`, markdown);
     notify('Downloaded Skill Passport (.md).', 'success');
+  };
+
+  const handleCopyShareLink = async () => {
+    const token = encodePassportPayload({
+      name: profile.name || 'Compass Student',
+      edu: profile.education || '',
+      role: roleTitle,
+      score: readiness,
+      effort: progress,
+      hours: totalStudyHours,
+      skills: skills.map((s) => ({ n: s.skillName, w: s.weight, p: s.proofLevel })),
+      projects: completedProjects.map((p) => ({ t: p.title, u: p.proofUrl || '' })),
+      ts: new Date().toISOString().slice(0, 10),
+    });
+    const shareUrl = `${window.location.origin}/passport?d=${encodeURIComponent(token)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      notify('Shareable read-only Passport link copied!', 'success');
+    } catch {
+      notify('Could not copy share link. Please allow clipboard access.', 'error');
+    }
   };
 
   const handlePrint = () => {
@@ -224,6 +246,14 @@ export default function SkillPassportModal({
 
         {/* Export Actions */}
         <div className="no-print flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-4 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold text-emerald-900 dark:text-emerald-200 cursor-pointer"
+          >
+            <Link2 className="w-3.5 h-3.5" />
+            Copy Share Link
+          </button>
           <button
             type="button"
             onClick={handleCopy}
