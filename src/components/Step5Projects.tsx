@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   FolderGit2,
   GitBranch,
@@ -12,13 +13,23 @@ import {
   Trash2,
   Pencil,
   Award,
+  ShieldCheck,
+  AlertTriangle,
+  Star,
 } from 'lucide-react';
 import { getRoleById, useCareerStore } from '@/store/useCareerStore';
 import { PROOF_MULTIPLIER } from '@/lib/scoring';
 import { isRepoHostUrl, isValidProofUrl } from '@/lib/passportExport';
-import SkillPassportGraph from './SkillPassportGraph';
+import { parseGithubRepoUrl, type GithubVerifyResult } from '@/lib/githubVerify';
 import SkillPassportModal from './SkillPassportModal';
 import { useToast } from './ToastProvider';
+
+const SkillPassportGraph = dynamic(() => import('./SkillPassportGraph'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[340px] rounded-2xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 animate-pulse" />
+  ),
+});
 
 export default function Step5Projects() {
   const {
@@ -37,6 +48,9 @@ export default function Step5Projects() {
 
   const role = getRoleById(profile.targetRoleId);
   const [proofUrls, setProofUrls] = useState<Record<string, string>>({});
+  const [verifyingId, setVerifyingId] = useState<string | null>(null);
+  const [verifyMeta, setVerifyMeta] = useState<Record<string, GithubVerifyResult>>({});
+  const [verifyErrors, setVerifyErrors] = useState<Record<string, string>>({});
   const [generatingProj, setGeneratingProj] = useState(false);
   const [projectError, setProjectError] = useState('');
   const [passportOpen, setPassportOpen] = useState(false);
@@ -60,6 +74,75 @@ export default function Step5Projects() {
 
   const defaultIds = new Set(role.defaultProjects.map((p) => p.id));
   const readiness = getReadinessScore();
+
+  const handleVerifyProof = async (projId: string, rawUrl: string, expectedStack: string[]) => {
+    const cleanUrl = rawUrl.trim();
+    if (!isValidProofUrl(cleanUrl)) return;
+
+    setVerifyErrors((prev) => ({ ...prev, [projId]: '' }));
+    const ghRef = parseGithubRepoUrl(cleanUrl);
+
+    if (!ghRef) {
+      completeProjectWithProof(projId, cleanUrl);
+      setVerifyMeta((prev) => ({
+        ...prev,
+        [projId]: {
+          verified: false,
+          isGithubUrl: false,
+          warnings: ['Non-GitHub URL saved — live repo metadata verification applies to public github.com/owner/repo links.'],
+        },
+      }));
+      notify('Project proof link saved! Readiness updated.', 'success');
+      return;
+    }
+
+    setVerifyingId(projId);
+    try {
+      const res = await fetch('/api/github/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: ghRef.canonicalUrl, expectedStack }),
+      });
+      const data = (await res.json()) as GithubVerifyResult;
+      if (res.status === 404) {
+        const msg = data.error || 'Repository not found or private on GitHub.';
+        setVerifyErrors((prev) => ({ ...prev, [projId]: msg }));
+        notify(msg, 'error');
+        return;
+      }
+      if (!res.ok) {
+        // GitHub API temporarily rate-limited or unreachable: accept link transparently
+        completeProjectWithProof(projId, ghRef.canonicalUrl);
+        setVerifyMeta((prev) => ({
+          ...prev,
+          [projId]: {
+            verified: false,
+            isGithubUrl: true,
+            repo: `${ghRef.owner}/${ghRef.repo}`,
+            warnings: [data.error || 'GitHub metadata check unavailable right now — URL recorded.'],
+          },
+        }));
+        notify('Saved GitHub URL (live metadata check temporarily unavailable).', 'info');
+        return;
+      }
+      if (!data.verified) {
+        const msg = data.warnings?.[0] || 'Repository looks empty — push your code and README first.';
+        setVerifyErrors((prev) => ({ ...prev, [projId]: msg }));
+        setVerifyMeta((prev) => ({ ...prev, [projId]: data }));
+        notify(msg, 'error');
+        return;
+      }
+
+      setVerifyMeta((prev) => ({ ...prev, [projId]: data }));
+      completeProjectWithProof(projId, ghRef.canonicalUrl);
+      notify(`Verified ${data.repo} via GitHub API! Readiness updated.`, 'success');
+    } catch {
+      completeProjectWithProof(projId, ghRef.canonicalUrl);
+      notify('Saved GitHub URL (offline — live verification skipped).', 'info');
+    } finally {
+      setVerifyingId(null);
+    }
+  };
 
   const handleGenerateCustomProject = async () => {
     setGeneratingProj(true);
@@ -103,13 +186,13 @@ export default function Step5Projects() {
       <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full">
-            Step 5 · Practical Projects &amp; Proof-of-Work
+            Step 5 · Practical Projects &amp; GitHub Verification
           </span>
           <h2 className="text-2xl font-bold text-stone-900 dark:text-stone-50 mt-2">
             Build Real {role.title} Projects
           </h2>
           <p className="text-stone-600 dark:text-stone-400 text-sm mt-1">
-            Follow the deliverables checklist, study the reference repo, and paste your live/GitHub URL to unlock{' '}
+            Public <code className="font-mono text-xs px-1 rounded bg-stone-100 dark:bg-stone-800">github.com/owner/repo</code> links are verified live via the GitHub API (size, README, languages) to unlock{' '}
             <span className="font-semibold text-emerald-700 dark:text-emerald-400">
               Project-Backed (100%)
             </span>
@@ -151,6 +234,9 @@ export default function Step5Projects() {
           const draftUrl = proofUrls[proj.id] || '';
           const urlValid = isValidProofUrl(draftUrl);
           const isRepoHost = urlValid && isRepoHostUrl(draftUrl);
+          const meta = verifyMeta[proj.id];
+          const errMsg = verifyErrors[proj.id];
+          const isChecking = verifyingId === proj.id;
 
           return (
             <div
@@ -202,7 +288,6 @@ export default function Step5Projects() {
                   ))}
                 </div>
 
-                {/* Previously unused deliverables checklist — now rendered cleanly! */}
                 {proj.deliverables?.length > 0 && (
                   <div className="pt-2 border-t border-stone-100 dark:border-stone-800 space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
@@ -227,7 +312,7 @@ export default function Step5Projects() {
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:text-amber-950 underline pt-1"
                   >
                     <GitBranch className="w-3.5 h-3.5" />
-                    {proj.referenceRepoLabel || 'Reference GitHub Repo'}
+                    {proj.referenceRepoLabel || 'Reference Repo / Guide'}
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
@@ -236,7 +321,10 @@ export default function Step5Projects() {
               {proj.status === 'completed' ? (
                 <div className="space-y-2 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs">
                   <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300 font-semibold">
-                    <span>✓ Project-Backed (100%)</span>
+                    <span className="inline-flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      {meta?.verified ? 'GitHub Verified (100%)' : 'Project-Backed (100%)'}
+                    </span>
                     <a
                       href={proj.proofUrl}
                       target="_blank"
@@ -246,6 +334,29 @@ export default function Step5Projects() {
                       View Proof <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
+
+                  {meta?.verified && (
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 font-semibold text-emerald-900 dark:text-emerald-200">
+                        <span>{meta.repo}</span>
+                        <span className="inline-flex items-center gap-0.5"><Star className="w-3 h-3" />{meta.stars}</span>
+                        <span>{meta.hasReadme ? 'README ✓' : 'No README'}</span>
+                      </div>
+                      {meta.languages && meta.languages.length > 0 && (
+                        <div className="text-emerald-800/90 dark:text-emerald-300/90">
+                          Languages: {meta.languages.slice(0, 4).join(', ')}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {meta?.warnings?.map((w, idx) => (
+                    <p key={idx} className="text-[11px] text-amber-800 dark:text-amber-300 flex items-start gap-1">
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      {w}
+                    </p>
+                  ))}
+
                   <button
                     type="button"
                     onClick={() => {
@@ -260,7 +371,6 @@ export default function Step5Projects() {
                 </div>
               ) : (
                 <div className="space-y-2.5 pt-3 border-t border-stone-100 dark:border-stone-800">
-                  {/* Status Toggle */}
                   <div className="flex items-center gap-1.5 text-[11px]">
                     {(['not_started', 'in_progress'] as const).map((st) => {
                       const active = proj.status === st;
@@ -287,9 +397,10 @@ export default function Step5Projects() {
                     <input
                       type="url"
                       value={draftUrl}
-                      onChange={(e) =>
-                        setProofUrls((prev) => ({ ...prev, [proj.id]: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        setProofUrls((prev) => ({ ...prev, [proj.id]: e.target.value }));
+                        if (errMsg) setVerifyErrors((prev) => ({ ...prev, [proj.id]: '' }));
+                      }}
                       placeholder="https://github.com/you/project"
                       className="w-full min-h-[40px] px-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs"
                     />
@@ -300,21 +411,23 @@ export default function Step5Projects() {
                     )}
                     {urlValid && !isRepoHost && (
                       <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                        Tip: GitHub, GitLab, or Vercel demo links carry the strongest recruiter trust.
+                        Tip: Public GitHub repo URLs get live API metadata verification.
+                      </p>
+                    )}
+                    {errMsg && (
+                      <p role="alert" className="text-[11px] font-medium text-rose-700 dark:text-rose-300">
+                        {errMsg}
                       </p>
                     )}
                   </div>
 
                   <button
                     type="button"
-                    disabled={!urlValid}
-                    onClick={() => {
-                      completeProjectWithProof(proj.id, draftUrl);
-                      notify(`Verified proof for "${proj.title}"! Readiness updated.`, 'success');
-                    }}
+                    disabled={!urlValid || isChecking}
+                    onClick={() => handleVerifyProof(proj.id, draftUrl, proj.stack)}
                     className="w-full min-h-[40px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:bg-stone-200 dark:disabled:bg-stone-800 disabled:text-stone-400 dark:disabled:text-stone-500 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    Verify Project Proof
+                    {isChecking ? 'Verifying on GitHub...' : 'Verify Project Proof'}
                   </button>
                 </div>
               )}
