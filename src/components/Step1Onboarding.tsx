@@ -16,6 +16,7 @@ import { useCareerStore } from '@/store/useCareerStore';
 import rolesData from '@/data/roles.json';
 import type { RoleDefinition, RoleField, RoleId } from '@/types/career';
 import HeroBanner from './HeroBanner';
+import { computeJdDiff } from '@/lib/jdDiff';
 import { useToast } from './ToastProvider';
 
 const ROLES = rolesData as RoleDefinition[];
@@ -336,9 +337,9 @@ export default function Step1Onboarding() {
               />
             </div>
 
-            {/* Clean full-width separate Stream + Degree fields (zero clipping!) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
+            {/* Clean weighted Stream + Degree fields (prevents Degree/Year truncation) */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div className="sm:col-span-5">
                 <label
                   htmlFor="field-stream"
                   className="block text-xs font-medium text-stone-600 dark:text-stone-400 mb-1"
@@ -377,7 +378,7 @@ export default function Step1Onboarding() {
                   ))}
                 </select>
               </div>
-              <div>
+              <div className="sm:col-span-7">
                 <label
                   htmlFor="degree-year"
                   className="block text-xs font-medium text-stone-600 dark:text-stone-400 mb-1"
@@ -690,9 +691,58 @@ export default function Step1Onboarding() {
                   </div>
                 </div>
                 <p className="text-stone-700 dark:text-stone-300">{jdMatch.summary}</p>
-                <p className="text-rose-700 dark:text-rose-300 font-medium">
-                  Missing: {jdMatch.missingSkills.join(', ')}
-                </p>
+                {(() => {
+                  const diff = computeJdDiff({
+                    matchedSkills: jdMatch.matchedSkills || [],
+                    missingSkills: jdMatch.missingSkills || [],
+                    jdText: profile.jdText,
+                    resumeText: profile.resumeText,
+                  });
+                  return (
+                    <div className="space-y-2 pt-1">
+                      <div className="h-1.5 w-full rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                        <div
+                          className="h-full bg-emerald-600 transition-all"
+                          style={{ width: `${diff.coveragePercent}%` }}
+                        />
+                      </div>
+                      {diff.matched.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-emerald-800 dark:text-emerald-300">Matched:</span>
+                          {diff.matched.map((sk) => (
+                            <span
+                              key={sk}
+                              className="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 border border-emerald-200 dark:border-emerald-800 font-medium"
+                            >
+                              {sk}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {diff.missing.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-rose-800 dark:text-rose-300">Missing:</span>
+                          {diff.missing.map((sk) => (
+                            <span
+                              key={sk}
+                              className="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/60 text-rose-900 dark:text-rose-100 border border-rose-200 dark:border-rose-800 font-medium"
+                            >
+                              {sk}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {diff.extractedMissingTokens.length > 0 && (
+                        <p className="text-[11px] text-stone-600 dark:text-stone-400">
+                          Extra JD keywords not seen in your summary:{' '}
+                          <span className="font-mono text-stone-800 dark:text-stone-200">
+                            {diff.extractedMissingTokens.join(', ')}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>
