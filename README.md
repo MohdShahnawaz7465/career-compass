@@ -72,7 +72,7 @@ Students across engineering (`B.Tech`, `MCA`, `BCA`, `M.Tech`), management (`BBA
 
 | Step | Screen | What Happens |
 | :---: | :--- | :--- |
-| **1** | **Onboarding & Audit** | Choose degree/stream, interests, weekly hours, and up to **3 career goals** across **13 tracks** (or pick *"Not sure yet"*). Upload a **PDF/TXT/MD resume** (`unpdf` extracts real text, max 5 MB) or paste a **Job Description (JD)** for an instant match report. |
+| **1** | **Onboarding & Audit** | Choose degree/stream, interests, weekly hours, and up to **3 career goals** across **13 tracks** (or pick *"Not sure yet"*). Upload a **PDF/TXT/MD resume** (`unpdf` extracts real text, max 5 MB) or paste a **Job Description (JD)** for an instant coverage bar, color-coded **Matched vs. Missing** skill chips, and extra JD keyword diff. |
 | **2** | **Career Test Drive** | Try before you commit with **domain-native mini-labs**: live **Sandpack React editor** (Full Stack), **Unit Economics LTV:CAC sandbox** (Business/Finance/Marketing), **WCAG Contrast Lab** (UI/UX), **Clinical Screening Simulator** (Healthcare/Pharma), plus code/debugging scenarios (AI/ML, Data, Backend, Cybersecurity, DevOps, Embedded & CAD). |
 | **3** | **10-Min Skill Check** | Pre-quiz start gate + **10-question timed quiz** (`A–D` / `1–4` / Arrow shortcuts, safe inline code formatting, **Retake Quiz**). Produces **You Have \| Identified Gaps \| To Develop**, **Recharts Skill Radar**, **React Flow Skill Passport**, **Spaced-Repetition Review Queue**, and **exportable Skill Passport** (`.md`/PDF). |
 | **4** | **Adaptive AI Roadmap** | Renders a lazy-loaded snake-flow **Interactive Roadmap Flowchart** (`@xyflow/react`), weekly task cards, **Export `.ics`** calendar download (Google/Apple/Outlook), **Before vs. After** Busy-Week Re-Planner, editable **Day/Week Study Log** with a **Recharts weekly chart**, and **Teach It Back** (voice or text). |
@@ -102,7 +102,7 @@ Compass strictly separates **effort** from **proof**. Your **Role Readiness Scor
 
 ### Polish, Accessibility & Retention
 * **Hero Banner, Dark Mode & Tagline Toggle:** Optional dark theme and English/Hinglish tagline persisted locally, completion checkmarks on the stepper, bottom `Previous / Next` pagination, toast notifications, and accessible confirmation modals.
-* **Shareable Skill Passport & Calendar Export:** Copy the Skill Passport as Markdown, download `.md`, print/save a formatted PDF badge card (`@media print`), or export weekly roadmap phases as an RFC 5545 **`.ics` calendar file** offline.
+* **Shareable Skill Passport & Calendar Export:** Copy a **self-contained read-only Passport URL** (`/passport?d=...`), copy as Markdown, download `.md`, print/save a formatted PDF badge card (`@media print`), or export weekly roadmap phases as an RFC 5545 **`.ics` calendar file** offline.
 * **Performance, PWA & Transparency:** Heavy widgets (`Sandpack`, `React Flow`) lazy-load via `next/dynamic` (`ssr: false`). Ships with a PWA manifest (`/manifest.webmanifest`), dynamic `1200×630` Open Graph card (`/opengraph-image`), and dedicated [`/privacy`](src/app/privacy/page.tsx) policy page.
 * **Spaced-Repetition Review Queue:** Missed quiz questions and mock-interview missing keywords automatically become SM-2-lite review flashcards (`Again` / `Good` / `Easy`).
 * **Study Analytics:** Inline edit/delete on daily study logs visualized in a Recharts weekly bar chart.
@@ -159,6 +159,7 @@ src/
 │   ├── not-found.tsx      # 404 page
 │   ├── opengraph-image.tsx# Dynamic 1200x630 social preview card (/opengraph-image)
 │   ├── page.tsx           # 7-step shell, dark mode, tagline toggle, checkmarks & footer
+│   ├── passport/page.tsx  # Read-only shared Skill Passport snapshot viewer (/passport?d=...)
 │   └── privacy/page.tsx   # Privacy & Data Policy page (/privacy)
 ├── components/
 │   ├── AccountModal.tsx         # Email + PIN cloud sync modal (mobile-safe, ARIA, Escape)
@@ -182,14 +183,16 @@ src/
 │   ├── githubVerify.ts    # GitHub URL parser & repo quality evaluator
 │   ├── icsExport.ts       # RFC 5545 .ics roadmap calendar exporter
 │   ├── inlineMarkdown.ts  # Safe inline markdown tokenizer
+│   ├── jdDiff.ts          # JD vs. resume coverage & missing-keyword diff helper
 │   ├── passportExport.ts  # Proof URL validators, passport Markdown & outreach pitch builders
+│   ├── passportShare.ts   # Base64url encoder/decoder for read-only /passport snapshots
 │   ├── reviewQueue.ts     # SM-2-lite spaced-repetition scheduler & card builder
 │   ├── scoring.ts         # Deterministic readiness formula, end-date shift, next-best-step
 │   ├── security.ts        # scrypt PIN hashing, timingSafeEqual, rate limiter, prompt sanitizer
 │   └── validation.ts      # Shared Zod input schemas & upload/state size limits
 ├── store/useCareerStore.ts
 └── types/career.ts
-tests/                     # Offline node:test suites (scoring, security, validation, markdown, passport, domainLabs, reviewQueue, githubVerify, icsExport)
+tests/                     # Offline node:test suites (scoring, security, validation, markdown, passport, domainLabs, reviewQueue, githubVerify, icsExport, jdDiff, passportShare)
 .github/workflows/ci.yml   # ESLint + TypeScript + tests + Next.js build
 docs/assets/               # SVG logo, journey diagram & real UI screenshots (01–05*.png)
 ```
